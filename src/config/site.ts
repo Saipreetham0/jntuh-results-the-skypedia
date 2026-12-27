@@ -18,7 +18,7 @@ export const siteConfig = {
   /**
    * Site Description
    */
-  description: '#1 JNTUH Results portal — Check B.Tech & M.Tech semester results, calculate CGPA & SGPA, convert to percentage. Trusted by 100K+ students. Supports R22, R20, R18 regulations. Free & instant.',
+  description: 'Check JNTUH B.Tech and M.Tech semester results, calculate CGPA and SGPA, and convert to percentage. Free, and supports R22, R20 and R18.',
 
   /**
    * Short Description for Twitter/Social

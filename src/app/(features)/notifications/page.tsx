@@ -122,11 +122,11 @@ const NotificationsPage = () => {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.error || "Failed to subscribe");
+        throw new Error(data.message || "Failed to subscribe");
       }
 
       setSubscriptionStatus("success");
-      setSubscriptionMessage("Subscription successful! Please check your email to verify.");
+      setSubscriptionMessage(data.message);
       setEmail("");
     } catch (err) {
       setSubscriptionStatus("error");
@@ -300,7 +300,7 @@ const NotificationsPage = () => {
                 Get Notifications via Email
               </h3>
               <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">
-                Subscribe to receive instant email alerts when new JNTUH notifications are published.
+                Subscribe for JNTUH news and announcements by email.
               </p>
 
               <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-3">

@@ -188,7 +188,7 @@ export default function CGPATargetPlannerPage() {
 
           {/* Hint */}
           {!result && (
-            <div className="flex items-start gap-2 text-xs text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
+            <div className="flex items-start gap-2 text-xs text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800 rounded-xl p-3">
               <Info className="h-3.5 w-3.5 mt-0.5 flex-shrink-0" />
               <span>Fill in all three fields above. CGPA is calculated as the simple average of all semester SGPAs.</span>
             </div>
@@ -200,7 +200,7 @@ export default function CGPATargetPlannerPage() {
           <div className="mt-6 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
             <div className="px-5 py-4 border-b border-gray-100 dark:border-gray-800">
               <h2 className="font-semibold text-gray-900 dark:text-white text-sm">What if I score…</h2>
-              <p className="text-xs text-gray-400 mt-0.5">Final CGPA for different average SGPAs across your remaining {result.left} semester{result.left !== 1 ? 's' : ''}.</p>
+              <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Final CGPA for different average SGPAs across your remaining {result.left} semester{result.left !== 1 ? 's' : ''}.</p>
             </div>
             <div className="divide-y divide-gray-50 dark:divide-gray-800">
               {result.scenarios.map(({ sgpa, finalCgpa }) => {

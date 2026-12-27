@@ -1,5 +1,6 @@
 "use client";
 
+import { percentageToCgpa } from "@/lib/gpa";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -34,14 +35,14 @@ interface CalculationResult {
 
 interface GradeScale {
   max: number;
-  percentageDivisor: number;
+  formula: string;
   label: string;
 }
 
 const GradeScales: Record<string, GradeScale> = {
-  "10.0": { max: 10.0, percentageDivisor: 9.5, label: "10.0 Scale (India/JNTUH)" },
-  "5.0": { max: 5.0, percentageDivisor: 20, label: "5.0 Scale" },
-  "4.0": { max: 4.0, percentageDivisor: 25, label: "4.0 Scale (US)" },
+  "10.0": { max: 10.0, formula: "% ÷ 10 + 0.5", label: "10.0 Scale (India/JNTUH)" },
+  "5.0": { max: 5.0, formula: "% ÷ 20", label: "5.0 Scale" },
+  "4.0": { max: 4.0, formula: "% ÷ 25", label: "4.0 Scale (US)" },
 };
 
 // Animations
@@ -122,7 +123,7 @@ const percentageFaqs = [
   {
     question: "How to convert percentage to CGPA?",
     answer:
-      "For JNTUH (10.0 scale), divide percentage by 9.5. For 4.0 scale, divide by 25. For 5.0 scale, divide by 20. Formula: CGPA = Percentage ÷ Divisor.",
+      "For JNTUH (10.0 scale), divide percentage by 10 and add 0.5. For 4.0 scale, divide by 25. For 5.0 scale, divide by 20.",
   },
   {
     question: "Is this conversion accurate?",
@@ -240,7 +241,7 @@ export default function PercentageToCGPACalculator() {
     setLoading(true);
 
     setTimeout(() => {
-      const cgpa = +(percentageNum / currentScale.percentageDivisor).toFixed(2);
+      const cgpa = +percentageToCgpa(percentageNum, currentScale.max).toFixed(2);
       const finalCGPA = Math.min(cgpa, currentScale.max);
 
       let grade = "F";
@@ -312,7 +313,7 @@ export default function PercentageToCGPACalculator() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
             <Link
               href="/calculators"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
             >
               <ArrowLeft className="w-3 h-3" /> All Calculators
             </Link>
@@ -358,7 +359,7 @@ export default function PercentageToCGPACalculator() {
 
                 {/* Scale Selector */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-400 mb-3">
+                  <label className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400 mb-3">
                     Grading Scale
                   </label>
                   <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl gap-1">
@@ -439,7 +440,7 @@ export default function PercentageToCGPACalculator() {
 
                 {/* Keyboard hint */}
                 {percentage && !loading && (
-                  <p className="text-center text-xs text-gray-400">
+                  <p className="text-center text-xs text-gray-500 dark:text-gray-400">
                     Press{" "}
                     <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded border border-gray-300 dark:border-gray-600 font-mono text-[11px]">
                       Enter ↵
@@ -491,7 +492,7 @@ export default function PercentageToCGPACalculator() {
                       <p className="font-display font-bold text-gray-700 dark:text-gray-300 mb-1">
                         Your CGPA appears here
                       </p>
-                      <p className="text-sm text-gray-400">
+                      <p className="text-sm text-gray-500 dark:text-gray-400">
                         Enter your percentage and hit Calculate
                       </p>
                     </div>
@@ -567,7 +568,7 @@ export default function PercentageToCGPACalculator() {
                         {/* Scale + Divisor mini-cards */}
                         <div className="grid grid-cols-2 gap-3 mb-4">
                           <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 mb-1">
+                            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400 mb-1">
                               Scale
                             </p>
                             <p className="font-display font-black text-xl text-gray-900 dark:text-white">
@@ -575,11 +576,11 @@ export default function PercentageToCGPACalculator() {
                             </p>
                           </div>
                           <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 mb-1">
-                              Divisor
+                            <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400 mb-1">
+                              Formula
                             </p>
                             <p className="font-display font-black text-xl text-gray-900 dark:text-white">
-                              ÷{GradeScales[scale].percentageDivisor}
+                              {GradeScales[scale].formula}
                             </p>
                           </div>
                         </div>
@@ -713,9 +714,9 @@ export default function PercentageToCGPACalculator() {
                   </p>
                   <p className="text-sm text-amber-800 dark:text-amber-300 leading-relaxed">
                     This conversion is <strong>approximate</strong>. Different universities have
-                    different conversion formulas — some use{" "}
+                    different conversion formulas — JNTUH uses{" "}
                     <code className="font-mono text-[12px] bg-amber-100 dark:bg-amber-900/40 px-1 rounded">
-                      CGPA = (% − 0.5) × 10
+                      CGPA = % ÷ 10 + 0.5
                     </code>
                     , others use{" "}
                     <code className="font-mono text-[12px] bg-amber-100 dark:bg-amber-900/40 px-1 rounded">

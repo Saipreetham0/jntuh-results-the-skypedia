@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import axios from 'axios';
 import { rateLimit, getClientIp } from '@/server/rate-limit';
 import { getUpstreamHeaders } from '@/server/upstream';
+import { ROLL_NUMBER_RE, normalizeRollNumber } from '@/lib/roll-number';
 
 export async function GET(request: Request) {
   const rl = rateLimit(getClientIp(request), { limit: 30, windowMs: 60_000 });
@@ -14,10 +15,13 @@ export async function GET(request: Request) {
 
   try {
     const { searchParams } = new URL(request.url);
-    const rollNumber = searchParams.get('rollNumber');
+    const rollNumber = normalizeRollNumber(searchParams.get('rollNumber'));
 
     if (!rollNumber) {
       return NextResponse.json({ detail: "Roll number is required" }, { status: 422 });
+    }
+    if (!ROLL_NUMBER_RE.test(rollNumber)) {
+      return NextResponse.json({ detail: "Invalid roll number format. Expected pattern: 20J25A0501" }, { status: 422 });
     }
 
     const response = await axios.get(

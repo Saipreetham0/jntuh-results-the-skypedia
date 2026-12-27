@@ -1,8 +1,11 @@
 import { NextResponse } from "next/server";
 import { BrevoClient } from "@getbrevo/brevo";
+import { siteConfig } from "@/config/site";
 import { rateLimit, getClientIp } from "@/server/rate-limit";
 
 export const runtime = "nodejs";
+
+const LIST_IDS = [2];
 
 const brevo = new BrevoClient({ apiKey: process.env.BREVO_API_KEY || '' });
 
@@ -22,13 +25,13 @@ export async function POST(request: Request) {
   }
 
   const origin = request.headers.get('origin');
-  if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
     return NextResponse.json({ success: false, message: 'Forbidden' }, { status: 403 });
   }
 
   try {
     const body = await request.json();
-    const { email, listIds = [2] } = body;
+    const { email } = body;
 
     // Validate email
     if (!email || typeof email !== 'string') {
@@ -39,16 +42,26 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, message: "Invalid email address" }, { status: 400 });
     }
 
-    const data = await brevo.contacts.createContact({
-      email,
-      listIds,
-      updateEnabled: true,
-    });
+    // Double opt-in needs a Brevo template; without one, contacts are added directly.
+    const templateId = Number(process.env.BREVO_DOI_TEMPLATE_ID);
+    if (templateId) {
+      await brevo.contacts.createDoiContact({
+        email,
+        includeListIds: LIST_IDS,
+        templateId,
+        redirectionUrl: siteConfig.url,
+      });
+      return NextResponse.json({
+        success: true,
+        message: "Almost done! Check your inbox and confirm your email.",
+      });
+    }
+
+    await brevo.contacts.createContact({ email, listIds: LIST_IDS, updateEnabled: true });
 
     return NextResponse.json({
       success: true,
       message: "Successfully subscribed!",
-      data,
     });
   } catch (error) {
     if (error && typeof error === 'object' && 'body' in error) {

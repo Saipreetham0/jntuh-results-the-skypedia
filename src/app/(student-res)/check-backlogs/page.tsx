@@ -6,7 +6,7 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import WebApplicationSchema from '@/components/seo/WebApplicationSchema';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'JNTUH Backlogs Checker - Check Your Pending Subjects (R22, R18, R16)',
+  title: 'JNTUH Backlogs Checker (R22, R18, R16)',
   description: 'Check all your pending backlogs from JNTUH engineering courses. Get a complete list of failed subjects across all semesters instantly.',
   path: '/check-backlogs'
 });

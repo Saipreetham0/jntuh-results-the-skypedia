@@ -2,7 +2,8 @@
 
 import Script from "next/script";
 import { usePathname, useSearchParams } from "next/navigation";
-import { useEffect, Suspense } from "react";
+import { useEffect, useRef, Suspense } from "react";
+import { redactRollNumbers } from "@/lib/roll-number";
 
 interface GoogleAnalyticsProps {
   measurementId: string;
@@ -25,6 +26,11 @@ export const trackGAEvent = (
   value?: number
 ) => {
   if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    if (params && typeof params === "object") {
+      params = Object.fromEntries(
+        Object.entries(params).map(([k, v]) => [k, typeof v === "string" ? redactRollNumbers(v) : v])
+      );
+    }
     if (typeof params === "string") {
       window.gtag("event", action, {
         event_category: params,
@@ -43,6 +49,7 @@ export const trackGAEvent = (
 function GAPageTracker({ measurementId }: { measurementId: string }) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
+  const isFirstView = useRef(true);
 
   // Send page_view on every pathname or query param transition
   useEffect(() => {
@@ -50,16 +57,24 @@ function GAPageTracker({ measurementId }: { measurementId: string }) {
       return;
     }
 
+    // The inline gtag config already reports the first view
+    if (isFirstView.current) {
+      isFirstView.current = false;
+      return;
+    }
+
     const search = searchParams?.toString();
     const fullPath = search ? `${pathname}?${search}` : pathname;
 
     if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", "page_view", {
-        page_title: typeof document !== "undefined" ? document.title : "",
-        page_location: typeof window !== "undefined" ? window.location.href : "",
-        page_path: fullPath,
-        send_to: measurementId,
-      });
+      const page = {
+        page_title: redactRollNumbers(document.title),
+        page_location: redactRollNumbers(window.location.href),
+        page_path: redactRollNumbers(fullPath),
+      };
+      // "set" so later events on this page (clicks, web vitals) are redacted too
+      window.gtag("set", page);
+      window.gtag("event", "page_view", { ...page, send_to: measurementId });
     }
   }, [pathname, searchParams, measurementId]);
 
@@ -140,8 +155,15 @@ export default function GoogleAnalytics({ measurementId }: GoogleAnalyticsProps)
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
+            // Same pattern as redactRollNumbers: hall ticket numbers must not reach analytics
+            var redact = function(s){return s.replace(/(^|[^A-Z0-9])[0-9]{2}[A-Z0-9]{2}[0-9][A-Z][0-9]{2}[A-Z0-9]{2}(?![A-Z0-9])/gi, '$1REDACTED');};
+            gtag('set', {
+              page_title: redact(document.title),
+              page_location: redact(window.location.href),
+              page_path: redact(window.location.pathname + window.location.search),
+              page_referrer: redact(document.referrer)
+            });
             gtag('config', '${measurementId}', {
-              page_path: window.location.pathname + window.location.search,
               send_page_view: true
             });
           `,

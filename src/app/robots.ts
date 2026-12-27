@@ -8,11 +8,8 @@ export default function robots(): MetadataRoute.Robots {
             allow: '/',
             disallow: [
                 '/api/',
-                '/admin/',
                 '/dashboard/',
                 '/private/',
-                '/notifications/verify',
-                '/result-alerts/verify',
                 '/offline',
             ],
         },

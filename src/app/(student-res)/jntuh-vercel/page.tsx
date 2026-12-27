@@ -6,8 +6,8 @@ import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema';
 import FAQSectionDynamic from '@/components/seo/FAQSectionDynamic';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'JNTUH Results (jntuh.vercel.app Alternative) | Faster & Free | TheSkypedia',
-  description: "Looking for jntuh.vercel.app or the JNTUH Vercel results tool? You've found the right place. TheSkypedia is the fastest JNTUH results portal — check B.Tech results, CGPA calculator, backlogs & more.",
+  title: 'JNTUH Results: jntuh.vercel.app Alternative',
+  description: "Looking for jntuh.vercel.app? TheSkypedia is an independent alternative for JNTUH B.Tech results, CGPA calculation and backlogs.",
   path: '/jntuh-vercel',
 });
 
@@ -15,7 +15,7 @@ const features = [
   { icon: Zap, title: 'Instant Results', desc: 'Results load in under 2 seconds, even during peak traffic after result announcements.' },
   { icon: Calculator, title: 'CGPA Calculator', desc: 'Calculate CGPA, SGPA, convert to percentage — all official JNTUH R22/R18/R16 formulas.' },
   { icon: Shield, title: 'Consolidated View', desc: 'View all your semester results, grade history, and CGPA trend in a single dashboard.' },
-  { icon: Bell, title: 'Result Alerts', desc: 'Get email alerts the moment new JNTUH results are published — never miss a result.' },
+  { icon: Bell, title: 'Result Alerts', desc: 'Subscribe for JNTUH result news and announcements by email.' },
 ];
 
 const faqs = [

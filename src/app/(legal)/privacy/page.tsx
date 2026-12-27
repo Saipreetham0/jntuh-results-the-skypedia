@@ -44,9 +44,8 @@ export default function PrivacyPolicyPage() {
                     <p>We may collect the following personal information:</p>
                     <ul>
                         <li><strong>Roll Number:</strong> Your JNTUH student roll number for result retrieval</li>
-                        <li><strong>Email Address:</strong> For result alerts and notifications</li>
-                        <li><strong>Phone Number:</strong> Optional, for SMS notifications</li>
-                        <li><strong>Name:</strong> If you contact us or create an account</li>
+                        <li><strong>Email Address:</strong> For result updates you subscribe to</li>
+                        <li><strong>Name:</strong> If you contact us</li>
                     </ul>
 
                     <h3>2.2 Automatically Collected Information</h3>
@@ -68,7 +67,7 @@ export default function PrivacyPolicyPage() {
                     <h2>3. How We Use Your Information</h2>
                     <ul>
                         <li><strong>Result Services:</strong> To fetch and display your JNTUH results</li>
-                        <li><strong>Notifications:</strong> To send result alerts when new results are declared</li>
+                        <li><strong>Notifications:</strong> To send result news if you subscribe</li>
                         <li><strong>Analytics:</strong> To improve our services</li>
                         <li><strong>Communication:</strong> To respond to your inquiries</li>
                     </ul>
@@ -115,7 +114,7 @@ export default function PrivacyPolicyPage() {
                 <section>
                     <h2>7. Third-Party Services</h2>
                     <p>
-                        Our website uses various third-party services for advertising (Google AdSense), analytics (Google Analytics), communication (Resend), and hosting/backend (Vercel, Supabase).
+                        Our website uses various third-party services for advertising (Google AdSense), analytics (Google Analytics), email (Resend, Brevo), and hosting (Vercel).
                     </p>
                     <p>
                         Note that JNTUH Results - The Skypedia has no access to or control over these cookies that are used by third-party advertisers. You should consult the respective Privacy Policies of these third-party ad servers for more detailed information.

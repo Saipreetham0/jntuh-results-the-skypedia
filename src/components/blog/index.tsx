@@ -48,14 +48,14 @@ const HomepageBlog: React.FC = () => {
               <div className="p-6 flex flex-col flex-1">
                 {/* Article number + tags row */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="font-display text-xs font-black text-gray-200 dark:text-gray-700 tabular-nums select-none">
+                  <span aria-hidden="true" className="font-display text-xs font-black text-gray-500 dark:text-gray-400 tabular-nums select-none">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {guide.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400"
+                        className="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400"
                       >
                         {tag}
                       </span>

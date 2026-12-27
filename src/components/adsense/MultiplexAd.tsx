@@ -52,7 +52,7 @@ const MultiplexAd: React.FC<MultiplexAdProps> = ({ adSlot, className = "" }) => 
   return (
     <div className={`w-full my-6 ${className}`}>
       <div className="text-center mb-2">
-        <p className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest font-medium">
+        <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-widest font-medium">
           Sponsored
         </p>
       </div>

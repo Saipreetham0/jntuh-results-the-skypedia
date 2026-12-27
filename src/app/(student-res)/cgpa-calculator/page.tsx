@@ -1,5 +1,6 @@
 "use client";
 
+import { cgpaToPercentage } from "@/lib/gpa";
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -229,7 +230,7 @@ const CGPACalculator = () => {
       });
 
       const cgpa = totalWeightedPoints / totalCredits;
-      const percentage = (cgpa - 0.5) * 10; // JNTUH formula
+      const percentage = cgpaToPercentage(cgpa, GradeScales[scale].max);
 
       setResult({ cgpa, percentage, totalCredits });
       setLoading(false);
@@ -344,7 +345,7 @@ const CGPACalculator = () => {
                         className={`flex-1 py-2.5 rounded-lg text-sm font-bold transition-all ${
                           scale === key
                             ? "bg-white dark:bg-gray-700 text-[#1C61E7] shadow-sm"
-                            : "text-gray-500 hover:text-gray-700 dark:hover:text-gray-300"
+                            : "text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300"
                         }`}
                       >
                         {key}
@@ -358,7 +359,7 @@ const CGPACalculator = () => {
                   <div className="col-span-1" />
                   <div className="col-span-5">
                     <div className="flex items-center gap-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">SGPA</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">SGPA</p>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <HelpCircle className="w-3 h-3 text-gray-300 cursor-help" />
@@ -371,7 +372,7 @@ const CGPACalculator = () => {
                   </div>
                   <div className="col-span-5">
                     <div className="flex items-center gap-1">
-                      <p className="text-xs font-bold uppercase tracking-wider text-gray-400">Credits</p>
+                      <p className="text-xs font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Credits</p>
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <HelpCircle className="w-3 h-3 text-gray-300 cursor-help" />
@@ -456,7 +457,7 @@ const CGPACalculator = () => {
                     {loading ? "Calculating..." : "Calculate CGPA"}
                   </button>
 
-                  <p className="text-xs text-center text-gray-400">
+                  <p className="text-xs text-center text-gray-500 dark:text-gray-400">
                     Press{" "}
                     <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs font-mono text-gray-600 dark:text-gray-300">
                       Enter ↵
@@ -527,7 +528,7 @@ const CGPACalculator = () => {
                             <p className="font-display text-2xl font-extrabold text-gray-900 dark:text-white leading-none">
                               {result.percentage.toFixed(1)}%
                             </p>
-                            <p className="text-[10px] text-gray-400 mt-0.5">Percentage</p>
+                            <p className="text-[10px] text-gray-500 dark:text-gray-400 mt-0.5">Percentage</p>
                           </div>
                         </div>
                       );

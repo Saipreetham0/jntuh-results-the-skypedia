@@ -9,7 +9,7 @@ import YouMightAlsoNeed from '@/components/ui/YouMightAlsoNeed';
 import NextStepCTA from '@/components/ui/NextStepCTA';
 
 export const metadata: Metadata = generateMetadata({
-    title: 'JNTUH Results Hub | Check B.Tech, B.Pharmacy, MBA, M.Tech Results',
+    title: 'JNTUH Results Hub | B.Tech, MBA & M.Tech Results',
     description: 'One-stop hub for all JNTUH results. Check regular, supply, and fast server results. Download mark sheets and check backlogs.',
     path: '/results-hub',
     keywords: ['JNTUH results', 'B.Tech results', 'supply results', 'fast results', 'mark sheet download', 'JNTUH exam results'],
@@ -18,8 +18,8 @@ export const metadata: Metadata = generateMetadata({
 const resultCategories = [
     {
         title: 'Fast Results Server',
-        description: 'Lightning-fast results checking without slowdowns. Our dedicated server ensures instant access.',
-        href: '/results/fast',
+        description: 'A lightweight results page for busy result days.',
+        href: '/jntuh-results-checker-fast-server',
         readTime: '1 min',
         popularity: 99,
         category: 'Featured',
@@ -28,8 +28,8 @@ const resultCategories = [
     },
     {
         title: 'Regular Results',
-        description: 'Check official JNTUH regular exam results for all courses and semesters.',
-        href: '/results',
+        description: 'Check your marks, grades and SGPA with your hall ticket number.',
+        href: '/jntuh-results',
         readTime: '2 min',
         popularity: 95,
         category: 'Featured',
@@ -37,9 +37,9 @@ const resultCategories = [
         badge: 'Most Used',
     },
     {
-        title: 'Supply Results',
-        description: 'Check supplementary exam results and backlog clearance information.',
-        href: '/results/supply',
+        title: 'Supplementary Exams Guide',
+        description: 'Who can apply, how to apply, fees, and what happens to your CGPA after clearing a backlog.',
+        href: '/blog/jntuh-supplementary-exam-guide',
         readTime: '2 min',
         popularity: 88,
         category: 'Results',
@@ -48,7 +48,7 @@ const resultCategories = [
     {
         title: 'Backlog Checker',
         description: 'Check all your backlogs in one place. Track and plan your backlog clearance.',
-        href: '/backlogs',
+        href: '/check-backlogs',
         readTime: '3 min',
         popularity: 85,
         category: 'Tools',
@@ -57,22 +57,39 @@ const resultCategories = [
     {
         title: 'Consolidated Results',
         description: 'View all semester results in one consolidated view.',
-        href: '/results/consolidated',
+        href: '/consolidated-results',
         readTime: '3 min',
         popularity: 80,
         category: 'Results',
         icon: <FileSearch className="w-6 h-6" />,
     },
     {
-        title: 'Semester Results Archive',
-        description: 'Access previous semester results and historical data.',
-        href: '/results/archive',
+        title: 'Semester Wise Results',
+        description: 'Check the result of one semester with your roll number.',
+        href: '/semester-wise-results',
         readTime: '2 min',
         popularity: 75,
         category: 'Results',
         icon: <FileSearch className="w-6 h-6" />,
     },
 ];
+
+const moreResults = [
+    { name: 'MBA Results', href: '/mba-results' },
+    { name: 'M.Tech Results', href: '/mtech-results' },
+    { name: 'Class Toppers', href: '/class-toppers' },
+    { name: 'Grace Marks Eligibility', href: '/grace-marks-eligibility' },
+    { name: 'JNTUH Vercel Alternative', href: '/jntuh-vercel' },
+    { name: 'Result Notifications', href: '/notifications' },
+];
+
+const semesterLinks = ['r22', 'r18'].map((reg) => ({
+    regulation: reg.toUpperCase(),
+    links: ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2'].map((sem) => ({
+        name: `${reg.toUpperCase()} ${sem} Results`,
+        href: `/results/${reg}/${sem}`,
+    })),
+}));
 
 const relatedTools = [
     {
@@ -81,12 +98,12 @@ const relatedTools = [
         href: '/calculators',
     },
     {
-        title: 'Mark Sheet Download Guide',
-        href: '/blog/how-to-download-jntuh-marksheet',
+        title: 'Conversion Certificate Guide',
+        href: '/blog/jntuh-cgpa-percentage-conversion-certificate',
     },
     {
-        title: 'Result Analysis Tips',
-        href: '/blog/understanding-jntuh-results',
+        title: 'Grading System Explained',
+        href: '/blog/jntuh-grading-system-explained',
     },
 ];
 
@@ -121,7 +138,7 @@ export default function ResultsHubPage() {
                     <div className="flex flex-wrap items-center justify-center gap-4 mt-6">
                         <span className="inline-flex items-center gap-2 px-4 py-2 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 rounded-full text-sm font-medium">
                             <Star className="w-4 h-4" />
-                            99.9% Uptime
+                            Free to Use
                         </span>
                         <span className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 rounded-full text-sm font-medium">
                             <FileSearch className="w-4 h-4" />
@@ -137,7 +154,7 @@ export default function ResultsHubPage() {
                 {/* Featured Results */}
                 <div className="mb-16">
                     <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                        <TrendingUp className="w-6 h-6 text-green-600" />
+                        <TrendingUp className="w-6 h-6 text-green-700" />
                         Quick Access
                     </h2>
 
@@ -149,13 +166,13 @@ export default function ResultsHubPage() {
                                 className="group relative p-6 bg-white dark:bg-gray-800 rounded-xl border-2 border-green-200 dark:border-green-700 hover:border-green-500 dark:hover:border-green-500 hover:shadow-lg transition-all"
                             >
                                 {result.badge && (
-                                    <div className="absolute top-4 right-4 px-2 py-1 bg-green-600 text-white text-xs font-bold rounded-full">
+                                    <div className="absolute top-4 right-4 px-2 py-1 bg-green-700 text-white text-xs font-bold rounded-full">
                                         {result.badge}
                                     </div>
                                 )}
 
                                 <div className="flex items-start gap-4">
-                                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 flex items-center justify-center">
+                                    <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400 flex items-center justify-center">
                                         {result.icon}
                                     </div>
 
@@ -174,7 +191,7 @@ export default function ResultsHubPage() {
                                                 {result.readTime}
                                             </span>
 
-                                            <span className="inline-flex items-center gap-1 text-green-600 dark:text-green-400 font-medium text-sm group-hover:gap-2 transition-all">
+                                            <span className="inline-flex items-center gap-1 text-green-700 dark:text-green-400 font-medium text-sm group-hover:gap-2 transition-all">
                                                 Check Now
                                                 <ArrowRight className="w-4 h-4" />
                                             </span>
@@ -222,6 +239,28 @@ export default function ResultsHubPage() {
                             </Link>
                         ))}
                     </div>
+                </div>
+
+                <div className="mb-12 space-y-8">
+                    <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
+                        Results by Semester
+                    </h2>
+                    {[...semesterLinks, { regulation: 'More', links: moreResults }].map((group) => (
+                        <div key={group.regulation}>
+                            <h3 className="font-bold text-gray-900 dark:text-white mb-3">
+                                {group.regulation === 'More' ? 'More results and tools' : `B.Tech ${group.regulation}`}
+                            </h3>
+                            <ul className="grid grid-cols-2 md:grid-cols-4 gap-3">
+                                {group.links.map((link) => (
+                                    <li key={link.href}>
+                                        <Link href={link.href} className="block px-4 py-3 bg-white dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700 text-sm font-medium text-gray-700 dark:text-gray-200 hover:border-green-500 transition-colors">
+                                            {link.name}
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))}
                 </div>
 
                 <YouMightAlsoNeed

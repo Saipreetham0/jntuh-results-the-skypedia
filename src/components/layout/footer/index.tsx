@@ -50,6 +50,9 @@ const socialLinks: SocialLink[] = [
 const quickLinks: FooterLink[] = [
   { name: "Home", href: "/" },
   { name: "JNTUH Results", href: "/jntuh-results" },
+  { name: "Results Hub", href: "/results-hub" },
+  { name: "MBA Results", href: "/mba-results" },
+  { name: "M.Tech Results", href: "/mtech-results" },
   { name: "Check Backlogs", href: "/check-backlogs" },
   { name: "Consolidated Results", href: "/consolidated-results" },
   { name: "About Us", href: "/about-us" },
@@ -65,6 +68,9 @@ const resourceLinks: FooterLink[] = [
   { name: "JNTUH Syllabus", href: "/syllabus" },
   { name: "B.Tech Colleges", href: "/btech-colleges-tg" },
   { name: "Academic Calendar", href: "/calendar" },
+  { name: "Guides", href: "/guides" },
+  { name: "Grace Marks Eligibility", href: "/grace-marks-eligibility" },
+  { name: "Class Toppers", href: "/class-toppers" },
   { name: "FAQ", href: "/faq" },
 ];
 
@@ -115,10 +121,10 @@ const Footer: React.FC = () => {
 
           {/* Quick Links with Hover Effects */}
           <div>
-            <h4 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
+            <h2 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#1C61E7] rounded-full" />
               Navigation
-            </h4>
+            </h2>
             <ul className="space-y-4">
               {quickLinks.map((link) => (
                 <li key={link.name}>
@@ -137,10 +143,10 @@ const Footer: React.FC = () => {
 
           {/* Student Tools Section */}
           <div>
-            <h4 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
+            <h2 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#21C15E] rounded-full" />
               Student Tools
-            </h4>
+            </h2>
             <ul className="space-y-4">
               {resourceLinks.map((link) => (
                 <li key={link.name}>
@@ -159,10 +165,10 @@ const Footer: React.FC = () => {
 
           {/* Contact Section using Semantic <address> */}
           <div className="space-y-8">
-            <h4 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
+            <h2 className="text-xs font-semibold text-gray-900 dark:text-white uppercase tracking-[0.2em] mb-8 flex items-center gap-3">
               <span className="w-8 h-[2px] bg-[#1C61E7] rounded-full" />
               Office
-            </h4>
+            </h2>
             <address className="not-italic space-y-5">
               <a
                 href={`mailto:${siteConfig.contact.email}`}
@@ -173,7 +179,7 @@ const Footer: React.FC = () => {
                   <Mail className="h-5 w-5 text-[#1C61E7]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Email</span>
+                  <span className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest">Email</span>
                   <span className="text-sm font-medium truncate max-w-[150px] sm:max-w-none">{siteConfig.contact.email}</span>
                 </div>
               </a>
@@ -183,7 +189,7 @@ const Footer: React.FC = () => {
                   <MapPin className="h-5 w-5 text-[#21C15E]" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-widest">Location</span>
+                  <span className="text-[10px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-widest">Location</span>
                   <span className="text-sm font-medium">{siteConfig.contact.location}</span>
                 </div>
               </div>
@@ -198,32 +204,23 @@ const Footer: React.FC = () => {
           <div className="relative z-10 max-w-2xl mx-auto">
             <div className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-white dark:bg-gray-800 rounded-full shadow-lg border border-gray-100 dark:border-gray-700 animate-bounce">
               <Heart className="w-4 h-4 text-red-500 fill-red-500" />
-              <span className="text-[11px] font-semibold uppercase text-gray-900 dark:text-white tracking-widest">Join 50k+ Students</span>
+              <span className="text-[11px] font-semibold uppercase text-gray-900 dark:text-white tracking-widest">Join the Community</span>
             </div>
 
-            <h3 className="text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-4 tracking-tighter">
+            <h2 className="text-3xl md:text-4xl font-semibold text-gray-900 dark:text-white mb-4 tracking-tighter">
               Never Miss an Update
-            </h3>
+            </h2>
             <p className="text-gray-500 dark:text-gray-400 font-normal mb-10 max-w-lg mx-auto leading-relaxed">
-              Get JNTUH results notifications, exam updates, and academic resource alerts directly in your inbox.
+              Get JNTUH news, exam updates and new guides in your inbox.
             </p>
 
-            <form className="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto">
-              <input
-                type="email"
-                placeholder="yourname@gmail.com"
-                className="px-6 py-4 w-full sm:flex-1 bg-white dark:bg-gray-800 border-2 border-gray-100 dark:border-gray-700 rounded-2xl text-sm font-medium shadow-inner focus:outline-none focus:ring-2 focus:ring-[#1C61E7] transition-all"
-                required
-                aria-label="Email address for result notifications"
-              />
-              <button
-                type="submit"
-                className="group flex items-center justify-center gap-2 px-8 py-4 bg-[#1C61E7] hover:bg-[#1C61E7]/90 text-white font-semibold rounded-2xl shadow-xl shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
-              >
-                <span>Notify Me</span>
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
+            <Link
+              href="/result-alerts"
+              className="group inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#1C61E7] hover:bg-[#1C61E7]/90 text-white font-semibold rounded-2xl shadow-xl shadow-blue-500/25 transition-all hover:scale-105 active:scale-95"
+            >
+              <span>Subscribe to the Newsletter</span>
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
         </div>
 
@@ -237,7 +234,7 @@ const Footer: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-center gap-8">
             <div className="flex flex-col items-center md:items-start gap-1">
               <span className="text-sm font-semibold text-gray-900 dark:text-white">&copy; {new Date().getFullYear()} {siteConfig.brand.creator.toUpperCase()}</span>
-              <span className="text-xs font-medium text-gray-400">Official Results Companion • All rights reserved</span>
+              <span className="text-xs font-medium text-gray-500 dark:text-gray-400">Independent Student Resource • All rights reserved</span>
             </div>
 
             <div className="flex items-center gap-6">
@@ -245,7 +242,7 @@ const Footer: React.FC = () => {
                 <Link
                   key={text}
                   href={`/${text.toLowerCase().replace(' ', '-')}`}
-                  className="text-[11px] font-semibold uppercase tracking-widest text-gray-400 hover:text-[#1C61E7] transition-colors"
+                  className="text-[11px] font-semibold uppercase tracking-widest text-gray-500 dark:text-gray-400 hover:text-[#1C61E7] transition-colors"
                 >
                   {text}
                 </Link>

@@ -277,7 +277,7 @@ export default function MarksPercentageCalculator() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
             <Link
               href="/calculators"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
             >
               <ArrowLeft className="w-3 h-3" /> All Calculators
             </Link>
@@ -411,7 +411,7 @@ export default function MarksPercentageCalculator() {
 
                 {/* Keyboard hint */}
                 {totalMarks && obtainedMarks && !loading && (
-                  <p className="text-center text-xs text-gray-400">
+                  <p className="text-center text-xs text-gray-500 dark:text-gray-400">
                     Press{" "}
                     <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded border border-gray-300 dark:border-gray-600 font-mono text-[11px]">
                       Enter ↵
@@ -503,7 +503,7 @@ export default function MarksPercentageCalculator() {
                             <p className="text-xl font-display font-extrabold text-gray-900 dark:text-white">
                               {result.percentage.toFixed(2)}%
                             </p>
-                            <p className="text-[10px] text-gray-400 uppercase tracking-wide">Score</p>
+                            <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-wide">Score</p>
                           </div>
                         </div>
                       );
@@ -563,7 +563,7 @@ export default function MarksPercentageCalculator() {
                   <h3 className="font-display text-lg font-bold text-gray-800 dark:text-gray-100 mb-2">
                     Ready to Calculate?
                   </h3>
-                  <p className="text-sm text-gray-400 max-w-[220px] leading-relaxed">
+                  <p className="text-sm text-gray-500 dark:text-gray-400 max-w-[220px] leading-relaxed">
                     Enter your marks on the left and your percentage will appear here instantly.
                   </p>
                 </div>
@@ -666,7 +666,7 @@ export default function MarksPercentageCalculator() {
                       </span>
                     </div>
                     <div className="flex items-center gap-4">
-                      <span className="text-sm text-gray-400 dark:text-gray-500">{row.label}</span>
+                      <span className="text-sm text-gray-500 dark:text-gray-400">{row.label}</span>
                       <span className="text-sm font-black text-gray-900 dark:text-white w-10 text-right">
                         {row.grade}
                       </span>

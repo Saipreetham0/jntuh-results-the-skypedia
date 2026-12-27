@@ -58,7 +58,7 @@ const AnnouncementBar: React.FC<AnnouncementBarProps> = ({
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-300 opacity-75" />
           <span className="relative inline-flex rounded-full h-2 w-2 bg-green-400" />
         </span>
-        <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white/70">
+        <span className="text-[10px] font-black uppercase tracking-[0.14em] text-white">
           New
         </span>
         <span className="w-px h-3 bg-white/20 mx-0.5" />
@@ -71,7 +71,7 @@ const AnnouncementBar: React.FC<AnnouncementBarProps> = ({
 
       {/* Inline CTA */}
       {showCTA && (
-        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-white/80 hover:text-white transition-colors group-hover:text-white">
+        <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-bold text-white transition-colors group-hover:text-white">
           {ctaText}
           <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" />
         </span>

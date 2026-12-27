@@ -1,8 +1,8 @@
 'use client';
 
+import { normalizeRollNumber } from '@/lib/roll-number';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ResponsiveAd, InContentAd } from "@/components/adsense";
 import AD_SLOTS from "@/config/adSlots";
@@ -61,8 +61,7 @@ export default function SemesterResultsClient({
     title = "Semester Results",
     description = "Look up results for any specific semester quickly and accurately."
 }: SemesterResultsClientProps) {
-    const searchParams = useSearchParams();
-    const [rollNumber, setRollNumber] = useState(searchParams?.get('rollNumber') || defaultRollNumber || '');
+    const [rollNumber, setRollNumber] = useState(defaultRollNumber.toUpperCase());
     const [loading, setLoading] = useState(false);
     const [results, setResults] = useState<StudentResult | null>(null);
     const [error, setError] = useState('');
@@ -141,7 +140,8 @@ export default function SemesterResultsClient({
     };
 
     useEffect(() => {
-        const urlRollNumber = searchParams?.get('rollNumber') || defaultRollNumber;
+        // Read the URL here, not via useSearchParams, so the page (and its h1) is server-rendered
+        const urlRollNumber = normalizeRollNumber(new URLSearchParams(window.location.search).get('rollNumber') || defaultRollNumber);
         if (urlRollNumber && !hasFetchedRef.current) {
             setRollNumber(urlRollNumber);
             hasFetchedRef.current = true;
@@ -219,6 +219,7 @@ export default function SemesterResultsClient({
                     <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
                         <input
                             type="text"
+                            aria-label="Hall ticket number"
                             value={rollNumber}
                             onChange={(e) => setRollNumber(e.target.value.toUpperCase())}
                             placeholder="Enter Roll Number (e.g., 20J25A0501)"

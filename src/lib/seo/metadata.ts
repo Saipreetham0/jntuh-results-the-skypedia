@@ -14,15 +14,15 @@ export function generatePageMetadata({
   description,
   keywords,
   canonical,
-  ogImage = 'https://jntuhresults.theskypedia.com/og-image-default.jpg',
+  ogImage = 'https://jntuhresults.theskypedia.com/homepage.jpg',
   noindex = false,
 }: PageMetadata): Metadata {
-  const fullTitle = `${title} | JNTUH Results - TheSkypedia`;
+  const fullTitle = `${title} | JNTUH Results`;
   const baseUrl = 'https://jntuhresults.theskypedia.com';
   const canonicalUrl = canonical || baseUrl;
 
   return {
-    title: fullTitle,
+    title: { absolute: fullTitle },
     description,
     keywords: keywords.join(', '),
 
@@ -78,8 +78,8 @@ export function generatePageMetadata({
 // Specific metadata generators for calculator pages
 export const calculatorMetadata = {
   cgpaCalculator: (): Metadata => generatePageMetadata({
-    title: 'JNTUH CGPA Calculator Online - Free GPA Calculator for R22, R20, R18',
-    description: 'Calculate JNTUH CGPA instantly with our free online calculator. Supports R22, R20, R18, R16 regulations. Get semester-wise CGPA, percentage conversion, and grade analysis for B.Tech & M.Tech students.',
+    title: 'JNTUH CGPA Calculator (R22, R20, R18)',
+    description: 'Free JNTUH CGPA calculator for R22, R20, R18 and R16. Enter your SGPA and credits to get your CGPA and percentage.',
     keywords: [
       'JNTUH CGPA Calculator',
       'CGPA Calculator JNTUH',
@@ -95,12 +95,11 @@ export const calculatorMetadata = {
       'CGPA Calculator for JNTUH Students',
     ],
     canonical: 'https://jntuhresults.theskypedia.com/cgpa-calculator',
-    ogImage: 'https://jntuhresults.theskypedia.com/og-cgpa-calculator.jpg',
   }),
 
   cgpaToPercentage: (): Metadata => generatePageMetadata({
-    title: 'CGPA to Percentage Converter JNTUH - 6.76, 7.5, 8.0 CGPA in % Free',
-    description: 'Convert any JNTUH CGPA to percentage instantly. Official formula: CGPA × 10 = %. Supports 6.76, 7.5, 8.0, 9.0 and all CGPA values. Get conversion certificate formula for R22, R20, R18. Free tool.',
+    title: 'JNTUH CGPA to Percentage Converter',
+    description: 'Convert any JNTUH CGPA to a percentage with the official formula, (CGPA − 0.5) × 10. Free, for R22, R20 and R18.',
     keywords: [
       'CGPA to Percentage JNTUH',
       'JNTUH CGPA to Percentage',
@@ -116,12 +115,11 @@ export const calculatorMetadata = {
       'CGPA to Percentage Conversion Formula',
     ],
     canonical: 'https://jntuhresults.theskypedia.com/cgpa-percentage-converter',
-    ogImage: 'https://jntuhresults.theskypedia.com/og-cgpa-percentage.jpg',
   }),
 
   percentageToCgpa: (): Metadata => generatePageMetadata({
-    title: 'Percentage to CGPA Calculator JNTUH - Free % to Grade Points Converter',
-    description: 'Convert percentage to CGPA instantly for JNTUH R22, R20, R18. Enter your % and get CGPA on 10.0, 4.0 or 5.0 scale with grade, remarks and performance breakdown. Free online tool.',
+    title: 'JNTUH Percentage to CGPA Calculator',
+    description: 'Convert a percentage to CGPA for JNTUH R22, R20 and R18. See the result on a 10, 5 or 4 point scale, with the grade.',
     keywords: [
       'Percentage to CGPA Calculator JNTUH',
       'Percentage to CGPA JNTUH',
@@ -135,12 +133,11 @@ export const calculatorMetadata = {
       'JNTUH % to CGPA',
     ],
     canonical: 'https://jntuhresults.theskypedia.com/percentage-to-cgpa-calculator',
-    ogImage: 'https://jntuhresults.theskypedia.com/og-percentage-cgpa.jpg',
   }),
 
   sgpaToCgpa: (): Metadata => generatePageMetadata({
-    title: 'SGPA to CGPA Calculator JNTUH - Convert Semester GPA to Cumulative Free',
-    description: 'Convert SGPA to CGPA for JNTUH R22, R20, R18. Enter semester-wise SGPA and credits to get your cumulative CGPA instantly with weighted average formula. Supports up to 8 semesters.',
+    title: 'JNTUH SGPA to CGPA Calculator',
+    description: 'Convert SGPA to CGPA for JNTUH R22, R20 and R18. Enter the SGPA and credits for up to 8 semesters to get your weighted CGPA.',
     keywords: [
       'SGPA to CGPA Calculator JNTUH',
       'SGPA to CGPA JNTUH',
@@ -154,12 +151,11 @@ export const calculatorMetadata = {
       'SGPA to CGPA Calculator with Credits',
     ],
     canonical: 'https://jntuhresults.theskypedia.com/sgpa-to-cgpa-calculator',
-    ogImage: 'https://jntuhresults.theskypedia.com/og-sgpa-cgpa.jpg',
   }),
 
   marksPercentage: (): Metadata => generatePageMetadata({
-    title: 'Marks to Percentage Calculator JNTUH - Convert Exam Marks Instantly Free',
-    description: 'Calculate your percentage from obtained marks and total marks for JNTUH exams. Get grade, letter grade (A, B, C) and performance remarks instantly. Free marks percentage calculator for B.Tech students.',
+    title: 'JNTUH Marks to Percentage Calculator',
+    description: 'Work out your percentage and grade from the marks you obtained and the total marks. Free calculator for JNTUH B.Tech students.',
     keywords: [
       'Marks to Percentage Calculator JNTUH',
       'Marks Percentage Calculator',
@@ -174,6 +170,5 @@ export const calculatorMetadata = {
       'Obtained Marks to Percentage',
     ],
     canonical: 'https://jntuhresults.theskypedia.com/marks-percentage-calculator',
-    ogImage: 'https://jntuhresults.theskypedia.com/og-marks-percentage.jpg',
   }),
 };

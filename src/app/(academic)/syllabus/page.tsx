@@ -27,6 +27,27 @@ import { ResponsiveAd, InContentAd } from "@/components/adsense";
 import { AD_SLOTS } from "@/config/adSlots";
 import allPdfsFlat from "@/data/all_syllabus_pdfs_flat.json";
 import ShareButton from "@/components/share-button";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
+import FAQSchema from "@/components/seo/FAQSchema";
+
+const syllabusFaqs = [
+  {
+    question: 'Where can I download the official JNTUH R22 syllabus PDF?',
+    answer: 'You can download the official JNTUH R22 B.Tech, M.Tech, and B.Pharmacy syllabus PDFs directly from our repository or from the JNTUH Online Student Services (OSS) portal. All semesters (1st to 4th year) are available for all branches.',
+  },
+  {
+    question: 'What is the internal and external marks weightage in JNTUH R22?',
+    answer: 'Under the JNTUH R22 regulation, the assessment pattern is 40 marks for Continuous Internal Evaluation (CIE) and 60 marks for Semester End Examination (SEE), compared to 25/75 in R18.',
+  },
+  {
+    question: 'How many credits are required to complete B.Tech in JNTUH R22 & R18?',
+    answer: 'For both R22 and R18 regulations, a student must secure 160 credits for the award of a B.Tech regular degree (120 credits for lateral entry students).',
+  },
+  {
+    question: 'Are autonomous colleges under JNTUH following the same syllabus?',
+    answer: 'No. Autonomous colleges affiliated with JNTUH design their own curriculum approved by their Academic Council. Non-autonomous affiliated colleges strictly follow the university syllabus provided here.',
+  },
+];
 
 interface SyllabusItem {
   title: string;
@@ -188,6 +209,8 @@ export default function SyllabusPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 dark:bg-gray-950 transition-colors duration-300">
+      <BreadcrumbSchema items={[{ name: 'Home', path: '/' }, { name: 'Syllabus', path: '/syllabus' }]} />
+      <FAQSchema faqs={syllabusFaqs} />
       {/* Hero Header */}
       <section className="relative pt-24 pb-14 px-4 sm:px-6 overflow-hidden bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800">
         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 dark:bg-blue-600/20 rounded-full blur-[120px] -z-10" />

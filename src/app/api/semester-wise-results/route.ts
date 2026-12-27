@@ -3,6 +3,8 @@ import { NextResponse } from 'next/server';
 import axios, { AxiosError } from 'axios';
 import { rateLimit, getClientIp } from '@/server/rate-limit';
 import { getUpstreamHeaders } from '@/server/upstream';
+import { bestAttempts, calcGPA, earnedCredits } from '@/lib/gpa';
+import { ROLL_NUMBER_RE, normalizeRollNumber } from '@/lib/roll-number';
 
 /**
  * Error response structure following FastAPI error format
@@ -82,7 +84,7 @@ export async function GET(request: Request) {
   try {
     // Extract query parameters
     const { searchParams } = new URL(request.url);
-    const rollNumber = searchParams.get('rollNumber');
+    const rollNumber = normalizeRollNumber(searchParams.get('rollNumber'));
 
     // Validate roll number
     if (!rollNumber) {
@@ -101,8 +103,7 @@ export async function GET(request: Request) {
     }
 
     // Validate roll number format
-    const rollNumberRegex = /^[0-9]{1,2}[A-Z][0-9]{2}[A-Z][0-9]{4}$/;
-    if (!rollNumberRegex.test(rollNumber)) {
+    if (!ROLL_NUMBER_RE.test(rollNumber)) {
       return NextResponse.json(
         {
           detail: [
@@ -139,70 +140,18 @@ export async function GET(request: Request) {
 
     // Process each semester to add the latest results for each subject
     if (data.results && Array.isArray(data.results)) {
-      data.results.forEach(semester => {
-        const latestSubjectResults = new Map<string, Subject>();
-
-        // Iterate through exams in reverse order (assuming newer exams come later)
-        if (semester.exams && Array.isArray(semester.exams)) {
-          [...semester.exams].reverse().forEach(exam => {
-            if (exam.subjects && Array.isArray(exam.subjects)) {
-              exam.subjects.forEach(subject => {
-                // Only add the subject if it's not already in the map (since we're going newest to oldest)
-                if (!latestSubjectResults.has(subject.subjectCode)) {
-                  latestSubjectResults.set(subject.subjectCode, subject);
-                }
-              });
-            }
-          });
-        }
-
-        // Add the latest results to the semester object
-        semester.latestResults = Array.from(latestSubjectResults.values());
-
-        // Calculate semester GPA and total credits
-        let totalPoints = 0;
-        let totalCredits = 0;
-
-        semester.latestResults.forEach(subject => {
-          if (subject.credits > 0) {
-            // Map grades to points
-            const gradePoints: { [key: string]: number } = {
-              'O': 10,
-              'A+': 9,
-              'A': 8,
-              'B+': 7,
-              'B': 6,
-              'C': 5,
-              'P': 4,
-              'F': 0
-            };
-
-            const points = gradePoints[subject.grades] || 0;
-
-            if (points > 0) { // Only count passing grades
-              totalPoints += points * subject.credits;
-              totalCredits += subject.credits;
-            }
-          }
-        });
-
-        semester.semesterGPA = totalCredits > 0 ? parseFloat((totalPoints / totalCredits).toFixed(2)) : 0;
-        semester.totalCredits = totalCredits;
-      });
-
-      // Calculate overall GPA
-      let overallTotalPoints = 0;
-      let overallTotalCredits = 0;
+      const allSubjects: Subject[] = [];
 
       data.results.forEach(semester => {
-        if (semester.semesterGPA && semester.totalCredits) {
-          overallTotalPoints += semester.semesterGPA * semester.totalCredits;
-          overallTotalCredits += semester.totalCredits;
-        }
+        const subjects = bestAttempts(semester.exams);
+        semester.latestResults = subjects;
+        semester.semesterGPA = Number(calcGPA(subjects).toFixed(2));
+        semester.totalCredits = earnedCredits(subjects);
+        allSubjects.push(...subjects);
       });
 
-      data.overallGPA = overallTotalCredits > 0 ? parseFloat((overallTotalPoints / overallTotalCredits).toFixed(2)) : 0;
-      data.totalCredits = overallTotalCredits;
+      data.overallGPA = Number(calcGPA(allSubjects).toFixed(2));
+      data.totalCredits = earnedCredits(allSubjects);
     }
 
     return NextResponse.json(data, {

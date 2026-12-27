@@ -6,6 +6,9 @@ vi.mock('@/server/rate-limit', () => ({
   getClientIp: vi.fn(() => '127.0.0.1'),
 }))
 
+const brevo = vi.hoisted(() => ({ createContact: vi.fn(), createDoiContact: vi.fn() }))
+vi.mock('@getbrevo/brevo', () => ({ BrevoClient: class { contacts = brevo } }))
+
 vi.mock('axios', () => {
   const getMock = vi.fn().mockResolvedValue({ data: '', headers: {} })
   return {
@@ -20,24 +23,15 @@ vi.mock('axios', () => {
   }
 })
 
-vi.mock('next/headers', () => ({
-  cookies: vi.fn(async () => ({
-    get: vi.fn((name: string) => (name === 'google_refresh_token' ? { value: 'fake_token' } : undefined)),
-  })),
-}))
-
 import { NextRequest } from 'next/server'
 import { GET as getConsolidated } from '../../src/app/api/consolidated-results/route'
 import { GET as getSemesterWise } from '../../src/app/api/semester-wise-results/route'
 import { GET as getClassResults } from '../../src/app/api/class-results/route'
-import { GET as getResultContrast } from '../../src/app/api/result-contrast/route'
 import { GET as getGraceMarks } from '../../src/app/api/grace-marks/eligibility/route'
 import { GET as getNotifications } from '../../src/app/api/notifications/route'
-import { GET as getHardRefresh } from '../../src/app/api/hard-refresh/route'
 import { GET as getSyllabus } from '../../src/app/api/syllabus/route'
 import { POST as postContact } from '../../src/app/api/contact/route'
 import { POST as postSubscribe } from '../../src/app/api/subscribe/route'
-import { POST as postCalendarSync } from '../../src/app/api/calendar/sync/route'
 
 const mockedAxios = axios as unknown as { get: ReturnType<typeof vi.fn> }
 
@@ -103,19 +97,6 @@ describe('GET /api/class-results', () => {
   })
 })
 
-describe('GET /api/result-contrast', () => {
-  it('returns 422 if roll numbers missing', async () => {
-    const res = await getResultContrast(new Request('http://localhost/api/result-contrast?rollNumber1=20J25A0501'))
-    expect(res.status).toBe(422)
-  })
-
-  it('returns 200 on valid response', async () => {
-    mockedAxios.get.mockResolvedValueOnce({ data: { comparison: [] } })
-    const res = await getResultContrast(new Request('http://localhost/api/result-contrast?rollNumber1=20J25A0501&rollNumber2=20J25A0502'))
-    expect(res.status).toBe(200)
-  })
-})
-
 describe('GET /api/grace-marks/eligibility', () => {
   it('returns 422 if rollNumber is missing', async () => {
     const res = await getGraceMarks(new Request('http://localhost/api/grace-marks/eligibility'))
@@ -139,19 +120,6 @@ describe('GET /api/notifications', () => {
   })
 })
 
-describe('GET /api/hard-refresh', () => {
-  it('returns 422 if rollNumber is missing', async () => {
-    const res = await getHardRefresh(new Request('http://localhost/api/hard-refresh'))
-    expect(res.status).toBe(422)
-  })
-
-  it('returns 200 on successful refresh', async () => {
-    mockedAxios.get.mockResolvedValueOnce({ data: { refreshed: true } })
-    const res = await getHardRefresh(new Request('http://localhost/api/hard-refresh?rollNumber=20J25A0501'))
-    expect(res.status).toBe(200)
-  })
-})
-
 describe('GET /api/syllabus', () => {
   it('returns response from scraper handler', async () => {
     const res = await getSyllabus(new NextRequest('http://localhost/api/syllabus'))
@@ -164,7 +132,7 @@ describe('POST /api/contact', () => {
     const res = await postContact(
       new Request('http://localhost/api/contact', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', origin: 'https://jntuhresults.theskypedia.com' },
         body: JSON.stringify({ fullName: 'John Doe', email: 'john@example.com', message: 'Hello' }),
       })
     )
@@ -177,7 +145,7 @@ describe('POST /api/subscribe', () => {
     const res = await postSubscribe(
       new Request('http://localhost/api/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', origin: 'https://jntuhresults.theskypedia.com' },
         body: JSON.stringify({ email: 'not-an-email' }),
       })
     )
@@ -187,17 +155,58 @@ describe('POST /api/subscribe', () => {
   })
 })
 
-describe('POST /api/calendar/sync', () => {
-  it('returns 400 if events array is empty or missing', async () => {
-    const res = await postCalendarSync(
-      new Request('http://localhost/api/calendar/sync', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ events: [] }),
-      })
-    )
-    expect(res.status).toBe(400)
-    const body = await res.json()
-    expect(body.error).toContain('No events provided')
+describe('roll number validation', () => {
+  const routes: [string, (r: Request) => Promise<Response>, string][] = [
+    ['consolidated', getConsolidated, 'htno'],
+    ['semester-wise', getSemesterWise, 'rollNumber'],
+    ['class-results', getClassResults, 'rollNumber'],
+    ['grace-marks', getGraceMarks, 'rollNumber'],
+  ]
+
+  it.each(routes)('%s accepts letter codes and serials, rejects injected params', async (_name, get, key) => {
+    mockedAxios.get.mockResolvedValue({ data: { details: {}, results: [] } })
+    expect((await get(new Request(`http://localhost/api?${key}=22wj1a05c7`))).status).toBe(200)
+    expect(mockedAxios.get.mock.lastCall?.[0]).toContain('rollNumber=22WJ1A05C7')
+
+    mockedAxios.get.mockClear()
+    const injected = encodeURIComponent('22WJ1A05C7&admin=1')
+    expect((await get(new Request(`http://localhost/api?${key}=${injected}`))).status).toBe(422)
+    expect(mockedAxios.get).not.toHaveBeenCalled()
+  })
+})
+
+describe('semester-wise GPA', () => {
+  it('counts failed subjects in the GPA but not in earned credits', async () => {
+    const subject = (subjectCode: string, grades: string) => ({ subjectCode, grades, credits: 4 })
+    mockedAxios.get.mockResolvedValueOnce({
+      data: { details: {}, results: [{ semester: '1-1', exams: [{ subjects: [subject('A', 'O'), subject('B', 'F')] }] }] },
+    })
+    const body = await (await getSemesterWise(new Request('http://localhost/api?rollNumber=20J25A0501'))).json()
+    expect(body.overallGPA).toBe(5)
+    expect(body.totalCredits).toBe(4)
+  })
+})
+
+describe('subscribe list and origin', () => {
+  const post = (headers: Record<string, string>) =>
+    postSubscribe(new Request('http://localhost/api/subscribe', {
+      method: 'POST', headers, body: JSON.stringify({ email: 'a@example.com', listIds: [1, 99] }),
+    }))
+  const origin = 'https://jntuhresults.theskypedia.com'
+
+  it('rejects requests without an origin', async () => {
+    expect((await post({})).status).toBe(403)
+  })
+
+  it('ignores caller-supplied lists', async () => {
+    expect((await post({ origin })).status).toBe(200)
+    expect(brevo.createContact).toHaveBeenCalledWith(expect.objectContaining({ listIds: [2] }))
+  })
+
+  it('uses double opt-in when a template is configured', async () => {
+    vi.stubEnv('BREVO_DOI_TEMPLATE_ID', '7')
+    expect((await (await post({ origin })).json()).message).toContain('confirm')
+    expect(brevo.createDoiContact).toHaveBeenCalledWith(expect.objectContaining({ includeListIds: [2], templateId: 7 }))
+    vi.unstubAllEnvs()
   })
 })

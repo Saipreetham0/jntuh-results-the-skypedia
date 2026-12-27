@@ -3,6 +3,7 @@
 import React from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import { ConsolidatedResult } from '@/types/results';
+import { bestAttempts, calcGPA, earnedCredits } from '@/lib/gpa';
 import { siteConfig } from '@/config/site';
 
 interface Props {
@@ -10,33 +11,8 @@ interface Props {
   cardRef: React.RefObject<HTMLDivElement | null>;
 }
 
-const GRADE_POINTS: Record<string, number> = {
-  O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, D: 4, F: 0, Ab: 0,
-};
-
-function bestAttempts(result: ConsolidatedResult) {
-  const map = new Map<string, { grades: string; credits: number }>();
-  result.results.forEach(sem =>
-    sem.exams.forEach(exam =>
-      exam.subjects.forEach(s => {
-        const ex = map.get(s.subjectCode);
-        const gp = GRADE_POINTS[s.grades] ?? 0;
-        if (!ex || gp > (GRADE_POINTS[ex.grades] ?? 0)) {
-          map.set(s.subjectCode, { grades: s.grades, credits: s.credits });
-        }
-      })
-    )
-  );
-  return Array.from(map.values());
-}
-
-function calcSGPA(subjects: { grades: string; credits: number }[]): string {
-  const main = subjects.filter(s => s.credits > 0);
-  const totalCr = main.reduce((sum, s) => sum + s.credits, 0);
-  if (!totalCr) return '—';
-  const wSum = main.reduce((sum, s) => sum + (GRADE_POINTS[s.grades] ?? 0) * s.credits, 0);
-  return (wSum / totalCr).toFixed(2);
-}
+const formatGPA = (subjects: Parameters<typeof calcGPA>[0]) =>
+  subjects.some(s => s.credits > 0) ? calcGPA(subjects).toFixed(2) : '—';
 
 function sgpaColor(val: string): string {
   const n = parseFloat(val);
@@ -52,26 +28,19 @@ export default function ResultShareCard({ results, cardRef }: Props) {
   const { details } = results;
 
   // Semester-wise SGPA (best attempt per subject)
-  const semSGPAs = results.results.map(sem => {
-    const best = new Map<string, { grades: string; credits: number }>();
-    sem.exams.forEach(exam =>
-      exam.subjects.forEach(s => {
-        const ex = best.get(s.subjectCode);
-        const gp = GRADE_POINTS[s.grades] ?? 0;
-        if (!ex || gp > (GRADE_POINTS[ex.grades] ?? 0)) best.set(s.subjectCode, { grades: s.grades, credits: s.credits });
-      })
-    );
-    return { semester: sem.semester, sgpa: calcSGPA(Array.from(best.values())) };
-  });
+  const semSGPAs = results.results.map(sem => ({
+    semester: sem.semester,
+    sgpa: formatGPA(bestAttempts(sem.exams)),
+  }));
 
   // Overall CGPA + credits
-  const all = bestAttempts(results);
-  const cgpa = calcSGPA(all);
-  const earned = all.filter(s => s.credits > 0 && s.grades !== 'F' && s.grades !== 'Ab').reduce((sum, s) => sum + s.credits, 0);
+  const all = bestAttempts(results.results.flatMap(sem => sem.exams));
+  const cgpa = formatGPA(all);
+  const earned = earnedCredits(all);
   const total = all.filter(s => s.credits > 0).reduce((sum, s) => sum + s.credits, 0);
   const passRate = total > 0 ? Math.round((earned / total) * 100) : 0;
 
-  const shareUrl = `${siteConfig.url}/consolidated-results/${details.rollNumber}`;
+  const shareUrl = `${siteConfig.url}/consolidated-results?rollNumber=${details.rollNumber}`;
 
   // Inline styles throughout — html2canvas reads computed styles so
   // Tailwind works too, but inline is more portable across devices/SSR.

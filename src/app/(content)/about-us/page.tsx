@@ -1,4 +1,5 @@
 import React from "react";
+import { generateMetadata } from "@/lib/metadata";
 import {
   RocketLaunchIcon,
   AcademicCapIcon,
@@ -8,32 +9,26 @@ import {
   GlobeAltIcon
 } from "@heroicons/react/24/outline";
 
-export const metadata = {
-  title: "About Us | TheSkypedia",
-  description: "Learn about TheSkypedia's mission to empower JNTUH students with fast, accurate results and resources.",
-};
-
-const stats = [
-  { label: 'Students Helped', value: '50k+' },
-  { label: 'Results Published', value: '100+' },
-  { label: 'Accuracy', value: '100%' },
-  { label: 'Uptime', value: '99.9%' },
-];
+export const metadata = generateMetadata({
+  title: "About TheSkypedia",
+  description: "Learn about TheSkypedia, an independent site that helps JNTUH students check results, calculate CGPA and find academic resources.",
+  path: "/about-us",
+});
 
 const features = [
   {
-    name: 'Lightning Fast Updates',
-    description: 'We monitor official sources 24/7 to bring you results efficiently.',
+    name: 'Quick Lookups',
+    description: 'Enter your hall ticket number once to see your results across semesters.',
     icon: BoltIcon,
   },
   {
-    name: 'Accurate & Reliable',
-    description: 'Data is directly sourced and verified to ensure 100% accuracy.',
+    name: 'Independent',
+    description: 'We are not affiliated with JNTUH. Always confirm important results with the university.',
     icon: CheckBadgeIcon,
   },
   {
     name: 'Student Community',
-    description: 'Join thousands of students who trust us for their academic journey.',
+    description: 'Built for JNTUH students, with guides that explain the regulations in plain language.',
     icon: UserGroupIcon,
   },
   {
@@ -68,26 +63,8 @@ const AboutPage = () => {
                 Empowering JNTUH Students
               </h1>
               <p className="mt-6 text-lg leading-8 text-gray-600 dark:text-gray-300">
-                TheSkypedia is your one-stop destination for instant JNTUH results, accurate GPAs, and essential academic resources. We simplify the complex.
+                TheSkypedia is your one-stop destination for JNTUH results, GPA calculators, and essential academic resources. We simplify the complex.
               </p>
-            </div>
-
-            {/* Stats Grid */}
-            <div className="mt-16 flow-root sm:mt-24">
-              <div className="-m-2 rounded-xl bg-gray-900/5 dark:bg-white/5 p-2 ring-1 ring-inset ring-gray-900/10 dark:ring-white/10 lg:-m-4 lg:rounded-2xl lg:p-4">
-                <div className="rounded-xl bg-white dark:bg-gray-900 shadow-xl ring-1 ring-gray-900/5 dark:ring-white/5 p-8 sm:p-10">
-                  <dl className="grid grid-cols-2 gap-x-8 gap-y-16 text-center lg:grid-cols-4">
-                    {stats.map((stat) => (
-                      <div key={stat.label} className="mx-auto flex max-w-xs flex-col gap-y-4">
-                        <dt className="text-base leading-7 text-gray-600 dark:text-gray-400">{stat.label}</dt>
-                        <dd className="order-first text-3xl font-semibold tracking-tight text-gray-900 dark:text-white sm:text-5xl">
-                          {stat.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              </div>
             </div>
           </div>
         </div>

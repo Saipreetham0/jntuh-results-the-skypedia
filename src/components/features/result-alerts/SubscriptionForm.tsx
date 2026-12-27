@@ -24,6 +24,7 @@ export default function SubscriptionForm({
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -45,7 +46,6 @@ export default function SubscriptionForm({
         },
         body: JSON.stringify({
           email: email.toLowerCase(),
-          listIds: [2] // Default list ID for Brevo
         }),
       });
 
@@ -53,6 +53,7 @@ export default function SubscriptionForm({
 
       if (response.ok && data.success) {
         setSuccess(true);
+        setMessage(data.message);
         setEmail("");
       } else {
         setError(data.message || data.detail || "Failed to subscribe. Please try again.");
@@ -83,23 +84,22 @@ export default function SubscriptionForm({
               <div className="inline-flex items-center gap-2 bg-white/12 border border-white/20 rounded-full px-4 py-1.5 mb-6">
                 <div className="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse" />
                 <span className="text-xs font-bold text-white uppercase tracking-[0.12em]">
-                  Live — Result Alerts
+                  Result Updates
                 </span>
               </div>
 
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-[1.05] mb-4">
-                Be the first<br className="hidden sm:block" /> to know.
+                Stay in<br className="hidden sm:block" /> the loop.
               </h2>
               <p className="text-base md:text-lg text-blue-100 leading-relaxed mb-8 max-w-md">
-                JNTUH servers go down the moment results drop. Skip the wait —
-                get an instant email alert the second your results are published.
+                Subscribe for JNTUH result news and announcements in your inbox.
               </p>
 
               {/* Value props */}
               <ul className="space-y-3.5 mb-10">
                 {[
-                  "Instant alerts — delivered within seconds of release",
-                  "Covers R22, R20 & R18 — all regulations tracked",
+                  "Result announcements by email",
+                  "News for all JNTUH regulations",
                   "No spam, ever — unsubscribe with one click",
                 ].map((point) => (
                   <li key={point} className="flex items-start gap-3">
@@ -112,31 +112,6 @@ export default function SubscriptionForm({
                   </li>
                 ))}
               </ul>
-
-              {/* Social proof */}
-              <div className="flex items-center gap-4">
-                <div className="flex -space-x-2.5">
-                  {["A", "B", "C", "D", "E"].map((letter, i) => (
-                    <div
-                      key={letter}
-                      className="w-9 h-9 rounded-full border-2 border-blue-600 bg-white/20 flex items-center justify-center text-white font-bold text-xs"
-                      style={{ zIndex: 5 - i }}
-                    >
-                      {letter}
-                    </div>
-                  ))}
-                  <div
-                    className="w-9 h-9 rounded-full border-2 border-blue-600 bg-white/10 flex items-center justify-center text-[9px] font-black text-white"
-                    style={{ zIndex: 0 }}
-                  >
-                    +9k
-                  </div>
-                </div>
-                <div>
-                  <p className="text-sm font-bold text-white leading-tight">10,000+ students</p>
-                  <p className="text-xs text-blue-200">already subscribed</p>
-                </div>
-              </div>
             </div>
 
             {/* ── Right: Form card ─────────────────────────────────── */}
@@ -157,13 +132,13 @@ export default function SubscriptionForm({
                       You&apos;re on the list!
                     </h3>
                     <p className="text-sm text-gray-500 dark:text-gray-400 leading-relaxed">
-                      Check your inbox — we&apos;ve sent a verification link to activate your alerts.
+                      {message}
                     </p>
                     <button
                       onClick={() => setSuccess(false)}
                       className="mt-6 text-xs font-bold text-blue-600 hover:underline underline-offset-2"
                     >
-                      Subscribe another roll number
+                      Subscribe another email
                     </button>
                   </motion.div>
                 ) : (
@@ -174,11 +149,11 @@ export default function SubscriptionForm({
                     exit={{ opacity: 0 }}
                     className="bg-white dark:bg-gray-900 rounded-3xl p-7 md:p-8 shadow-2xl shadow-black/20"
                   >
-                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-1">
+                    <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-1">
                       Start for free
                     </p>
                     <h3 className="font-display text-xl font-bold text-gray-900 dark:text-white tracking-tight mb-6">
-                      Set up your result alerts
+                      Get result updates
                     </h3>
 
                     <form onSubmit={handleSubmit} className="space-y-4">
@@ -228,7 +203,7 @@ export default function SubscriptionForm({
                         ) : (
                           <>
                             <BellIcon className="w-4 h-4" />
-                            Activate Free Alerts
+                            Subscribe Free
                             <ArrowRightIcon className="w-4 h-4 ml-0.5" />
                           </>
                         )}
@@ -236,7 +211,7 @@ export default function SubscriptionForm({
                     </form>
 
                     {/* Footer note */}
-                    <p className="mt-4 text-center text-xs text-gray-400 dark:text-gray-500">
+                    <p className="mt-4 text-center text-xs text-gray-500 dark:text-gray-400">
                       No spam, ever. Unsubscribe any time.
                     </p>
                   </motion.div>
@@ -270,42 +245,31 @@ export default function SubscriptionForm({
                 <BellIcon className="w-8 h-8 text-white" />
               </div>
 
-              <h2 className="text-4xl font-extrabold mb-6 leading-tight">
-                Be the first to know.
-              </h2>
+              <h1 className="text-4xl font-extrabold mb-6 leading-tight">
+                Stay in the loop.
+              </h1>
 
               <div className="space-y-6 mb-12">
                 <div className="flex items-start gap-4">
                   <div className="mt-1 bg-white/20 p-1 rounded-full"><CheckCircleIcon className="w-4 h-4" /></div>
                   <p className="text-sm text-blue-50 font-medium leading-relaxed">
-                    Instant alerts delivered straight to your inbox.
+                    Result announcements by email.
                   </p>
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="mt-1 bg-white/20 p-1 rounded-full"><CheckCircleIcon className="w-4 h-4" /></div>
                   <p className="text-sm text-blue-50 font-medium leading-relaxed">
-                    Avoid the rush and server downtime when results drop.
+                    Exam and results news in one place.
                   </p>
                 </div>
                 <div className="flex items-start gap-4">
                   <div className="mt-1 bg-white/20 p-1 rounded-full"><CheckCircleIcon className="w-4 h-4" /></div>
                   <p className="text-sm text-blue-50 font-medium leading-relaxed">
-                    Dedicated checking every 15 mins for all regulations.
+                    Unsubscribe any time.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-auto bg-white/10 backdrop-blur-sm border border-white/20 rounded-2xl p-4 flex items-center gap-4">
-                <div className="flex -space-x-2">
-                  {[1, 2, 3, 4].map(i => (
-                    <div key={i} className={`w-8 h-8 rounded-full border-2 border-indigo-600 bg-gray-200 flex items-center justify-center text-[10px] text-gray-700 font-bold overflow-hidden`}>
-                      <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 10}`} alt="avatar" />
-                    </div>
-                  ))}
-                  <div className="w-8 h-8 rounded-full border-2 border-indigo-600 bg-indigo-500 flex items-center justify-center text-[8px] text-white font-bold">+10k</div>
-                </div>
-                <p className="text-[10px] font-bold uppercase tracking-widest text-blue-100">Joined the alert list</p>
-              </div>
             </div>
           </div>
 
@@ -328,13 +292,13 @@ export default function SubscriptionForm({
                   </motion.div>
                   <h3 className="text-3xl font-extrabold text-gray-900 dark:text-white mb-4">You're on the list! 🎉</h3>
                   <p className="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-sm">
-                    A confirmation email has been sent. Please click the link inside to activate your alerts.
+                    {message}
                   </p>
                   <button
                     onClick={() => setSuccess(false)}
                     className="text-blue-600 font-bold text-sm hover:underline"
                   >
-                    Subscribe another roll number
+                    Subscribe another email
                   </button>
                 </motion.div>
               ) : (
@@ -344,8 +308,8 @@ export default function SubscriptionForm({
                   className="space-y-8"
                 >
                   <div>
-                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Configure Your Alerts</h3>
-                    <p className="text-gray-500 dark:text-gray-400">Fill in your details to start receiving real-time JNTUH updates.</p>
+                    <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Subscribe for updates</h3>
+                    <p className="text-gray-500 dark:text-gray-400">Enter your email to receive JNTUH updates.</p>
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-6">
@@ -380,7 +344,7 @@ export default function SubscriptionForm({
                         </div>
                       ) : (
                         <>
-                          <span>Activate Result Alerts</span>
+                          <span>Subscribe</span>
                           <SparklesIcon className="w-6 h-6 group-hover:rotate-12 transition-transform" />
                         </>
                       )}
@@ -403,17 +367,7 @@ export default function SubscriptionForm({
                   <div className="pt-8 border-t border-gray-100 dark:border-gray-700 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest">
                       <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></div>
-                      Official JNTUH Portal Connected
-                    </div>
-                    <div className="flex items-center gap-4">
-                      <div className="flex -space-x-1">
-                        {[1, 2, 3].map(i => (
-                          <div key={i} className="w-6 h-6 rounded-full border border-white dark:border-gray-800 bg-gray-100 overflow-hidden">
-                            <img src={`https://api.dicebear.com/7.x/avataaars/svg?seed=${i + 20}`} alt="avatar" />
-                          </div>
-                        ))}
-                      </div>
-                      <p className="text-[10px] font-bold text-gray-500">Fast growing community</p>
+                      Independent student resource
                     </div>
                   </div>
                 </motion.div>

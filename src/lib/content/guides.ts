@@ -3,6 +3,8 @@ export interface Guide {
   title: string;
   description: string;
   publishedAt: string;
+  updatedAt?: string; // set when the facts change; drives dateModified and the sitemap
+  regulations?: ('R18' | 'R22' | 'R25')[]; // official documents the guide was checked against
   content: string; // Storing as HTML string for simplicity in restricted env
   tags: string[];
 }
@@ -10,9 +12,11 @@ export interface Guide {
 export const guides: Guide[] = [
   {
     slug: 'jntuh-grading-system-explained',
-    title: 'JNTUH Grading System Explained (R22/R18): Marks vs Grade Points',
+    title: 'JNTUH Grading System (R22, R18): Marks to Grade Points',
     description: 'Complete guide to JNTUH R22 & R18 grading system. Convert marks to grade points, understand O to F grades, and check promotion rules for B.Tech students.',
     publishedAt: '2024-02-15',
+    regulations: ['R22', 'R18'],
+    updatedAt: '2026-12-27',
     tags: ['Grading System', 'R22', 'R18', 'Promotion Rules'],
     content: `
       <div class="not-prose mb-8">
@@ -33,13 +37,13 @@ export const guides: Guide[] = [
                 </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-                <tr class="hover:bg-green-50 dark:hover:bg-green-900/10"><td class="py-3 font-mono">≥ 90</td><td class="font-bold text-lg">10</td><td class="font-bold text-green-600">O</td><td class="text-left text-slate-600 dark:text-slate-400">Outstanding</td></tr>
-                <tr class="hover:bg-green-50 dark:hover:bg-green-900/10"><td class="py-3 font-mono">80 - 89</td><td class="font-bold text-lg">9</td><td class="font-bold text-green-500">A+</td><td class="text-left text-slate-600 dark:text-slate-400">Excellent</td></tr>
-                <tr class="hover:bg-blue-50 dark:hover:bg-blue-900/10"><td class="py-3 font-mono">70 - 79</td><td class="font-bold text-lg">8</td><td class="font-bold text-blue-500">A</td><td class="text-left text-slate-600 dark:text-slate-400">Very Good</td></tr>
-                <tr class="hover:bg-blue-50 dark:hover:bg-blue-900/10"><td class="py-3 font-mono">60 - 69</td><td class="font-bold text-lg">7</td><td class="font-bold text-cyan-500">B+</td><td class="text-left text-slate-600 dark:text-slate-400">Good</td></tr>
-                <tr class="hover:bg-yellow-50 dark:hover:bg-yellow-900/10"><td class="py-3 font-mono">50 - 59</td><td class="font-bold text-lg">6</td><td class="font-bold text-yellow-500">B</td><td class="text-left text-slate-600 dark:text-slate-400">Average</td></tr>
-                <tr class="hover:bg-orange-50 dark:hover:bg-orange-900/10"><td class="py-3 font-mono">40 - 49</td><td class="font-bold text-lg">5</td><td class="font-bold text-orange-500">C</td><td class="text-left text-slate-600 dark:text-slate-400">Pass</td></tr>
-                <tr class="hover:bg-red-50 dark:hover:bg-red-900/10"><td class="py-3 font-mono">< 40</td><td class="font-bold text-lg">0</td><td class="font-bold text-red-600">F</td><td class="text-left text-slate-600 dark:text-slate-400">Fail</td></tr>
+                <tr class="hover:bg-green-50 dark:hover:bg-green-900/10"><td class="py-3 font-mono">≥ 90</td><td class="font-bold text-lg">10</td><td class="font-bold text-green-700 dark:text-green-400">O</td><td class="text-left text-slate-600 dark:text-slate-400">Outstanding</td></tr>
+                <tr class="hover:bg-green-50 dark:hover:bg-green-900/10"><td class="py-3 font-mono">80 - 89</td><td class="font-bold text-lg">9</td><td class="font-bold text-green-700 dark:text-green-400">A+</td><td class="text-left text-slate-600 dark:text-slate-400">Excellent</td></tr>
+                <tr class="hover:bg-blue-50 dark:hover:bg-blue-900/10"><td class="py-3 font-mono">70 - 79</td><td class="font-bold text-lg">8</td><td class="font-bold text-blue-700 dark:text-blue-400">A</td><td class="text-left text-slate-600 dark:text-slate-400">Very Good</td></tr>
+                <tr class="hover:bg-blue-50 dark:hover:bg-blue-900/10"><td class="py-3 font-mono">60 - 69</td><td class="font-bold text-lg">7</td><td class="font-bold text-cyan-700 dark:text-cyan-400">B+</td><td class="text-left text-slate-600 dark:text-slate-400">Good</td></tr>
+                <tr class="hover:bg-yellow-50 dark:hover:bg-yellow-900/10"><td class="py-3 font-mono">50 - 59</td><td class="font-bold text-lg">6</td><td class="font-bold text-yellow-800 dark:text-yellow-400">B</td><td class="text-left text-slate-600 dark:text-slate-400">Average</td></tr>
+                <tr class="hover:bg-orange-50 dark:hover:bg-orange-900/10"><td class="py-3 font-mono">40 - 49</td><td class="font-bold text-lg">5</td><td class="font-bold text-orange-700 dark:text-orange-400">C</td><td class="text-left text-slate-600 dark:text-slate-400">Pass</td></tr>
+                <tr class="hover:bg-red-50 dark:hover:bg-red-900/10"><td class="py-3 font-mono">< 40</td><td class="font-bold text-lg">0</td><td class="font-bold text-red-700 dark:text-red-400">F</td><td class="text-left text-slate-600 dark:text-slate-400">Fail</td></tr>
                 <tr class="bg-gray-50 dark:bg-gray-900/50"><td class="py-3 font-mono">-</td><td class="font-bold text-lg">0</td><td class="font-bold text-gray-500">Ab</td><td class="text-left text-slate-600 dark:text-slate-400">Absent</td></tr>
             </tbody>
         </table>
@@ -50,11 +54,11 @@ export const guides: Guide[] = [
       <div class="grid md:grid-cols-2 gap-4 not-prose my-6">
         <div class="p-5 border border-l-4 border-slate-200 border-l-blue-500 rounded-xl bg-white dark:bg-slate-800/50">
             <h4 class="font-bold text-slate-900 dark:text-white mb-2">1st Year → 2nd Year</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-400">Must secure at least <strong>50% of total credits</strong> (approx 20 credits) of 1st year.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Must secure at least <strong>50% of 1st year credits</strong>: 20 of 40 in R22, 18 of 37 in R18.</p>
         </div>
         <div class="p-5 border border-l-4 border-slate-200 border-l-purple-500 rounded-xl bg-white dark:bg-slate-800/50">
             <h4 class="font-bold text-slate-900 dark:text-white mb-2">2nd Year → 3rd Year</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-400">Must secure at least <strong>60% of total credits</strong> up to 2nd year 1st sem (varies by regulation).</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Must secure at least <strong>60% of all credits up to 2nd year 2nd semester</strong>: 48 of 80 in R22, 47 of 79 in R18. The same 60% rule applies from 3rd to 4th year: 72 of 120 in R22, 73 of 123 in R18.</p>
         </div>
       </div>
     `
@@ -84,13 +88,13 @@ export const guides: Guide[] = [
       
       <div class="not-prose grid gap-4 md:grid-cols-2 my-6">
         <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-2">Semester 1</h4>
+            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Semester 1</h4>
             <div class="flex justify-between mb-2"><span class="text-slate-600 dark:text-slate-400">Credits (C1)</span><span class="font-bold">21</span></div>
             <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">SGPA (S1)</span><span class="font-bold text-blue-600">7.5</span></div>
             <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700 text-xs text-right text-slate-400">Points: 21 × 7.5 = 157.5</div>
         </div>
         <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-2">Semester 2</h4>
+            <h4 class="font-bold text-sm uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Semester 2</h4>
             <div class="flex justify-between mb-2"><span class="text-slate-600 dark:text-slate-400">Credits (C2)</span><span class="font-bold">21</span></div>
             <div class="flex justify-between"><span class="text-slate-600 dark:text-slate-400">SGPA (S2)</span><span class="font-bold text-blue-600">8.2</span></div>
             <div class="mt-4 pt-4 border-t border-slate-100 dark:border-slate-700 text-xs text-right text-slate-400">Points: 21 × 8.2 = 172.2</div>
@@ -98,7 +102,7 @@ export const guides: Guide[] = [
       </div>
 
       <div class="bg-emerald-50 dark:bg-emerald-900/10 p-6 rounded-2xl border border-emerald-100 dark:border-emerald-800 my-6">
-        <h4 class="font-bold text-emerald-800 dark:text-emerald-200 mb-2">Final Calculation:</h4>
+        <h4 class="font-bold text-emerald-700 dark:text-emerald-200 mb-2">Final Calculation:</h4>
         <ul class="space-y-2 font-mono text-sm text-emerald-900 dark:text-emerald-100">
             <li>Total Points = 157.5 + 172.2 = <strong>329.7</strong></li>
             <li>Total Credits = 21 + 21 = <strong>42</strong></li>
@@ -115,41 +119,43 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-grace-marks-rules-eligibility',
-    title: 'JNTUH Grace Marks Rules 2024: Eligibility & Exemption Guide',
-    description: 'Failing? You might be eligible for Grace Marks or Credit Exemption (Subject Leaving) to get your JNTUH degree. Check the official rules for R22 & R18.',
+    title: 'JNTUH Grace Marks Rules: Eligibility & Credit Exemption',
+    description: 'Failing? You might be eligible for Grace Marks or Credit Exemption to complete your JNTUH degree. See what the R18, R22 and R25 regulations say.',
     publishedAt: '2024-02-13',
+    regulations: ['R25', 'R22', 'R18'],
+    updatedAt: '2026-12-27',
     tags: ['Grace Marks', 'Rules', 'Degree', 'Exemption'],
     content: `
       <h2>What are Grace Marks?</h2>
       <p>JNTUH provides a provision for students who have failed in one or two subjects by a small margin to add "Grace Marks" to reach the pass marks. This is critical for final-year students wishing to obtain their Provisional Certificate (PC) without waiting for supplementary exams.</p>
 
-      <h3>Eligibility Checklist (R18 & R22)</h3>
+      <h3>Eligibility Checklist</h3>
       <div class="not-prose grid gap-4 my-6">
         <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
+            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
             <div>
                 <h4 class="font-bold text-slate-900 dark:text-white">Course Completion</h4>
                 <p class="text-sm text-slate-600 dark:text-slate-400">You must have completed the full 4 years (B.Tech) or regular course duration.</p>
             </div>
         </div>
         <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
+            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
             <div>
                 <h4 class="font-bold text-slate-900 dark:text-white">Degree-Saving Requirement</h4>
                 <p class="text-sm text-slate-600 dark:text-slate-400">Grace marks are ONLY added if, by adding them, you pass the subject and become eligible for the degree immediately.</p>
             </div>
         </div>
         <div class="flex items-start gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
-            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
+            <div class="mt-1 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-400 flex items-center justify-center font-bold text-xs">✓</div>
             <div>
                 <h4 class="font-bold text-slate-900 dark:text-white">Maximum Marks Limit</h4>
-                <p class="text-sm text-slate-600 dark:text-slate-400">Typically approx <strong>8-10 marks</strong> total (0.15% of total aggregate marks). This changes with every regulation.</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400">The R25 regulations cap grace marks at <strong>0.15% of the total maximum marks</strong> across all eight semesters, for students who have not passed at most three subjects. The R18 and R22 regulation documents do not state a limit, so confirm yours with your college exam branch.</p>
             </div>
         </div>
       </div>
 
       <h3>Credit Exemption (Subject Leaving)</h3>
-      <p class="mb-4">Apart from grace marks, JNTUH allows students in certain regulations (like R18) to leave specific subjects and still graduate.</p>
+      <p class="mb-4">Credit exemption means graduating without passing every subject. Whether it is allowed depends on your regulation.</p>
       
       <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-700 mb-6">
         <table class="w-full text-sm text-left">
@@ -157,22 +163,22 @@ export const guides: Guide[] = [
                 <tr><th class="p-4">Regulation</th><th class="p-4">Exemption Rule</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-                <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R18</td><td class="p-4">Can leave up to <strong>2 subjects</strong> if Total Credits ≥ 160.</td></tr>
-                <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R22</td><td class="p-4 text-red-500 font-semibold">No exemption (As per current rules). All subjects mandatory.</td></tr>
-                 <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R16</td><td class="p-4">Can leave 2 subjects.</td></tr>
+                <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R18</td><td class="p-4">The regulations require all <strong>160 credits</strong> and do not list an exemption. Ask your college whether a later university circular applies to your batch.</td></tr>
+                <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R22</td><td class="p-4 text-red-700 dark:text-red-400 font-semibold">No exemption of credits in any case. All 160 credits are required.</td></tr>
+                 <tr class="bg-white dark:bg-slate-950"><td class="p-4 font-bold">R25</td><td class="p-4">160 of the 164 credits offered are required.</td></tr>
             </tbody>
         </table>
       </div>
 
       <div class="p-4 bg-yellow-50 dark:bg-yellow-900/10 rounded-lg text-sm text-yellow-800 dark:text-yellow-200 border border-yellow-200 dark:border-yellow-800">
-        <strong>Note:</strong> You generally cannot use both "Grace Marks" and "Credit Exemption" together. You must choose the one that benefits you the most.
+        <strong>Note:</strong> Grace marks are applied by the university once you finish the course work. Your college exam branch can confirm whether you qualify.
       </div>
     `
   },
   {
     slug: 'how-to-calculate-cgpa-in-jntuh',
-    title: 'How to Calculate CGPA in JNTUH: The Ultimate Student Guide (R22, R18, R16)',
-    description: 'The most comprehensive guide on JNTUH CGPA calculation. Learn how to calculate SGPA and CGPA with official formulas, credit weightage, and regulation-wise examples.',
+    title: 'How to Calculate CGPA in JNTUH (R22, R18, R16)',
+    description: 'Learn how to calculate SGPA and CGPA in JNTUH, with the formulas, credit weightage and regulation-wise examples.',
     publishedAt: '2025-01-20',
     tags: ['CGPA Calculation', 'JNTUH Guide', 'R22', 'R18', 'Academic Success'],
     content: `
@@ -214,8 +220,8 @@ export const guides: Guide[] = [
       <p>CGPA is the weighted average of all your SGPAs. <strong>Do not just average your SGPAs!</strong></p>
       
       <div class="bg-emerald-50 dark:bg-emerald-900/10 p-6 rounded-2xl border border-emerald-100 dark:border-emerald-800 my-8">
-        <p class="font-mono text-xl text-center text-emerald-800 dark:text-emerald-200">CGPA = Σ(Ci × Si) / ΣCi</p>
-        <p class="text-xs mt-4 text-center text-emerald-600 dark:text-emerald-400">Where Si is SGPA of semester i, and Ci is total credits of semester i.</p>
+        <p class="font-mono text-xl text-center text-emerald-700 dark:text-emerald-200">CGPA = Σ(Ci × Si) / ΣCi</p>
+        <p class="text-xs mt-4 text-center text-emerald-700 dark:text-emerald-400">Where Si is SGPA of semester i, and Ci is total credits of semester i.</p>
       </div>
 
       <h3>Common Mistakes</h3>
@@ -227,9 +233,11 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-cgpa-to-percentage-formula',
-    title: 'JNTUH CGPA to Percentage Formula (R22, R18, R16) - Official Conversion Guide 2026',
-    description: 'Official JNTUH CGPA to percentage conversion formula: (CGPA-0.5)×10. Includes quick answers for 6.76, 7.5, 8.0, 9.0 CGPA, a full conversion table, and why CGPA×9.5 is wrong for JNTUH.',
+    title: 'JNTUH CGPA to Percentage Formula (R22, R18, R16)',
+    description: 'The JNTUH formula is (CGPA - 0.5) × 10. See quick answers for 6.76, 7.5, 8.0 and 9.0 CGPA, a full table, and why CGPA × 9.5 is wrong for JNTUH.',
     publishedAt: '2026-04-09',
+    updatedAt: '2026-12-27',
+    regulations: ['R22', 'R18'],
     tags: ['CGPA Calculator', 'JNTUH R22', 'JNTUH R18', 'Percentage Formula', 'B.Tech Results'],
     content: `
       <div class="not-prose mb-12">
@@ -259,7 +267,7 @@ export const guides: Guide[] = [
       
       <div class="my-8 p-6 bg-yellow-50 dark:bg-yellow-900/10 border-l-4 border-yellow-500 rounded-r-xl">
         <h3 class="text-lg font-bold text-yellow-800 dark:text-yellow-200 m-0">⚠️ Important Warning</h3>
-        <p class="mb-0 mt-2 text-yellow-700 dark:text-yellow-300">Do NOT use <strong>CGPA × 9.5</strong>. This will give you a lower percentage than your actual score! JNTUH's deduction method yields a higher percentage.</p>
+        <p class="mb-0 mt-2 text-yellow-800 dark:text-yellow-300">Do NOT use <strong>CGPA × 9.5</strong>. It overstates your score: an 8.0 CGPA is 75% with JNTUH's formula, not 76%.</p>
       </div>
 
       <h3>Step-by-Step Calculation</h3>
@@ -267,17 +275,17 @@ export const guides: Guide[] = [
         <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg relative overflow-hidden group">
             <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 font-bold text-xl mb-4">1</span>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Get CGPA</h3>
-            <p class="text-slate-500 dark:text-slate-400 text-sm">Find your final CGPA on your Consolidated Marks Memo (CMM) or Provisional Certificate (PC).</p>
+            <p class="text-slate-600 dark:text-slate-400 text-sm">Find your final CGPA on your Consolidated Marks Memo (CMM) or Provisional Certificate (PC).</p>
         </div>
         <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg relative overflow-hidden group">
             <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-purple-100 dark:bg-purple-900/50 text-purple-600 dark:text-purple-400 font-bold text-xl mb-4">2</span>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Subtract 0.5</h3>
-            <p class="text-slate-500 dark:text-slate-400 text-sm">Subtract 0.5 from your CGPA. <br><code class="text-xs bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">Example: 8.5 - 0.5 = 8.0</code></p>
+            <p class="text-slate-600 dark:text-slate-400 text-sm">Subtract 0.5 from your CGPA. <br><code class="text-xs bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">Example: 8.5 - 0.5 = 8.0</code></p>
         </div>
         <div class="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-lg relative overflow-hidden group">
-            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 font-bold text-xl mb-4">3</span>
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 font-bold text-xl mb-4">3</span>
             <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Multiply by 10</h3>
-            <p class="text-slate-500 dark:text-slate-400 text-sm">Multiply the result by 10. <br><code class="text-xs bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">Example: 8.0 × 10 = 80%</code></p>
+            <p class="text-slate-600 dark:text-slate-400 text-sm">Multiply the result by 10. <br><code class="text-xs bg-slate-100 dark:bg-slate-700 px-1 py-0.5 rounded">Example: 8.0 × 10 = 80%</code></p>
         </div>
       </div>
 
@@ -328,7 +336,7 @@ export const guides: Guide[] = [
                     <span class="transition-transform group-open:rotate-180">▼</span>
                 </summary>
                 <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-                   For B.Tech courses (R18/R22), a student must secure at least <strong>35% marks in the external examination</strong> and <strong>40% marks in total (Internal + External)</strong> to pass a subject.
+                   For B.Tech courses (R18/R22), a student must secure at least <strong>35% marks in the external examination</strong> and <strong>40% marks in total (Internal + External)</strong> to pass a subject. R22 also requires at least <strong>35% in internals</strong> (14 out of 40).
                 </p>
             </details>
         </div>
@@ -348,7 +356,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'marks-percentage-calculator-guide',
-    title: 'How to Calculate Marks Percentage for Exams? (Simple Formula)',
+    title: 'How to Calculate Marks Percentage (Simple Formula)',
     description: 'Determine your exam percentage easily. Simple formula: (Marks Obtained / Total Marks) * 100. Examples for 600, 750, and 1000 marks.',
     publishedAt: '2025-02-05',
     tags: ['Calculator Guide', 'Academic Tips', 'Percentage Formula'],
@@ -443,8 +451,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'cgpa-to-percentage-jntuh-common-values',
-    title: '6.76 CGPA to Percentage in JNTUH - Full Conversion Table (All Values)',
-    description: 'What is 6.76 CGPA in percentage for JNTUH? Use our complete conversion table covering 5.0 to 10.0 CGPA. Official formula: (CGPA - 0.5) × 10. Includes 6.13, 6.76, 7.5, 8.0, 9.0 and all common values.',
+    title: '6.76 CGPA to Percentage in JNTUH - Conversion Table',
+    description: '6.76 CGPA is 62.6% in JNTUH. Use our table to convert any CGPA from 5.0 to 10.0 with the formula (CGPA - 0.5) × 10.',
     publishedAt: '2026-04-09',
     tags: ['CGPA to Percentage', 'JNTUH Formula', 'Conversion Table', '6.76 CGPA', 'R22', 'R18'],
     content: `
@@ -484,65 +492,65 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">10.0</td><td class="font-bold text-green-600">95.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">9.5</td><td class="font-bold text-green-600">90.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">9.0</td><td class="font-bold text-green-600">85.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.9</td><td class="font-bold text-green-600">84.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.8</td><td class="font-bold text-green-600">83.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.7</td><td class="font-bold text-green-600">82.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.6</td><td class="font-bold text-green-600">81.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.5</td><td class="font-bold text-green-500">80.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.4</td><td class="font-bold text-green-500">79.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.3</td><td class="font-bold text-green-500">78.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.2</td><td class="font-bold text-green-500">77.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.1</td><td class="font-bold text-green-500">76.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.0</td><td class="font-bold text-blue-600">75.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.9</td><td class="font-bold text-blue-600">74.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.8</td><td class="font-bold text-blue-600">73.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.7</td><td class="font-bold text-blue-600">72.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.6</td><td class="font-bold text-blue-600">71.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.5</td><td class="font-bold text-blue-600">70.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.4</td><td class="font-bold text-blue-500">69.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.3</td><td class="font-bold text-blue-500">68.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.2</td><td class="font-bold text-blue-500">67.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.1</td><td class="font-bold text-blue-500">66.0%</td><td class="text-slate-500 text-xs">First Class with Distinction</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.0</td><td class="font-bold text-blue-500">65.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.9</td><td class="font-bold text-cyan-600">64.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.8</td><td class="font-bold text-cyan-600">63.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="bg-blue-50 dark:bg-blue-900/10 hover:bg-blue-100 dark:hover:bg-blue-900/20"><td class="py-2.5 font-bold text-blue-700 dark:text-blue-300">6.76</td><td class="font-bold text-cyan-600">62.6%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.7</td><td class="font-bold text-cyan-600">62.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.6</td><td class="font-bold text-cyan-600">61.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.5</td><td class="font-bold text-cyan-600">60.0%</td><td class="text-slate-500 text-xs">First Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.4</td><td class="font-bold text-yellow-600">59.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.3</td><td class="font-bold text-yellow-600">58.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.2</td><td class="font-bold text-yellow-600">57.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="bg-blue-50 dark:bg-blue-900/10 hover:bg-blue-100 dark:hover:bg-blue-900/20"><td class="py-2.5 font-bold text-blue-700 dark:text-blue-300">6.13</td><td class="font-bold text-yellow-600">56.3%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.1</td><td class="font-bold text-yellow-600">56.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.0</td><td class="font-bold text-yellow-600">55.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.9</td><td class="font-bold text-orange-600">54.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.8</td><td class="font-bold text-orange-600">53.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.7</td><td class="font-bold text-orange-600">52.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.6</td><td class="font-bold text-orange-600">51.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.5</td><td class="font-bold text-orange-600">50.0%</td><td class="text-slate-500 text-xs">Second Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.4</td><td class="font-bold text-red-500">49.0%</td><td class="text-slate-500 text-xs">Pass Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.3</td><td class="font-bold text-red-500">48.0%</td><td class="text-slate-500 text-xs">Pass Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.2</td><td class="font-bold text-red-500">47.0%</td><td class="text-slate-500 text-xs">Pass Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.1</td><td class="font-bold text-red-500">46.0%</td><td class="text-slate-500 text-xs">Pass Class</td></tr>
-            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.0</td><td class="font-bold text-red-500">45.0%</td><td class="text-slate-500 text-xs">Pass Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">10.0</td><td class="font-bold text-green-700 dark:text-green-400">95.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">9.5</td><td class="font-bold text-green-700 dark:text-green-400">90.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">9.0</td><td class="font-bold text-green-700 dark:text-green-400">85.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.9</td><td class="font-bold text-green-700 dark:text-green-400">84.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.8</td><td class="font-bold text-green-700 dark:text-green-400">83.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.7</td><td class="font-bold text-green-700 dark:text-green-400">82.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.6</td><td class="font-bold text-green-700 dark:text-green-400">81.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.5</td><td class="font-bold text-green-700 dark:text-green-400">80.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.4</td><td class="font-bold text-green-700 dark:text-green-400">79.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.3</td><td class="font-bold text-green-700 dark:text-green-400">78.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.2</td><td class="font-bold text-green-700 dark:text-green-400">77.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.1</td><td class="font-bold text-green-700 dark:text-green-400">76.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">8.0</td><td class="font-bold text-blue-600">75.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.9</td><td class="font-bold text-blue-600">74.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.8</td><td class="font-bold text-blue-600">73.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.7</td><td class="font-bold text-blue-600">72.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.6</td><td class="font-bold text-blue-600">71.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.5</td><td class="font-bold text-blue-600">70.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.4</td><td class="font-bold text-blue-700 dark:text-blue-400">69.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.3</td><td class="font-bold text-blue-700 dark:text-blue-400">68.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.2</td><td class="font-bold text-blue-700 dark:text-blue-400">67.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.1</td><td class="font-bold text-blue-700 dark:text-blue-400">66.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class with Distinction</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">7.0</td><td class="font-bold text-blue-700 dark:text-blue-400">65.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.9</td><td class="font-bold text-cyan-600">64.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.8</td><td class="font-bold text-cyan-600">63.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="bg-blue-50 dark:bg-blue-900/10 hover:bg-blue-100 dark:hover:bg-blue-900/20"><td class="py-2.5 font-bold text-blue-700 dark:text-blue-300">6.76</td><td class="font-bold text-cyan-600">62.6%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.7</td><td class="font-bold text-cyan-600">62.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.6</td><td class="font-bold text-cyan-600">61.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.5</td><td class="font-bold text-cyan-600">60.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">First Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.4</td><td class="font-bold text-yellow-800 dark:text-yellow-400">59.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.3</td><td class="font-bold text-yellow-800 dark:text-yellow-400">58.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.2</td><td class="font-bold text-yellow-800 dark:text-yellow-400">57.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="bg-blue-50 dark:bg-blue-900/10 hover:bg-blue-100 dark:hover:bg-blue-900/20"><td class="py-2.5 font-bold text-blue-700 dark:text-blue-300">6.13</td><td class="font-bold text-yellow-800 dark:text-yellow-400">56.3%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.1</td><td class="font-bold text-yellow-800 dark:text-yellow-400">56.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">6.0</td><td class="font-bold text-yellow-800 dark:text-yellow-400">55.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.9</td><td class="font-bold text-orange-600">54.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.8</td><td class="font-bold text-orange-600">53.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.7</td><td class="font-bold text-orange-600">52.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.6</td><td class="font-bold text-orange-600">51.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.5</td><td class="font-bold text-orange-600">50.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Second Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.4</td><td class="font-bold text-red-700 dark:text-red-400">49.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Pass Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.3</td><td class="font-bold text-red-700 dark:text-red-400">48.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Pass Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.2</td><td class="font-bold text-red-700 dark:text-red-400">47.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Pass Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.1</td><td class="font-bold text-red-700 dark:text-red-400">46.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Pass Class</td></tr>
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="py-2.5 font-semibold">5.0</td><td class="font-bold text-red-700 dark:text-red-400">45.0%</td><td class="text-slate-600 dark:text-slate-400 text-xs">Pass Class</td></tr>
           </tbody>
         </table>
       </div>
 
-      <p class="text-sm text-slate-500 dark:text-slate-400 -mt-4">Highlighted rows (6.76 and 6.13) are the most commonly searched CGPA values among JNTUH students.</p>
+      <p class="text-sm text-slate-600 dark:text-slate-400 -mt-4">Highlighted rows (6.76 and 6.13) are the most commonly searched CGPA values among JNTUH students.</p>
 
       <h2>Which Class Do You Get?</h2>
       <p>JNTUH awards classes based on your final percentage (derived from CGPA):</p>
 
       <div class="not-prose grid gap-4 md:grid-cols-2 lg:grid-cols-4 my-8">
         <div class="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 p-5 rounded-2xl text-center">
-          <p class="text-2xl font-black text-green-600 mb-1">≥ 75%</p>
-          <p class="font-bold text-green-800 dark:text-green-200 text-sm">First Class with Distinction</p>
-          <p class="text-xs text-green-600 dark:text-green-400 mt-1">CGPA ≥ 8.0</p>
+          <p class="text-2xl font-black text-green-700 dark:text-green-400 mb-1">≥ 75%</p>
+          <p class="font-bold text-green-700 dark:text-green-200 text-sm">First Class with Distinction</p>
+          <p class="text-xs text-green-700 dark:text-green-400 mt-1">CGPA ≥ 8.0</p>
         </div>
         <div class="bg-blue-50 dark:bg-blue-900/10 border border-blue-200 dark:border-blue-800 p-5 rounded-2xl text-center">
           <p class="text-2xl font-black text-blue-600 mb-1">60–74%</p>
@@ -550,9 +558,9 @@ export const guides: Guide[] = [
           <p class="text-xs text-blue-600 dark:text-blue-400 mt-1">CGPA 6.5–7.9</p>
         </div>
         <div class="bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-200 dark:border-yellow-800 p-5 rounded-2xl text-center">
-          <p class="text-2xl font-black text-yellow-600 mb-1">50–59%</p>
+          <p class="text-2xl font-black text-yellow-800 dark:text-yellow-400 mb-1">50–59%</p>
           <p class="font-bold text-yellow-800 dark:text-yellow-200 text-sm">Second Class</p>
-          <p class="text-xs text-yellow-600 dark:text-yellow-400 mt-1">CGPA 5.5–6.4</p>
+          <p class="text-xs text-yellow-800 dark:text-yellow-400 mt-1">CGPA 5.5–6.4</p>
         </div>
         <div class="bg-orange-50 dark:bg-orange-900/10 border border-orange-200 dark:border-orange-800 p-5 rounded-2xl text-center">
           <p class="text-2xl font-black text-orange-600 mb-1">40–49%</p>
@@ -612,8 +620,8 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-cgpa-percentage-conversion-certificate',
-    title: 'JNTUH CGPA to Percentage Conversion Certificate - How to Get It (2026)',
-    description: 'Need a JNTUH CGPA to percentage conversion certificate for jobs or higher studies? Learn what it is, when you need it, the official formula, and how to get it from the university or write it yourself.',
+    title: 'JNTUH CGPA to Percentage Conversion Certificate Guide',
+    description: 'What a JNTUH CGPA to percentage conversion certificate is, when you need one for jobs or higher studies, and how to get it.',
     publishedAt: '2026-04-09',
     tags: ['Conversion Certificate', 'CGPA to Percentage', 'JNTUH Documents', 'Campus Placements'],
     content: `
@@ -626,7 +634,7 @@ export const guides: Guide[] = [
 
       <div class="my-6 p-5 bg-yellow-50 dark:bg-yellow-900/10 border-l-4 border-yellow-500 rounded-r-xl">
         <p class="font-bold text-yellow-800 dark:text-yellow-200 m-0">When is this certificate required?</p>
-        <ul class="mt-3 text-yellow-700 dark:text-yellow-300 text-sm space-y-1 mb-0">
+        <ul class="mt-3 text-yellow-800 dark:text-yellow-300 text-sm space-y-1 mb-0">
           <li>During campus or off-campus placements when a company requires a percentage cutoff</li>
           <li>GATE / IIT PG admissions that ask for percentage equivalence</li>
           <li>Government job applications (UPSC, SSC, state PSCs) where minimum % is specified</li>
@@ -647,23 +655,23 @@ export const guides: Guide[] = [
       <div class="not-prose grid gap-4 md:grid-cols-3 my-8">
         <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
           <p class="text-3xl font-black text-blue-600 mb-1">8.0</p>
-          <p class="text-sm text-slate-500 mb-3">CGPA</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">CGPA</p>
           <p class="font-mono text-xs text-slate-400 mb-2">(8.0 − 0.5) × 10</p>
-          <p class="text-2xl font-bold text-emerald-600">75.0%</p>
+          <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">75.0%</p>
           <p class="text-xs text-slate-400 mt-1">First Class with Distinction</p>
         </div>
         <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
           <p class="text-3xl font-black text-blue-600 mb-1">7.0</p>
-          <p class="text-sm text-slate-500 mb-3">CGPA</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">CGPA</p>
           <p class="font-mono text-xs text-slate-400 mb-2">(7.0 − 0.5) × 10</p>
-          <p class="text-2xl font-bold text-emerald-600">65.0%</p>
+          <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">65.0%</p>
           <p class="text-xs text-slate-400 mt-1">First Class</p>
         </div>
         <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm text-center">
           <p class="text-3xl font-black text-blue-600 mb-1">6.0</p>
-          <p class="text-sm text-slate-500 mb-3">CGPA</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mb-3">CGPA</p>
           <p class="font-mono text-xs text-slate-400 mb-2">(6.0 − 0.5) × 10</p>
-          <p class="text-2xl font-bold text-emerald-600">55.0%</p>
+          <p class="text-2xl font-bold text-emerald-700 dark:text-emerald-400">55.0%</p>
           <p class="text-xs text-slate-400 mt-1">Second Class</p>
         </div>
       </div>
@@ -676,15 +684,15 @@ export const guides: Guide[] = [
       <div class="not-prose space-y-3 my-6">
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">1</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Visit the Examination Cell / Principal's Office</p><p class="text-sm text-slate-500 m-0 mt-1">Most colleges issue this routinely. Carry your hall ticket, mark memos, and a college ID.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Visit the Examination Cell / Principal's Office</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Most colleges issue this routinely. Carry your hall ticket, mark memos, and a college ID.</p></div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">2</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Request a "CGPA to Percentage Conversion Certificate"</p><p class="text-sm text-slate-500 m-0 mt-1">Mention the purpose (e.g., placement drive, university application) and your CGPA from CMM.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Request a "CGPA to Percentage Conversion Certificate"</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Mention the purpose (e.g., placement drive, university application) and your CGPA from CMM.</p></div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">3</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Get it signed and stamped</p><p class="text-sm text-slate-500 m-0 mt-1">It should be signed by the Principal/HoD and stamped with the college seal to be accepted by recruiters.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Get it signed and stamped</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">It should be signed by the Principal/HoD and stamped with the college seal to be accepted by recruiters.</p></div>
         </div>
       </div>
 
@@ -772,7 +780,7 @@ export const guides: Guide[] = [
   },
   {
     slug: 'top-jntuh-engineering-colleges-2026-rankings',
-    title: 'Top Engineering Colleges Under JNTUH (2026) – Rankings, Placements & Fees',
+    title: 'Top Engineering Colleges Under JNTUH (2026)',
     description: 'Discover the best engineering colleges under JNTUH in 2026. Compare placements, highest packages, fees, and branch-wise ranking for CSE, IT, ECE and more.',
     publishedAt: '2026-02-14',
     tags: ['JNTUH Colleges', 'Rankings 2026', 'Engineering Placements', 'Top Colleges Hyderabad'],
@@ -792,17 +800,17 @@ export const guides: Guide[] = [
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Chaitanya Bharathi Institute of Technology (CBIT)</h3>
-                <p class="text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2">📍 Gandipet, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A++</span></p>
+                <p class="text-slate-600 dark:text-slate-400 text-sm flex items-center gap-2">📍 Gandipet, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A++</span></p>
               </div>
               <div class="text-left md:text-right">
-                  <div class="text-sm text-slate-500 dark:text-slate-400">Highest Package</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400">Highest Package</div>
                   <div class="text-2xl font-black text-blue-600 dark:text-blue-400">₹50+ LPA</div>
               </div>
             </div>
             
             <div class="grid md:grid-cols-2 gap-6">
               <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
-                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Why CBIT?</h4>
+                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">Why CBIT?</h4>
                   <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
                       <li class="flex gap-2">✅ Strong coding culture & top-tier placements.</li>
                       <li class="flex gap-2">✅ Recruiters: Amazon, Deloitte, Infosys, TCS.</li>
@@ -830,17 +838,17 @@ export const guides: Guide[] = [
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">VNR Vignana Jyothi (VNR VJIET)</h3>
-                <p class="text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2">📍 Bachupally, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A++</span></p>
+                <p class="text-slate-600 dark:text-slate-400 text-sm flex items-center gap-2">📍 Bachupally, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A++</span></p>
               </div>
               <div class="text-left md:text-right">
-                  <div class="text-sm text-slate-500 dark:text-slate-400">Highest Package</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400">Highest Package</div>
                   <div class="text-2xl font-black text-blue-600 dark:text-blue-400">₹45+ LPA</div>
               </div>
             </div>
             
             <div class="grid md:grid-cols-2 gap-6">
               <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
-                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Why VNR?</h4>
+                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">Why VNR?</h4>
                    <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
                       <li class="flex gap-2">✅ Consistent 90%+ placement in CSE.</li>
                       <li class="flex gap-2">✅ Strong focus on AI/ML.</li>
@@ -868,17 +876,17 @@ export const guides: Guide[] = [
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
               <div>
                 <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-1">Vasavi College of Engineering</h3>
-                <p class="text-slate-500 dark:text-slate-400 text-sm flex items-center gap-2">📍 Ibrahimbagh, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A</span></p>
+                <p class="text-slate-600 dark:text-slate-400 text-sm flex items-center gap-2">📍 Ibrahimbagh, Hyderabad • <span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 px-2 rounded text-xs font-bold">NAAC A</span></p>
               </div>
               <div class="text-left md:text-right">
-                  <div class="text-sm text-slate-500 dark:text-slate-400">Highest Package</div>
+                  <div class="text-sm text-slate-600 dark:text-slate-400">Highest Package</div>
                   <div class="text-2xl font-black text-blue-600 dark:text-blue-400">₹40+ LPA</div>
               </div>
             </div>
             
              <div class="grid md:grid-cols-2 gap-6">
               <div class="bg-slate-50 dark:bg-slate-800/50 p-4 rounded-xl">
-                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-500 mb-3">Why Vasavi?</h4>
+                  <h4 class="font-bold text-sm uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-3">Why Vasavi?</h4>
                    <ul class="space-y-2 text-sm text-slate-700 dark:text-slate-300">
                       <li class="flex gap-2">✅ Strong academic discipline.</li>
                       <li class="flex gap-2">✅ Excellent core engineering placements.</li>
@@ -912,11 +920,11 @@ export const guides: Guide[] = [
               </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800">
-              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">CBIT</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹50 LPA</td><td class="p-4">₹8 LPA</td></tr>
-              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">VNR VJIET</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹45 LPA</td><td class="p-4">₹8 LPA</td></tr>
-              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">Vasavi</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">A</span></td><td class="p-4 font-mono font-bold text-blue-600">₹40 LPA</td><td class="p-4">₹7 LPA</td></tr>
-              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">GRIET</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹35 LPA</td><td class="p-4">₹6 LPA</td></tr>
-              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">MVSR</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 text-xs px-2 py-1 rounded">A</span></td><td class="p-4 font-mono font-bold text-blue-600">₹30 LPA</td><td class="p-4">₹5 LPA</td></tr>
+              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">CBIT</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹50 LPA</td><td class="p-4">₹8 LPA</td></tr>
+              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">VNR VJIET</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹45 LPA</td><td class="p-4">₹8 LPA</td></tr>
+              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">Vasavi</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-200 text-xs px-2 py-1 rounded">A</span></td><td class="p-4 font-mono font-bold text-blue-600">₹40 LPA</td><td class="p-4">₹7 LPA</td></tr>
+              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">GRIET</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-200 text-xs px-2 py-1 rounded">A++</span></td><td class="p-4 font-mono font-bold text-blue-600">₹35 LPA</td><td class="p-4">₹6 LPA</td></tr>
+              <tr class="bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900/50"><td class="p-4 text-left font-bold">MVSR</td><td class="p-4"><span class="bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-200 text-xs px-2 py-1 rounded">A</span></td><td class="p-4 font-mono font-bold text-blue-600">₹30 LPA</td><td class="p-4">₹5 LPA</td></tr>
           </tbody>
         </table>
       </div>
@@ -983,9 +991,11 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-supplementary-exam-guide',
-    title: 'JNTUH Supplementary Exams 2026 - Eligibility, Application, Fees & Schedule',
-    description: 'Complete guide to JNTUH supplementary exams. Who can apply, how to fill the application, exam fees, schedule, and what happens to your CGPA after clearing backlogs.',
+    title: 'JNTUH Supplementary Exams 2026: How to Apply & Fees',
+    description: 'JNTUH supplementary exams explained: who can apply, how to fill the application, fees, schedule, and how clearing a backlog changes your CGPA.',
     publishedAt: '2026-04-09',
+    updatedAt: '2026-12-27',
+    regulations: ['R22', 'R18'],
     tags: ['Supplementary Exam', 'Backlogs', 'JNTUH 2026', 'Exam Schedule', 'B.Tech'],
     content: `
       <div class="not-prose mb-8">
@@ -1006,21 +1016,21 @@ export const guides: Guide[] = [
         <div class="flex items-start gap-4 p-4 bg-green-50 dark:bg-green-900/10 rounded-xl border border-green-200 dark:border-green-800">
           <span class="text-xl mt-0.5">✅</span>
           <div>
-            <p class="font-bold text-green-800 dark:text-green-200 m-0">Students who failed (F grade) in any subject</p>
+            <p class="font-bold text-green-700 dark:text-green-200 m-0">Students who failed (F grade) in any subject</p>
             <p class="text-sm text-green-700 dark:text-green-300 m-0 mt-1">You must register separately for each failed subject. There is no automatic enrollment.</p>
           </div>
         </div>
         <div class="flex items-start gap-4 p-4 bg-green-50 dark:bg-green-900/10 rounded-xl border border-green-200 dark:border-green-800">
           <span class="text-xl mt-0.5">✅</span>
           <div>
-            <p class="font-bold text-green-800 dark:text-green-200 m-0">Students who were absent (Ab grade)</p>
+            <p class="font-bold text-green-700 dark:text-green-200 m-0">Students who were absent (Ab grade)</p>
             <p class="text-sm text-green-700 dark:text-green-300 m-0 mt-1">Absence in the main exam counts as a fail. You can appear in the next supplementary.</p>
           </div>
         </div>
         <div class="flex items-start gap-4 p-4 bg-red-50 dark:bg-red-900/10 rounded-xl border border-red-200 dark:border-red-800">
           <span class="text-xl mt-0.5">❌</span>
           <div>
-            <p class="font-bold text-red-800 dark:text-red-200 m-0">Students with attendance shortage (unless condonation is obtained)</p>
+            <p class="font-bold text-red-700 dark:text-red-200 m-0">Students with attendance shortage (unless condonation is obtained)</p>
             <p class="text-sm text-red-700 dark:text-red-300 m-0 mt-1">If you were detained due to less than 75% attendance, you are NOT eligible for supplementary. You must re-register for the semester.</p>
           </div>
         </div>
@@ -1038,16 +1048,16 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3">Regular Exam Ends</td><td class="px-4 py-3 text-slate-500">November / May</td></tr>
-            <tr><td class="px-4 py-3">Results Declared</td><td class="px-4 py-3 text-slate-500">January / July (approx 6–8 weeks later)</td></tr>
-            <tr><td class="px-4 py-3">Supplementary Application Opens</td><td class="px-4 py-3 text-slate-500">2–3 weeks after results</td></tr>
-            <tr><td class="px-4 py-3">Last Date to Apply</td><td class="px-4 py-3 text-slate-500">Typically 10–15 days window</td></tr>
-            <tr><td class="px-4 py-3">Supplementary Exam Held</td><td class="px-4 py-3 text-slate-500">February–March / August–September</td></tr>
-            <tr><td class="px-4 py-3">Supplementary Results</td><td class="px-4 py-3 text-slate-500">4–6 weeks after exam</td></tr>
+            <tr><td class="px-4 py-3">Regular Exam Ends</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">November / May</td></tr>
+            <tr><td class="px-4 py-3">Results Declared</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">January / July (approx 6–8 weeks later)</td></tr>
+            <tr><td class="px-4 py-3">Supplementary Application Opens</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">2–3 weeks after results</td></tr>
+            <tr><td class="px-4 py-3">Last Date to Apply</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Typically 10–15 days window</td></tr>
+            <tr><td class="px-4 py-3">Supplementary Exam Held</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">February–March / August–September</td></tr>
+            <tr><td class="px-4 py-3">Supplementary Results</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">4–6 weeks after exam</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-slate-500 -mt-4">Always check the official JNTUH website or your college notice board for exact dates. Dates vary each year.</p>
+      <p class="text-xs text-slate-600 dark:text-slate-400 -mt-4">Always check the official JNTUH website or your college notice board for exact dates. Dates vary each year.</p>
 
       <h2>How to Apply for JNTUH Supplementary Exam</h2>
       <div class="not-prose space-y-3 my-6">
@@ -1055,28 +1065,28 @@ export const guides: Guide[] = [
           <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold">1</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Check your failed subjects</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">Log in to JNTUH results portal or ask your college examination cell for your semester result memo.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Log in to JNTUH results portal or ask your college examination cell for your semester result memo.</p>
           </div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold">2</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Visit your college examination section</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">JNTUH supplementary applications are submitted through your college, not directly to JNTUH. Your college collects forms and fees.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">JNTUH supplementary applications are submitted through your college, not directly to JNTUH. Your college collects forms and fees.</p>
           </div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold">3</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Fill the application form and pay fees</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">Fee per subject is typically ₹500–₹800. Late fee applies if you miss the first deadline. Carry hall ticket copy and ID proof.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Fee per subject is typically ₹500–₹800. Late fee applies if you miss the first deadline. Carry hall ticket copy and ID proof.</p>
           </div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold">4</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Download supplementary hall ticket</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">Hall tickets are available on the JNTUH portal or given by your college 1–2 weeks before the exam.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Hall tickets are available on the JNTUH portal or given by your college 1–2 weeks before the exam.</p>
           </div>
         </div>
       </div>
@@ -1092,13 +1102,13 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 text-left">1 subject</td><td class="py-3">₹500–₹600</td><td class="py-3 text-orange-500">₹800–₹1000</td></tr>
-            <tr><td class="px-4 py-3 text-left">2–3 subjects</td><td class="py-3">₹600–₹900</td><td class="py-3 text-orange-500">₹1000–₹1500</td></tr>
-            <tr><td class="px-4 py-3 text-left">4+ subjects</td><td class="py-3">₹900–₹1500</td><td class="py-3 text-orange-500">₹1500–₹2500</td></tr>
+            <tr><td class="px-4 py-3 text-left">1 subject</td><td class="py-3">₹500–₹600</td><td class="py-3 text-orange-700 dark:text-orange-400">₹800–₹1000</td></tr>
+            <tr><td class="px-4 py-3 text-left">2–3 subjects</td><td class="py-3">₹600–₹900</td><td class="py-3 text-orange-700 dark:text-orange-400">₹1000–₹1500</td></tr>
+            <tr><td class="px-4 py-3 text-left">4+ subjects</td><td class="py-3">₹900–₹1500</td><td class="py-3 text-orange-700 dark:text-orange-400">₹1500–₹2500</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="text-xs text-slate-500 -mt-4">Fees are indicative and change annually. Confirm exact amounts with your college examination cell.</p>
+      <p class="text-xs text-slate-600 dark:text-slate-400 -mt-4">Fees are indicative and change annually. Confirm exact amounts with your college examination cell.</p>
 
       <h2>Does Supplementary Affect Your CGPA?</h2>
       <p>Yes — but in a <strong>positive way</strong>. When you clear a backlog:</p>
@@ -1123,7 +1133,7 @@ export const guides: Guide[] = [
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              JNTUH allows multiple attempts for supplementary exams, but there is a time limit. For R22 and R18, students must complete their degree within <strong>2 years after the normal course duration</strong> (i.e., 6 years total for a 4-year B.Tech). After that, the student's registration expires.
+              JNTUH allows multiple attempts for supplementary exams, but there is a time limit. For R22 and R18, students must complete their degree within <strong>8 academic years of joining</strong>. After that, the student's registration expires.
             </p>
           </details>
         </div>
@@ -1154,9 +1164,11 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-attendance-rules-shortage-condonation',
-    title: 'JNTUH 75% Attendance Rule 2026 - Shortage, Condonation & Detention Explained',
-    description: 'JNTUH requires 75% attendance to sit for exams. Learn what happens with attendance shortage, how condonation works, when you get detained, and how to calculate if you are safe.',
+    title: 'JNTUH 75% Attendance Rule: Shortage & Condonation',
+    description: 'JNTUH requires 75% overall attendance to sit for exams. Learn how shortage, condonation and detention work, and how to check if you are safe.',
     publishedAt: '2026-04-09',
+    regulations: ['R22', 'R18'],
+    updatedAt: '2026-12-27',
     tags: ['Attendance Rules', 'JNTUH 2026', 'Condonation', 'Detention', 'R22', 'R18'],
     content: `
       <div class="not-prose mb-8">
@@ -1164,23 +1176,23 @@ export const guides: Guide[] = [
       </div>
 
       <h2>The 75% Attendance Rule — What It Means</h2>
-      <p>As per JNTUH academic regulations (R22, R18, R16), a student must attend a minimum of <strong>75% of the total classes held</strong> in each subject to be eligible to write the end-semester examination.</p>
+      <p>Under the JNTUH R22 and R18 academic regulations, a student needs a minimum of <strong>75% attendance in aggregate</strong>, across all subjects in the semester, to be eligible to write the end-semester examination.</p>
 
       <div class="not-prose grid gap-4 md:grid-cols-3 my-8">
         <div class="bg-green-50 dark:bg-green-900/10 border border-green-200 dark:border-green-800 p-5 rounded-2xl text-center">
-          <p class="text-3xl font-black text-green-600 mb-1">≥ 75%</p>
-          <p class="font-bold text-green-800 dark:text-green-200 text-sm">Eligible to write exam</p>
-          <p class="text-xs text-green-600 dark:text-green-400 mt-1">No issues. Proceed normally.</p>
+          <p class="text-3xl font-black text-green-700 dark:text-green-400 mb-1">≥ 75%</p>
+          <p class="font-bold text-green-700 dark:text-green-200 text-sm">Eligible to write exam</p>
+          <p class="text-xs text-green-700 dark:text-green-400 mt-1">No issues. Proceed normally.</p>
         </div>
         <div class="bg-yellow-50 dark:bg-yellow-900/10 border border-yellow-200 dark:border-yellow-800 p-5 rounded-2xl text-center">
-          <p class="text-3xl font-black text-yellow-600 mb-1">65–74%</p>
+          <p class="text-3xl font-black text-yellow-800 dark:text-yellow-400 mb-1">65–74%</p>
           <p class="font-bold text-yellow-800 dark:text-yellow-200 text-sm">Eligible with Condonation</p>
-          <p class="text-xs text-yellow-600 dark:text-yellow-400 mt-1">Must apply and pay fine.</p>
+          <p class="text-xs text-yellow-800 dark:text-yellow-400 mt-1">Must apply and pay a fee.</p>
         </div>
         <div class="bg-red-50 dark:bg-red-900/10 border border-red-200 dark:border-red-800 p-5 rounded-2xl text-center">
-          <p class="text-3xl font-black text-red-600 mb-1">&lt; 65%</p>
-          <p class="font-bold text-red-800 dark:text-red-200 text-sm">Detained — Cannot Write</p>
-          <p class="text-xs text-red-600 dark:text-red-400 mt-1">Must repeat the semester.</p>
+          <p class="text-3xl font-black text-red-700 dark:text-red-400 mb-1">&lt; 65%</p>
+          <p class="font-bold text-red-700 dark:text-red-200 text-sm">Detained — Cannot Write</p>
+          <p class="text-xs text-red-700 dark:text-red-400 mt-1">Must repeat the semester.</p>
         </div>
       </div>
 
@@ -1192,11 +1204,11 @@ export const guides: Guide[] = [
       </div>
 
       <h3>Example Calculation</h3>
-      <p>Say your college held 90 classes this semester in a subject, and you attended 65:</p>
+      <p>Say your college held 450 classes this semester across all subjects, and you attended 325:</p>
       <ul>
-        <li>Attendance = (65 / 90) × 100 = <strong>72.2%</strong></li>
+        <li>Attendance = (325 / 450) × 100 = <strong>72.2%</strong></li>
         <li>72.2% falls in the 65–74% range → eligible for <strong>condonation</strong></li>
-        <li>If you had attended only 57 classes → (57/90) × 100 = 63.3% → <strong>Detained</strong></li>
+        <li>If you had attended only 285 classes → (285/450) × 100 = 63.3% → <strong>Detained</strong></li>
       </ul>
 
       <h3>How Many Classes Can You Miss?</h3>
@@ -1205,16 +1217,16 @@ export const guides: Guide[] = [
           <thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold uppercase">
             <tr>
               <th class="px-4 py-3 border-b dark:border-slate-800">Total Classes Held</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800 text-green-600">Max Absences (75%)</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800 text-yellow-600">Max Absences (65% condonation)</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800 text-green-700 dark:text-green-400">Max Absences (75%)</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800 text-yellow-800 dark:text-yellow-400">Max Absences (65% condonation)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="py-3">60</td><td class="font-bold text-green-600">15 classes</td><td class="font-bold text-yellow-600">21 classes</td></tr>
-            <tr><td class="py-3">70</td><td class="font-bold text-green-600">17 classes</td><td class="font-bold text-yellow-600">24 classes</td></tr>
-            <tr><td class="py-3">80</td><td class="font-bold text-green-600">20 classes</td><td class="font-bold text-yellow-600">28 classes</td></tr>
-            <tr><td class="py-3">90</td><td class="font-bold text-green-600">22 classes</td><td class="font-bold text-yellow-600">31 classes</td></tr>
-            <tr><td class="py-3">100</td><td class="font-bold text-green-600">25 classes</td><td class="font-bold text-yellow-600">35 classes</td></tr>
+            <tr><td class="py-3">60</td><td class="font-bold text-green-700 dark:text-green-400">15 classes</td><td class="font-bold text-yellow-800 dark:text-yellow-400">21 classes</td></tr>
+            <tr><td class="py-3">70</td><td class="font-bold text-green-700 dark:text-green-400">17 classes</td><td class="font-bold text-yellow-800 dark:text-yellow-400">24 classes</td></tr>
+            <tr><td class="py-3">80</td><td class="font-bold text-green-700 dark:text-green-400">20 classes</td><td class="font-bold text-yellow-800 dark:text-yellow-400">28 classes</td></tr>
+            <tr><td class="py-3">90</td><td class="font-bold text-green-700 dark:text-green-400">22 classes</td><td class="font-bold text-yellow-800 dark:text-yellow-400">31 classes</td></tr>
+            <tr><td class="py-3">100</td><td class="font-bold text-green-700 dark:text-green-400">25 classes</td><td class="font-bold text-yellow-800 dark:text-yellow-400">35 classes</td></tr>
           </tbody>
         </table>
       </div>
@@ -1224,7 +1236,7 @@ export const guides: Guide[] = [
 
       <h3>Who Can Apply for Condonation?</h3>
       <ul>
-        <li>Attendance between <strong>65% and 74%</strong> (subject-wise)</li>
+        <li>Attendance between <strong>65% and 75%</strong> (aggregate for the semester)</li>
         <li>Absence due to medical reasons (hospitalization, illness) with proper documentation</li>
         <li>Participation in college/university sports, cultural events, NSS, NCC activities</li>
         <li>Bereavement (death in the family) with supporting documents</li>
@@ -1234,27 +1246,27 @@ export const guides: Guide[] = [
       <div class="not-prose space-y-3 my-6">
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">1</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Collect the condonation application from your college</p><p class="text-sm text-slate-500 m-0 mt-1">Usually available from the examination cell or principal's office.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Collect the condonation application from your college</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Usually available from the examination cell or principal's office.</p></div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">2</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Attach supporting documents</p><p class="text-sm text-slate-500 m-0 mt-1">Medical certificate from a registered doctor/hospital, event participation certificates, etc.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Attach supporting documents</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Medical certificate from a registered doctor/hospital, event participation certificates, etc.</p></div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">3</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Pay the condonation fine</p><p class="text-sm text-slate-500 m-0 mt-1">Typically ₹200–₹500 per subject. Submit to college accounts section.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Pay the condonation fee</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Your college will tell you the current fee and where to pay it.</p></div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="flex-shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/50 text-blue-600 font-bold text-sm">4</span>
-          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Get principal's approval and hall ticket</p><p class="text-sm text-slate-500 m-0 mt-1">After approval, you'll be issued a hall ticket for the end-semester exam.</p></div>
+          <div><p class="font-semibold text-slate-900 dark:text-white m-0">Get principal's approval and hall ticket</p><p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">After approval, you'll be issued a hall ticket for the end-semester exam.</p></div>
         </div>
       </div>
 
       <h2>What Happens If You Are Detained?</h2>
       <div class="my-6 p-5 bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 rounded-r-xl">
-        <p class="font-bold text-red-800 dark:text-red-200 m-0">Detention means you cannot write the semester exam at all.</p>
+        <p class="font-bold text-red-700 dark:text-red-200 m-0">Detention means you cannot write the semester exam at all.</p>
         <ul class="mt-3 text-red-700 dark:text-red-300 text-sm space-y-1 mb-0">
-          <li>You will be marked as "Detained" (DT) for all subjects where attendance is below 65%</li>
+          <li>You are detained for the whole semester, and your registration and internal marks for it are cancelled</li>
           <li>You must re-register for the semester and attend classes again next year</li>
           <li>This effectively adds an extra year to your degree</li>
           <li>Grace marks or exemptions cannot save you from detention</li>
@@ -1265,19 +1277,19 @@ export const guides: Guide[] = [
       <div class="not-prose grid gap-4 md:grid-cols-2 my-8">
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Track weekly, not monthly</p>
-          <p class="text-sm text-slate-500 m-0">Reviewing attendance every week lets you catch a shortfall before it becomes critical. Monthly reviews are often too late.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Reviewing attendance every week lets you catch a shortfall before it becomes critical. Monthly reviews are often too late.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Never assume proxy fixes it</p>
-          <p class="text-sm text-slate-500 m-0">Proxy attendance is a serious violation. If caught, you can be debarred from the exam — a far worse outcome than a simple shortage.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Proxy attendance is a serious violation. If caught, you can be debarred from the exam — a far worse outcome than a simple shortage.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Prioritize lab attendance</p>
-          <p class="text-sm text-slate-500 m-0">Labs typically have fewer sessions, so missing even 2–3 labs can drop you below 75% quickly. Lab attendance is tracked per batch session.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Labs typically have fewer sessions, and every missed session lowers your overall percentage.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Save medical certificates</p>
-          <p class="text-sm text-slate-500 m-0">Any time you miss class due to illness, get a proper medical certificate immediately — even if you don't need it yet. It becomes essential for condonation.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Any time you miss class due to illness, get a proper medical certificate immediately — even if you don't need it yet. It becomes essential for condonation.</p>
         </div>
       </div>
 
@@ -1290,7 +1302,7 @@ export const guides: Guide[] = [
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              <strong>Per subject.</strong> You could have 90% overall attendance but still be detained in one subject if you have less than 65% in it. Monitor each subject's attendance separately — not just the overall average on your portal.
+              <strong>Overall.</strong> The R22 and R18 regulations apply the 75% rule to your aggregate attendance across all subjects in the semester, not to each subject separately. In R22, mandatory courses count towards the aggregate; in R18 they do not. Autonomous colleges can set their own rules, so check yours.
             </p>
           </details>
         </div>
@@ -1321,9 +1333,11 @@ export const guides: Guide[] = [
   },
   {
     slug: 'how-to-clear-jntuh-backlogs-fast',
-    title: 'How to Clear JNTUH Backlogs Fast - Proven Strategy for B.Tech Students',
-    description: 'Struggling with JNTUH backlogs? This practical guide covers smart study strategies, exam pattern analysis, prioritization techniques, and mindset tips to clear all your backlogs efficiently.',
+    title: 'How to Clear JNTUH Backlogs Fast: B.Tech Strategy',
+    description: 'A practical plan for clearing JNTUH backlogs: which subjects to take first, how the exam pattern works, and the marks you need to pass.',
     publishedAt: '2026-04-09',
+    regulations: ['R22', 'R18'],
+    updatedAt: '2026-12-27',
     tags: ['Backlogs', 'Study Tips', 'Exam Strategy', 'JNTUH B.Tech', 'Academic Success'],
     content: `
       <div class="not-prose mb-8">
@@ -1343,16 +1357,16 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 font-semibold">Internal Marks (IA)</td><td class="px-4 py-3 text-center font-bold text-blue-600">30</td><td class="px-4 py-3 text-slate-500">Mid-1, Mid-2 exams + assignments/attendance</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">End Semester Exam</td><td class="px-4 py-3 text-center font-bold text-blue-600">70</td><td class="px-4 py-3 text-slate-500">3-hour written exam. 5 units, choose 5 of 8 questions</td></tr>
-            <tr class="bg-slate-50 dark:bg-slate-900/50"><td class="px-4 py-3 font-bold">Total</td><td class="px-4 py-3 text-center font-black text-emerald-600">100</td><td class="px-4 py-3 text-slate-500">Pass = 40 total AND 35% in end-sem (≥ 25/70)</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Internal Marks (IA)</td><td class="px-4 py-3 text-center font-bold text-blue-600">40 (R22)<br>25 (R18)</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Average of Mid-1 and Mid-2, plus assignments. R22 adds a viva or presentation</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">End Semester Exam</td><td class="px-4 py-3 text-center font-bold text-blue-600">60 (R22)<br>75 (R18)</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">3-hour written exam. Part A is compulsory; Part B has one either/or question per unit</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-900/50"><td class="px-4 py-3 font-bold">Total</td><td class="px-4 py-3 text-center font-black text-emerald-700 dark:text-emerald-400">100</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Pass = 40 total AND 35% in the end-sem (21/60 in R22, 26/75 in R18). R22 also needs 14/40 in internals</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="my-6 p-5 bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 rounded-r-xl">
-        <p class="font-bold text-amber-800 dark:text-amber-200 m-0">The Key Insight: You only need 25 out of 70 in the external exam to pass (35%).</p>
-        <p class="mt-2 text-amber-700 dark:text-amber-300 m-0">If you have 20+ internal marks, you only need 20 in the end-sem exam to reach 40 total. Focus your energy on the minimum viable score, then go higher if you can.</p>
+        <p class="font-bold text-amber-800 dark:text-amber-200 m-0">The Key Insight: the external minimum is 21 out of 60 in R22, or 26 out of 75 in R18.</p>
+        <p class="mt-2 text-amber-700 dark:text-amber-300 m-0">You also need 40 in total. In R22, 19 or more internal marks means the 21 external minimum is enough to pass. Aim for that score first, then go higher if you can.</p>
       </div>
 
       <h2>Step 1 — Prioritize Your Backlogs</h2>
@@ -1361,15 +1375,15 @@ export const guides: Guide[] = [
       <div class="not-prose grid gap-4 md:grid-cols-3 my-6">
         <div class="bg-red-50 dark:bg-red-900/10 border-2 border-red-300 dark:border-red-700 p-5 rounded-2xl">
           <p class="font-bold text-red-700 dark:text-red-300 mb-2">High Priority</p>
-          <ul class="text-sm text-red-600 dark:text-red-400 space-y-1 m-0">
+          <ul class="text-sm text-red-700 dark:text-red-400 space-y-1 m-0">
             <li>Subjects blocking your promotion</li>
             <li>Core subjects needed for your branch</li>
             <li>Final year subjects (needed for degree)</li>
           </ul>
         </div>
         <div class="bg-yellow-50 dark:bg-yellow-900/10 border-2 border-yellow-300 dark:border-yellow-700 p-5 rounded-2xl">
-          <p class="font-bold text-yellow-700 dark:text-yellow-300 mb-2">Medium Priority</p>
-          <ul class="text-sm text-yellow-600 dark:text-yellow-400 space-y-1 m-0">
+          <p class="font-bold text-yellow-800 dark:text-yellow-300 mb-2">Medium Priority</p>
+          <ul class="text-sm text-yellow-800 dark:text-yellow-400 space-y-1 m-0">
             <li>Subjects appearing again next sem</li>
             <li>Subjects linked to other backlogs</li>
             <li>High-credit subjects (4 credits)</li>
@@ -1377,7 +1391,7 @@ export const guides: Guide[] = [
         </div>
         <div class="bg-green-50 dark:bg-green-900/10 border-2 border-green-300 dark:border-green-700 p-5 rounded-2xl">
           <p class="font-bold text-green-700 dark:text-green-300 mb-2">Lower Priority</p>
-          <ul class="text-sm text-green-600 dark:text-green-400 space-y-1 m-0">
+          <ul class="text-sm text-green-700 dark:text-green-400 space-y-1 m-0">
             <li>Electives and open electives</li>
             <li>Non-core subjects (Env Science, etc.)</li>
             <li>Subjects you're close to passing</li>
@@ -1393,21 +1407,21 @@ export const guides: Guide[] = [
           <span class="text-2xl">📋</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Collect 5 years of previous papers</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">Available on JNTUH website, your college library, or student Telegram groups. 5 years of papers gives you ~90% coverage of likely exam questions.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">Available on JNTUH website, your college library, or student Telegram groups. 5 years of papers gives you ~90% coverage of likely exam questions.</p>
           </div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="text-2xl">🎯</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Identify "hot" questions per unit</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">A question that appears in 3+ of the 5 years is almost guaranteed to appear again. Write it out, understand it, and practice answering it.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">A question that appears in 3+ of the 5 years is almost guaranteed to appear again. Write it out, understand it, and practice answering it.</p>
           </div>
         </div>
         <div class="flex gap-4 p-4 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
           <span class="text-2xl">📝</span>
           <div>
             <p class="font-semibold text-slate-900 dark:text-white m-0">Prepare 2 answers per unit minimum</p>
-            <p class="text-sm text-slate-500 m-0 mt-1">JNTUH exams give choice within each unit. If you have 2 solid answers ready per unit (10 total for 5 units), you can comfortably pass even if some questions are new.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-1">JNTUH exams give choice within each unit. If you have 2 solid answers ready per unit (10 total for 5 units), you can comfortably pass even if some questions are new.</p>
           </div>
         </div>
       </div>
@@ -1473,7 +1487,7 @@ export const guides: Guide[] = [
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              Yes — if you study smart. 2 focused weeks using previous year papers is genuinely sufficient to pass most JNTUH subjects. You're not aiming for O or A+ in a supplementary — you're aiming to pass (40/100 total, 25/70 external). That's very achievable with the right approach.
+              Yes — if you study smart. 2 focused weeks using previous year papers is genuinely sufficient to pass most JNTUH subjects. You're not aiming for O or A+ in a supplementary — you're aiming to pass (40/100 total, with at least 21/60 external in R22 or 26/75 in R18). That's very achievable with the right approach.
             </p>
           </details>
         </div>
@@ -1493,17 +1507,19 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-r22-regulation-complete-guide',
-    title: 'JNTUH R22 Regulation Guide - Subjects, Credits, Grading & Key Changes from R18',
-    description: 'Complete guide to JNTUH R22 B.Tech regulation. Understand the credit structure, new subjects, grading system changes, promotion rules, and how R22 differs from R18 — for all branches.',
+    title: 'JNTUH R22 Regulation Guide: Credits, Grading & Changes',
+    description: 'JNTUH R22 B.Tech regulation explained: credit structure, 40/60 marks split, grading, promotion rules, and how R22 differs from R18.',
     publishedAt: '2026-04-09',
+    regulations: ['R22', 'R18', 'R25'],
+    updatedAt: '2026-12-27',
     tags: ['R22 Regulation', 'JNTUH B.Tech', 'Credit Structure', 'R22 vs R18', 'Curriculum'],
     content: `
       <div class="not-prose mb-8">
-        <p class="text-lg text-slate-600 dark:text-slate-300">If you joined JNTUH B.Tech from the academic year 2022–23 onwards, you are under the <strong>R22 Regulation</strong>. This guide explains everything — from how many credits you need to graduate, to what changed from R18, to how your grades are calculated.</p>
+        <p class="text-lg text-slate-600 dark:text-slate-300">If you joined JNTUH B.Tech between the academic years 2022–23 and 2024–25, you are under the <strong>R22 Regulation</strong>. Students admitted from 2025–26 follow R25. This guide explains everything — from how many credits you need to graduate, to what changed from R18, to how your grades are calculated.</p>
       </div>
 
       <h2>What is R22 Regulation?</h2>
-      <p>R22 (Regulation 2022) is the latest academic framework for B.Tech programs at Jawaharlal Nehru Technological University Hyderabad. It replaced R18 for students admitted from 2022–23. R22 incorporates new NEP (National Education Policy) guidelines and industry-relevant updates.</p>
+      <p>R22 (Regulation 2022) is an academic framework for B.Tech programs at Jawaharlal Nehru Technological University Hyderabad. It replaced R18 for students admitted from 2022–23, and was followed by R25 for students admitted from 2025–26. R22 incorporates new NEP (National Education Policy) guidelines and industry-relevant updates.</p>
 
       <h2>R22 Credit Structure — B.Tech (4 Years)</h2>
 
@@ -1517,15 +1533,15 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 font-semibold">Year 1 – Sem 1</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">Maths-I, Applied Physics, English, Programming with C, Workshop</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 1 – Sem 2</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">Maths-II, Applied Chemistry, BEEE, Problem Solving using Python, Engineering Drawing</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 2 – Sem 1</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">Maths-III, DBMS, Data Structures, COA, OOP with Java</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 2 – Sem 2</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">OS, CN, Design & Analysis of Algorithms, Discrete Maths, Software Engineering</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 3 – Sem 1</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">Compiler Design, AI, Full Stack Dev, Professional Elective-I, Open Elective-I</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 3 – Sem 2</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">ML, Cloud Computing, Professional Elective-II, Open Elective-II, Mini Project</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 4 – Sem 1</td><td class="px-4 py-3 text-center">20–22</td><td class="px-4 py-3 text-slate-500">Professional Elective-III/IV, Open Elective-III, Industry Internship, Project Phase-I</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Year 4 – Sem 2</td><td class="px-4 py-3 text-center">16–18</td><td class="px-4 py-3 text-slate-500">Professional Elective-V, Project Phase-II, Industry Internship (if not done)</td></tr>
-            <tr class="bg-blue-50 dark:bg-blue-900/10"><td class="px-4 py-3 font-black text-blue-700 dark:text-blue-300">Total Credits Required</td><td class="px-4 py-3 text-center font-black text-blue-700 dark:text-blue-300">160+</td><td class="px-4 py-3 text-slate-500">Minimum for B.Tech degree conferral</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 1 – Sem 1</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Maths-I, Applied Physics, English, Programming with C, Workshop</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 1 – Sem 2</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Maths-II, Applied Chemistry, BEEE, Problem Solving using Python, Engineering Drawing</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 2 – Sem 1</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Maths-III, DBMS, Data Structures, COA, OOP with Java</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 2 – Sem 2</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">OS, CN, Design & Analysis of Algorithms, Discrete Maths, Software Engineering</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 3 – Sem 1</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Compiler Design, AI, Full Stack Dev, Professional Elective-I, Open Elective-I</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 3 – Sem 2</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">ML, Cloud Computing, Professional Elective-II, Open Elective-II, Mini Project</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 4 – Sem 1</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Professional Elective-III/IV, Open Elective-III, Industry Internship, Project Phase-I</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Year 4 – Sem 2</td><td class="px-4 py-3 text-center">About 20</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Professional Elective-V, Project Phase-II, Industry Internship (if not done)</td></tr>
+            <tr class="bg-blue-50 dark:bg-blue-900/10"><td class="px-4 py-3 font-black text-blue-700 dark:text-blue-300">Total Credits Required</td><td class="px-4 py-3 text-center font-black text-blue-700 dark:text-blue-300">160</td><td class="px-4 py-3 text-slate-600 dark:text-slate-400">Minimum for B.Tech degree conferral</td></tr>
           </tbody>
         </table>
       </div>
@@ -1544,13 +1560,13 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="py-2.5">≥ 90</td><td class="font-bold text-green-600">O</td><td class="font-bold">10</td><td>Outstanding</td></tr>
-            <tr><td class="py-2.5">80–89</td><td class="font-bold text-green-500">A+</td><td class="font-bold">9</td><td>Excellent</td></tr>
-            <tr><td class="py-2.5">70–79</td><td class="font-bold text-blue-500">A</td><td class="font-bold">8</td><td>Very Good</td></tr>
-            <tr><td class="py-2.5">60–69</td><td class="font-bold text-cyan-500">B+</td><td class="font-bold">7</td><td>Good</td></tr>
-            <tr><td class="py-2.5">50–59</td><td class="font-bold text-yellow-500">B</td><td class="font-bold">6</td><td>Average</td></tr>
-            <tr><td class="py-2.5">40–49</td><td class="font-bold text-orange-500">C</td><td class="font-bold">5</td><td>Pass</td></tr>
-            <tr><td class="py-2.5">&lt; 40</td><td class="font-bold text-red-600">F</td><td class="font-bold">0</td><td>Fail</td></tr>
+            <tr><td class="py-2.5">≥ 90</td><td class="font-bold text-green-700 dark:text-green-400">O</td><td class="font-bold">10</td><td>Outstanding</td></tr>
+            <tr><td class="py-2.5">80–89</td><td class="font-bold text-green-700 dark:text-green-400">A+</td><td class="font-bold">9</td><td>Excellent</td></tr>
+            <tr><td class="py-2.5">70–79</td><td class="font-bold text-blue-700 dark:text-blue-400">A</td><td class="font-bold">8</td><td>Very Good</td></tr>
+            <tr><td class="py-2.5">60–69</td><td class="font-bold text-cyan-700 dark:text-cyan-400">B+</td><td class="font-bold">7</td><td>Good</td></tr>
+            <tr><td class="py-2.5">50–59</td><td class="font-bold text-yellow-800 dark:text-yellow-400">B</td><td class="font-bold">6</td><td>Average</td></tr>
+            <tr><td class="py-2.5">40–49</td><td class="font-bold text-orange-700 dark:text-orange-400">C</td><td class="font-bold">5</td><td>Pass</td></tr>
+            <tr><td class="py-2.5">&lt; 40</td><td class="font-bold text-red-700 dark:text-red-400">F</td><td class="font-bold">0</td><td>Fail</td></tr>
           </tbody>
         </table>
       </div>
@@ -1559,19 +1575,19 @@ export const guides: Guide[] = [
       <div class="not-prose space-y-4 my-6">
         <div class="p-5 border border-l-4 border-slate-200 dark:border-slate-700 border-l-blue-500 rounded-xl bg-white dark:bg-slate-800/50">
           <p class="font-bold text-slate-900 dark:text-white m-0">1st Year → 2nd Year</p>
-          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 50% of total credits of Year 1 (i.e., pass subjects worth ≥ 20–21 credits out of ~42).</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 20 of the 40 credits (50%) up to 1st year 2nd semester.</p>
         </div>
         <div class="p-5 border border-l-4 border-slate-200 dark:border-slate-700 border-l-purple-500 rounded-xl bg-white dark:bg-slate-800/50">
           <p class="font-bold text-slate-900 dark:text-white m-0">2nd Year → 3rd Year</p>
-          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 50% of total credits of Years 1 + 2 Sem 1 combined (approximately 50 credits out of 100).</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 48 of the 80 credits (60%) up to 2nd year 2nd semester.</p>
         </div>
         <div class="p-5 border border-l-4 border-slate-200 dark:border-slate-700 border-l-emerald-500 rounded-xl bg-white dark:bg-slate-800/50">
           <p class="font-bold text-slate-900 dark:text-white m-0">3rd Year → 4th Year</p>
-          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 50% of all credits up to Year 3 Sem 1. Students with many uncleared backlogs may be held back at this stage.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn at least 72 of the 120 credits (60%) up to 3rd year 2nd semester. Students with many uncleared backlogs may be held back at this stage.</p>
         </div>
         <div class="p-5 border border-l-4 border-slate-200 dark:border-slate-700 border-l-amber-500 rounded-xl bg-white dark:bg-slate-800/50">
           <p class="font-bold text-slate-900 dark:text-white m-0">Degree Award</p>
-          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn <strong>all required credits (160+)</strong> within 2 years of the normal course duration (maximum 6 years). No subject leaving (exemption) allowed in R22.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0 mt-2">Must earn <strong>all 160 credits</strong> with a CGPA of at least 5.0, within 8 academic years of joining. No subject leaving (exemption) allowed in R22.</p>
         </div>
       </div>
 
@@ -1582,27 +1598,27 @@ export const guides: Guide[] = [
             <tr>
               <th class="px-4 py-3 border-b dark:border-slate-800 text-left">Feature</th>
               <th class="px-4 py-3 border-b dark:border-slate-800 text-center text-blue-600">R22</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800 text-center text-slate-500">R18</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800 text-center text-slate-600 dark:text-slate-400">R18</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 font-semibold">Subject Exemption (Leaving)</td><td class="px-4 py-3 text-center font-bold text-red-500">❌ Not allowed</td><td class="px-4 py-3 text-center text-green-600">✅ Up to 2 subjects</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Industry Internship</td><td class="px-4 py-3 text-center font-bold text-green-600">✅ Mandatory</td><td class="px-4 py-3 text-center text-slate-500">Optional</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Honours / Minor Degree</td><td class="px-4 py-3 text-center font-bold text-green-600">✅ Available</td><td class="px-4 py-3 text-center text-slate-500">Not available</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Total Credits Required</td><td class="px-4 py-3 text-center">160+</td><td class="px-4 py-3 text-center">160+</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Subject Exemption (Leaving)</td><td class="px-4 py-3 text-center font-bold text-red-700 dark:text-red-400">❌ Not allowed</td><td class="px-4 py-3 text-center text-slate-600 dark:text-slate-400">Not listed in the regulations</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Industry Internship</td><td class="px-4 py-3 text-center font-bold text-green-700 dark:text-green-400">✅ Mandatory</td><td class="px-4 py-3 text-center text-slate-600 dark:text-slate-400">Optional</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Honours / Minor Degree</td><td class="px-4 py-3 text-center font-bold text-green-700 dark:text-green-400">✅ Available</td><td class="px-4 py-3 text-center text-green-700 dark:text-green-400">✅ Available</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Total Credits Required</td><td class="px-4 py-3 text-center">160</td><td class="px-4 py-3 text-center">160</td></tr>
             <tr><td class="px-4 py-3 font-semibold">Grading Scale</td><td class="px-4 py-3 text-center">10-point (same)</td><td class="px-4 py-3 text-center">10-point (same)</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">Internal Marks Split</td><td class="px-4 py-3 text-center">30 IA + 70 External</td><td class="px-4 py-3 text-center">30 IA + 70 External</td></tr>
-            <tr><td class="px-4 py-3 font-semibold">MOOC Courses</td><td class="px-4 py-3 text-center font-bold text-green-600">✅ Credit-eligible</td><td class="px-4 py-3 text-center text-slate-500">Limited</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">Internal Marks Split</td><td class="px-4 py-3 text-center">40 Internal + 60 External</td><td class="px-4 py-3 text-center">25 Internal + 75 External</td></tr>
+            <tr><td class="px-4 py-3 font-semibold">MOOC Courses</td><td class="px-4 py-3 text-center font-bold text-green-700 dark:text-green-400">✅ Credit-eligible</td><td class="px-4 py-3 text-center text-slate-600 dark:text-slate-400">Limited</td></tr>
             <tr><td class="px-4 py-3 font-semibold">Lateral Entry (2nd year)</td><td class="px-4 py-3 text-center">Allowed</td><td class="px-4 py-3 text-center">Allowed</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>R22 Honours Degree and Minor Degree</h2>
-      <p>A major new feature in R22 is the option to earn an <strong>Honours</strong> or <strong>Minor Degree</strong> alongside your regular B.Tech:</p>
+      <p>R22 students can choose to earn an <strong>Honours</strong> or <strong>Minor Degree</strong> alongside the regular B.Tech, under the same JNTUH guidelines as R18:</p>
       <ul>
-        <li><strong>Honours (B.Tech Hons.):</strong> 20 additional credits in your own branch's advanced subjects. Shown on your degree certificate.</li>
-        <li><strong>Minor Degree:</strong> 20 additional credits in a different discipline (e.g., a CSE student adding Data Science minor). Highly valued for placements and higher studies.</li>
+        <li><strong>Honours (B.Tech Hons.):</strong> additional credits in your own branch's advanced subjects. Shown on your degree certificate.</li>
+        <li><strong>Minor Degree:</strong> additional credits in a different discipline (e.g., a CSE student adding Data Science minor). Highly valued for placements and higher studies.</li>
         <li>These are optional and must be completed without affecting your regular semester performance.</li>
       </ul>
 
@@ -1611,11 +1627,11 @@ export const guides: Guide[] = [
         <div class="group bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 overflow-hidden transition-all hover:shadow-md">
           <details class="p-6">
             <summary class="flex justify-between items-center font-bold text-slate-900 dark:text-white cursor-pointer list-none">
-              <span>Can R22 students leave (exempt) failing subjects like R18?</span>
+              <span>Can R22 students leave (exempt) failing subjects?</span>
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              No. R22 does not allow subject exemption (leaving subjects). Every subject in the curriculum must be passed to earn the degree. This is a significant change from R18, where students could leave up to 2 subjects if they earned enough total credits.
+              No. R22 does not allow subject exemption (leaving subjects). Every subject in the curriculum must be passed to earn the degree. The R22 regulations state that there is no exemption of credits in any case.
             </p>
           </details>
         </div>
@@ -1646,74 +1662,75 @@ export const guides: Guide[] = [
   },
   {
     slug: 'jntuh-internal-marks-calculation',
-    title: 'JNTUH Internal Marks (IA) Calculation - How Mid Exams & Assignments Work',
-    description: 'Confused about how JNTUH internal marks are calculated? Learn how Mid-1, Mid-2, assignments and attendance combine to give your 30 internal marks — with examples for R22 and R18.',
+    title: 'JNTUH Internal Marks Calculation: Mids & Assignments',
+    description: 'See how Mid-1, Mid-2 and assignments combine to give your JNTUH internal marks: 40 in R22 and 25 in R18, with worked examples.',
     publishedAt: '2026-04-09',
+    regulations: ['R22', 'R18'],
+    updatedAt: '2026-12-27',
     tags: ['Internal Marks', 'Mid Exams', 'JNTUH IA', 'R22', 'R18', 'Academic Guide'],
     content: `
       <div class="not-prose mb-8">
-        <p class="text-lg text-slate-600 dark:text-slate-300">Your internal marks (IA) form 30 out of every 100 marks in JNTUH. Getting good internals can be the difference between passing and failing without even writing a great end-semester exam. Here's exactly how they're calculated.</p>
+        <p class="text-lg text-slate-600 dark:text-slate-300">Your internal marks (called CIE) form 40 out of every 100 marks in R22, and 25 out of 100 in R18. Good internals can be the difference between passing and failing. Here's exactly how they're calculated.</p>
       </div>
 
-      <h2>The 30-Mark Internal Assessment Breakdown</h2>
-      <p>JNTUH awards 30 internal marks per subject, split across three components:</p>
+      <h2>The 40-Mark Internal Assessment Breakdown (R22)</h2>
+      <p>R22 awards 40 internal marks per theory subject:</p>
 
       <div class="not-prose grid gap-4 md:grid-cols-3 my-8">
         <div class="bg-blue-50 dark:bg-blue-900/10 border-2 border-blue-200 dark:border-blue-800 p-6 rounded-2xl text-center">
-          <p class="text-4xl font-black text-blue-600 mb-2">25</p>
+          <p class="text-4xl font-black text-blue-600 mb-2">30</p>
           <p class="font-bold text-blue-800 dark:text-blue-200 mb-1">Mid-term Exams</p>
-          <p class="text-xs text-blue-600 dark:text-blue-400">Best of 2 mids, scaled to 25 marks</p>
+          <p class="text-xs text-blue-600 dark:text-blue-400">Average of 2 mids, each out of 30</p>
         </div>
         <div class="bg-purple-50 dark:bg-purple-900/10 border-2 border-purple-200 dark:border-purple-800 p-6 rounded-2xl text-center">
-          <p class="text-4xl font-black text-purple-600 mb-2">5</p>
-          <p class="font-bold text-purple-800 dark:text-purple-200 mb-1">Assignments</p>
-          <p class="text-xs text-purple-600 dark:text-purple-400">Typically 5 marks for 2 assignments</p>
+          <p class="text-4xl font-black text-purple-600 mb-2">5 + 5</p>
+          <p class="font-bold text-purple-800 dark:text-purple-200 mb-1">Assignments + Viva</p>
+          <p class="text-xs text-purple-600 dark:text-purple-400">Average of 2 assignments, plus a viva, presentation or case study</p>
         </div>
         <div class="bg-emerald-50 dark:bg-emerald-900/10 border-2 border-emerald-200 dark:border-emerald-800 p-6 rounded-2xl text-center">
-          <p class="text-4xl font-black text-emerald-600 mb-2">30</p>
-          <p class="font-bold text-emerald-800 dark:text-emerald-200 mb-1">Total Internal</p>
-          <p class="text-xs text-emerald-600 dark:text-emerald-400">Out of 100 total marks</p>
+          <p class="text-4xl font-black text-emerald-700 dark:text-emerald-400 mb-2">40</p>
+          <p class="font-bold text-emerald-700 dark:text-emerald-200 mb-1">Total Internal</p>
+          <p class="text-xs text-emerald-700 dark:text-emerald-400">Out of 100 total marks</p>
         </div>
       </div>
 
       <h2>How Mid-Term Exams Work in JNTUH</h2>
-      <p>Each semester has <strong>two mid-term exams</strong> — Mid-1 (after 8–9 weeks) and Mid-2 (at the end of the semester). Each covers approximately half the syllabus:</p>
+      <p>Each semester has <strong>two mid-term exams</strong>, and each covers half the syllabus:</p>
 
       <div class="not-prose overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm my-6">
         <table class="w-full text-sm text-center">
           <thead class="bg-slate-100 dark:bg-slate-900 text-slate-600 dark:text-slate-300 font-bold uppercase">
             <tr>
               <th class="px-4 py-3 border-b dark:border-slate-800 text-left">Mid Exam</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800">Max Marks</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800">Units Covered</th>
-              <th class="px-4 py-3 border-b dark:border-slate-800">Scaled To</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800">R22 Marks</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800">R18 Marks</th>
+              <th class="px-4 py-3 border-b dark:border-slate-800">Syllabus</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 text-left font-semibold">Mid-1</td><td class="py-3">30</td><td class="py-3">Units 1, 2, 3</td><td class="py-3 font-bold text-blue-600">Out of 25</td></tr>
-            <tr><td class="px-4 py-3 text-left font-semibold">Mid-2</td><td class="py-3">30</td><td class="py-3">Units 3, 4, 5</td><td class="py-3 font-bold text-blue-600">Out of 25</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Mid-1</td><td class="py-3">30</td><td class="py-3">20 + 5 assignment</td><td class="py-3">First 50%</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Mid-2</td><td class="py-3">30</td><td class="py-3">20 + 5 assignment</td><td class="py-3">Remaining 50%</td></tr>
           </tbody>
         </table>
       </div>
 
-      <p>JNTUH takes the <strong>best of the two mid scores</strong> (after scaling both to 25) for the final internal calculation — not the average. This means if you perform poorly in Mid-1 but well in Mid-2, only Mid-2 counts.</p>
+      <p>JNTUH takes the <strong>average of the two mid scores</strong>, not the best one. A poor Mid-1 lowers your final internal marks even if Mid-2 goes well.</p>
 
-      <h3>Mid-Exam Scaling Formula</h3>
+      <h3>Internal Marks Formula (R22)</h3>
       <div class="bg-slate-900 text-white p-6 rounded-2xl font-mono text-center my-6 shadow-lg">
-        Scaled Score = (Marks Obtained / 30) × 25
+        Internal Marks = (Mid-1 + Mid-2) / 2 + Assignments + Viva
       </div>
 
       <h3>Example</h3>
-      <p>A student scored 22/30 in Mid-1 and 27/30 in Mid-2:</p>
+      <p>An R22 student scored 22/30 in Mid-1 and 27/30 in Mid-2:</p>
       <ul>
-        <li>Mid-1 scaled: (22/30) × 25 = <strong>18.33/25</strong></li>
-        <li>Mid-2 scaled: (27/30) × 25 = <strong>22.5/25</strong></li>
-        <li>Best of two: <strong>22.5</strong> is taken for IA</li>
-        <li>Add assignments (say 4/5): Total IA = 22.5 + 4 = <strong>26.5/30</strong> → rounded to 27</li>
+        <li>Average of the two mids: (22 + 27) / 2 = <strong>24.5/30</strong></li>
+        <li>Add assignments (say 4/5) and viva or presentation (say 4/5)</li>
+        <li>Total internal marks = 24.5 + 4 + 4 = <strong>32.5/40</strong></li>
       </ul>
 
       <h2>How Lab Internal Marks Work</h2>
-      <p>Lab subjects have a different IA structure:</p>
+      <p>In R22, each lab has 40 internal marks. In R18 it is 25: 15 for day-to-day work and 10 for internal tests. The R22 split is:</p>
 
       <div class="not-prose overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm my-6">
         <table class="w-full text-sm text-center">
@@ -1725,36 +1742,38 @@ export const guides: Guide[] = [
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-950">
-            <tr><td class="px-4 py-3 text-left font-semibold">Lab Record (Journal)</td><td class="py-3">20</td><td class="px-4 py-3 text-left text-slate-500">Neatness, completion of all experiments, observations</td></tr>
-            <tr><td class="px-4 py-3 text-left font-semibold">Lab Internal Exam</td><td class="py-3">30</td><td class="px-4 py-3 text-left text-slate-500">Conducting an experiment and viva questions</td></tr>
-            <tr class="bg-slate-50 dark:bg-slate-900/50"><td class="px-4 py-3 text-left font-bold">Total Lab IA</td><td class="py-3 font-black text-blue-600">50</td><td class="px-4 py-3 text-left text-slate-500">Out of 50 (internal). External lab exam is another 50.</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Day-to-day write-up</td><td class="py-3">10</td><td class="px-4 py-3 text-left text-slate-600 dark:text-slate-400">Aim, procedure and expected outcome of each experiment</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Viva, tutorial or presentation</td><td class="py-3">10</td><td class="px-4 py-3 text-left text-slate-600 dark:text-slate-400">Viva-voce, tutorial, case study, application or poster</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Internal practical exam</td><td class="py-3">10</td><td class="px-4 py-3 text-left text-slate-600 dark:text-slate-400">Conducted by the laboratory teacher</td></tr>
+            <tr><td class="px-4 py-3 text-left font-semibold">Laboratory project</td><td class="py-3">10</td><td class="px-4 py-3 text-left text-slate-600 dark:text-slate-400">Design, model, app or prototype</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-900/50"><td class="px-4 py-3 text-left font-bold">Total Lab IA</td><td class="py-3 font-black text-blue-600">40</td><td class="px-4 py-3 text-left text-slate-600 dark:text-slate-400">The external lab exam is another 60.</td></tr>
           </tbody>
         </table>
       </div>
 
       <h2>Why Internal Marks Matter So Much</h2>
       <div class="my-6 p-5 bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 rounded-r-xl">
-        <p class="font-bold text-amber-800 dark:text-amber-200 m-0">With 25+ internal marks, passing becomes much easier.</p>
-        <p class="mt-2 text-amber-700 dark:text-amber-300 m-0">To pass, you need 40/100 total AND 25/70 in external (35%). If you have 25 internals, you only need 15 more in external — that's just scoring 21% in the end-sem exam. Strong internals give you a huge buffer.</p>
+        <p class="font-bold text-amber-800 dark:text-amber-200 m-0">In R22 you must also pass the internals.</p>
+        <p class="mt-2 text-amber-700 dark:text-amber-300 m-0">R22 needs 14/40 in internals, 21/60 in the end-sem exam and 40/100 in total. Below 14 internal marks you are not eligible to write that subject's end-sem exam. R18 has no separate internal minimum: it needs 26/75 in the end-sem exam and 40/100 in total.</p>
       </div>
 
       <h2>How to Maximize Your Internal Marks</h2>
       <div class="not-prose grid gap-4 md:grid-cols-2 my-8">
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Submit all assignments on time</p>
-          <p class="text-sm text-slate-500 m-0">Assignment marks (5 marks) are often given generously to students who submit on time, even if quality is average. Never skip assignments.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Assignment marks (5 marks) are often given generously to students who submit on time, even if quality is average. Never skip assignments.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-          <p class="font-bold text-slate-900 dark:text-white mb-2">Focus on Mid-2 if you bombed Mid-1</p>
-          <p class="text-sm text-slate-500 m-0">Since JNTUH takes the best mid score, Mid-2 is your recovery opportunity. Prepare specifically for it — it covers Units 3, 4, 5 which overlap with the end-sem.</p>
+          <p class="font-bold text-slate-900 dark:text-white mb-2">Take both mids seriously</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">The two mids are averaged, so each one decides half of your mid-term marks. Preparing for them also covers the full end-sem syllabus.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Keep lab journal complete and neat</p>
-          <p class="text-sm text-slate-500 m-0">Lab journal marks are the easiest 15–20 marks you'll ever get. A complete, neat record book with all experiments is almost always full marks from faculty.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">Day-to-day lab work carries 10 internal marks in R22 and 15 in R18, and it is the part most in your control.</p>
         </div>
         <div class="p-5 bg-white dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
           <p class="font-bold text-slate-900 dark:text-white mb-2">Don't ignore attendance for IA</p>
-          <p class="text-sm text-slate-500 m-0">In some colleges, attendance directly affects assignment or participation marks (part of the 5-mark component). Below 75% can also impact how faculty view your IA.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 m-0">In some colleges, attendance directly affects assignment or participation marks in practice, although the regulations do not award marks for attendance. You also need 75% overall attendance to write the exam.</p>
         </div>
       </div>
 
@@ -1789,7 +1808,7 @@ export const guides: Guide[] = [
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              Yes. Your internal marks (IA) are fixed and carry over to supplementary exams. You do not retake mid exams or resubmit assignments when writing a supplementary. Only the external exam (70 marks) is re-attempted. This means the internals you earned during the regular semester are counted every time you appear for that subject.
+              Yes. Your internal marks (IA) are fixed and carry over to supplementary exams. You do not retake mid exams or resubmit assignments when writing a supplementary. Only the external exam (60 marks in R22, 75 in R18) is re-attempted. This means the internals you earned during the regular semester are counted every time you appear for that subject.
             </p>
           </details>
         </div>
@@ -1800,7 +1819,7 @@ export const guides: Guide[] = [
               <span class="transition-transform group-open:rotate-180">▼</span>
             </summary>
             <p class="mt-4 text-slate-600 dark:text-slate-400 leading-relaxed">
-              There is no separate "pass" mark for internals — the 40% pass requirement applies to the final total (40/100), and the only separate minimum is 35% in the external exam (25/70). However, getting at least 15/30 in your best mid exam (scaled to 12.5/25) and full assignment marks (5/5) gives you 17.5/30 IA — combined with external, you'd need 22.5/70 externally to pass, which is very achievable.
+              In R22 you need at least 14 out of 40 internal marks (35%), counting mids, assignments and viva together. There is no separate minimum for the mid exams alone. R18 has no internal minimum: you need 26/75 in the external exam and 40/100 in total.
             </p>
           </details>
         </div>

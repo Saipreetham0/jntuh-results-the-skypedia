@@ -1,4 +1,5 @@
 "use client";
+import { cgpaToPercentage } from "@/lib/gpa";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -307,7 +308,7 @@ export default function SGPAToCGPACalculator() {
         cgpa: calculatedCgpa,
         grade,
         remarks,
-        percentage: (calculatedCgpa / scaleMax) * 100,
+        percentage: cgpaToPercentage(calculatedCgpa, scaleMax),
         totalCredits,
       });
 
@@ -373,7 +374,7 @@ export default function SGPAToCGPACalculator() {
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10">
             <Link
               href="/calculators"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 uppercase tracking-[0.1em] mb-6 transition-colors"
             >
               <ArrowLeft className="w-3 h-3" /> All Calculators
             </Link>
@@ -410,7 +411,7 @@ export default function SGPAToCGPACalculator() {
 
                 {/* Scale Selector */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-400 mb-3">
+                  <label className="block text-xs font-bold uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400 mb-3">
                     Grading Scale
                   </label>
                   <div className="flex bg-gray-100 dark:bg-gray-800 p-1 rounded-xl gap-1">
@@ -438,12 +439,12 @@ export default function SGPAToCGPACalculator() {
                   <div className="grid grid-cols-12 gap-2 mb-1">
                     <div className="col-span-1" />
                     <div className="col-span-5">
-                      <label className="text-xs font-bold uppercase tracking-[0.1em] text-gray-400">
+                      <label className="text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400">
                         SGPA
                       </label>
                     </div>
                     <div className="col-span-5">
-                      <label className="text-xs font-bold uppercase tracking-[0.1em] text-gray-400">
+                      <label className="text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400">
                         Credits
                       </label>
                     </div>
@@ -532,7 +533,7 @@ export default function SGPAToCGPACalculator() {
                   )}
                 </button>
 
-                <p className="text-xs text-center text-gray-400">
+                <p className="text-xs text-center text-gray-500 dark:text-gray-400">
                   Press{" "}
                   <kbd className="px-1.5 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-xs font-mono border border-gray-200 dark:border-gray-700">
                     Enter ↵
@@ -600,7 +601,7 @@ export default function SGPAToCGPACalculator() {
                             className={`flex items-center justify-between px-4 py-3 rounded-xl border ${perf.bg} ${perf.border}`}
                           >
                             <div>
-                              <p className="text-xs font-bold uppercase tracking-[0.1em] text-gray-400 mb-0.5">
+                              <p className="text-xs font-bold uppercase tracking-[0.1em] text-gray-500 dark:text-gray-400 mb-0.5">
                                 Grade
                               </p>
                               <p className="text-2xl font-display font-extrabold text-gray-900 dark:text-white">
@@ -609,7 +610,7 @@ export default function SGPAToCGPACalculator() {
                             </div>
                             <div className="text-right">
                               <p className={`text-lg font-bold ${perf.color}`}>{result.remarks}</p>
-                              <p className="text-xs text-gray-400">Performance</p>
+                              <p className="text-xs text-gray-500 dark:text-gray-400">Performance</p>
                             </div>
                           </div>
                         );
@@ -621,7 +622,7 @@ export default function SGPAToCGPACalculator() {
                           <p className="font-display text-xl font-extrabold text-gray-900 dark:text-white">
                             {result.percentage.toFixed(1)}%
                           </p>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-400 mt-0.5">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400 mt-0.5">
                             Equiv. %
                           </p>
                         </div>
@@ -629,7 +630,7 @@ export default function SGPAToCGPACalculator() {
                           <p className="font-display text-xl font-extrabold text-gray-900 dark:text-white">
                             {result.totalCredits}
                           </p>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-400 mt-0.5">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400 mt-0.5">
                             Credits
                           </p>
                         </div>
@@ -637,7 +638,7 @@ export default function SGPAToCGPACalculator() {
                           <p className="font-display text-xl font-extrabold text-gray-900 dark:text-white">
                             {semesters.filter((s) => s.sgpa && s.credits).length}
                           </p>
-                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-400 mt-0.5">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.08em] text-gray-500 dark:text-gray-400 mt-0.5">
                             Semesters
                           </p>
                         </div>
@@ -680,7 +681,7 @@ export default function SGPAToCGPACalculator() {
                     <p className="text-sm font-bold text-gray-700 dark:text-gray-300 mb-1">
                       Ready to Calculate?
                     </p>
-                    <p className="text-xs text-gray-400 dark:text-gray-500 max-w-[200px]">
+                    <p className="text-xs text-gray-500 dark:text-gray-400 max-w-[200px]">
                       Enter your semester details and hit Calculate CGPA.
                     </p>
                   </motion.div>
@@ -795,7 +796,7 @@ export default function SGPAToCGPACalculator() {
                     >
                       <div className="flex items-center gap-3">
                         <span className={`w-2 h-2 rounded-full flex-shrink-0 ${item.dot}`} />
-                        <span className="text-xs font-bold text-gray-400 tabular-nums">
+                        <span className="text-xs font-bold text-gray-500 dark:text-gray-400 tabular-nums">
                           {item.range}
                         </span>
                       </div>
@@ -869,7 +870,7 @@ export default function SGPAToCGPACalculator() {
                   {
                     title: "B.Tech Marks %",
                     desc: "Calculate your total percentage",
-                    href: "/btech-marks-percentage-calculator",
+                    href: "/marks-percentage-calculator",
                     icon: Award,
                   },
                 ].map((tool, i) => (
@@ -883,7 +884,7 @@ export default function SGPAToCGPACalculator() {
                           <p className="text-sm font-extrabold text-gray-900 dark:text-white mb-0.5">
                             {tool.title}
                           </p>
-                          <p className="text-xs text-gray-400">{tool.desc}</p>
+                          <p className="text-xs text-gray-500 dark:text-gray-400">{tool.desc}</p>
                         </div>
                       </div>
                       <ChevronRight className="w-4 h-4 text-gray-300 group-hover:text-[#1C61E7] transition-colors flex-shrink-0 mt-1" />

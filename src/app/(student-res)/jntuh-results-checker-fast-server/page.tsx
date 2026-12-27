@@ -4,39 +4,18 @@ import { generateMetadata } from '@/lib/metadata';
 import { ResponsiveAd } from '@/components/adsense';
 import AD_SLOTS from '@/config/adSlots';
 import ResultCheckerHero from '@/components/results/ResultCheckerHero';
-import { AlertTriangle, Zap, Server } from 'lucide-react';
 
 export const metadata: Metadata = generateMetadata({
-    title: 'JNTUH Results Fast Server - Check Results Instantly (Server 1)',
-    description: 'High-speed dedicated server for JNTUH results. Check your B.Tech R22, R18, R16 results without delay during heavy traffic spikes.',
+    title: 'JNTUH Results Fast Server - Check by Hall Ticket',
+    description: 'A lightweight JNTUH results page for busy result days. Enter your hall ticket number to see B.Tech R22, R18 and R16 marks and grades.',
     path: '/jntuh-results-checker-fast-server'
 });
 
 export default function FastServerResultsPage() {
     return (
         <main className="bg-white dark:bg-gray-950 min-h-screen">
-            {/* Urgent Link to Official Site if needed */}
-            <div className="bg-yellow-50 dark:bg-yellow-900/20 border-b border-yellow-100 dark:border-yellow-800 py-3 px-4">
-                <div className="max-w-7xl mx-auto flex items-center justify-center gap-2 text-yellow-800 dark:text-yellow-200 text-sm font-medium">
-                    <AlertTriangle className="w-4 h-4" />
-                    <span>Heavy traffic detected. Using optimized <strong>Fast Server Mode</strong> for instant access.</span>
-                </div>
-            </div>
-
-            {/* Performance Badges */}
-            <div className="max-w-4xl mx-auto px-4 pt-8 flex flex-wrap justify-center gap-4">
-                <div className="flex items-center gap-2 px-3 py-1 bg-green-50 dark:bg-green-900/20 text-green-700 dark:text-green-300 rounded-full text-xs font-bold border border-green-100 dark:border-green-800">
-                    <Zap className="w-3 h-3" />
-                    LCP: 0.8s
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-full text-xs font-bold border border-blue-100 dark:border-blue-800">
-                    <Server className="w-3 h-3" />
-                    Server Status: Optimal
-                </div>
-            </div>
-
             {/* Checker Section */}
-            <ResultCheckerHero />
+            <ResultCheckerHero title="JNTUH Results Fast Server" />
 
             {/* Ad Placements - Focused on Viewability */}
             <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">

@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   }
 
   const origin = request.headers.get('origin');
-  if (origin && !ALLOWED_ORIGINS.includes(origin)) {
+  if (!origin || !ALLOWED_ORIGINS.includes(origin)) {
     return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
   }
 
@@ -61,14 +61,19 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
     }
 
-    const data = await resend.emails.send({
-      from: "JNTUH Results <onboarding@resend.dev>",
+    const { error } = await resend.emails.send({
+      // onboarding@resend.dev only delivers to the Resend account owner; set RESEND_FROM_EMAIL to a verified domain.
+      from: process.env.RESEND_FROM_EMAIL || "JNTUH Results <onboarding@resend.dev>",
+      replyTo: email,
       to: ["info@theskypedia.com"],
       subject: `New Contact Form Message from ${fullName}`,
       react: ContactFormEmail({ name: fullName, email, message }),
     });
 
-    return NextResponse.json({ success: true, data });
+    // Resend reports failures in the result instead of throwing
+    if (error) throw new Error(error.message);
+
+    return NextResponse.json({ success: true });
   } catch (_error) {
     return NextResponse.json(
       { error: "Failed to send message. Please try again later." },

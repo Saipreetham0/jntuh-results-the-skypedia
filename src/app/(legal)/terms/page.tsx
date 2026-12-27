@@ -78,7 +78,6 @@ export default function TermsOfServicePage() {
                         We use trusted third-party services to securely process and store your data:
                     </p>
                     <ul>
-                        <li><strong>Supabase:</strong> For secure database storage and authentication.</li>
                         <li><strong>Resend:</strong> For clinical and notification email delivery.</li>
                         <li><strong>Vercel:</strong> For website hosting and server-side processing.</li>
                     </ul>

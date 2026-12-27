@@ -1,5 +1,6 @@
 'use client';
 
+import { ROLL_NUMBER_RE } from '@/lib/roll-number';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeftIcon, MagnifyingGlassIcon, ArrowPathIcon, CheckCircleIcon, XCircleIcon, ExclamationCircleIcon } from '@heroicons/react/24/outline';
@@ -28,7 +29,6 @@ interface GraceMarksResult {
   message?: string;
 }
 
-const ROLL_RE = /^[0-9]{1,2}[A-Z]{1,2}[0-9]{2}[A-Z][0-9]{4}$/;
 
 export default function GraceMarksEligibilityPage() {
   const [rollNumber, setRollNumber] = useState('');
@@ -40,7 +40,7 @@ export default function GraceMarksEligibilityPage() {
     e.preventDefault();
     const roll = rollNumber.trim().toUpperCase();
 
-    if (!ROLL_RE.test(roll)) {
+    if (!ROLL_NUMBER_RE.test(roll)) {
       setError('Enter a valid JNTUH roll number (e.g. 20J25A0501)');
       return;
     }
@@ -102,6 +102,7 @@ export default function GraceMarksEligibilityPage() {
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <input
               type="text"
+              aria-label="Hall ticket number"
               value={rollNumber}
               onChange={e => setRollNumber(e.target.value.toUpperCase())}
               placeholder="Enter Roll Number (e.g. 20J25A0501)"

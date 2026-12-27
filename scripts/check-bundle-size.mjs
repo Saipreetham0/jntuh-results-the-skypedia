@@ -4,7 +4,7 @@ import path from 'path'
 const root = process.cwd()
 const chunksDir = path.join(root, '.next/static/chunks')
 const cssDir = path.join(root, '.next/static/css')
-const budgetKb = Number(process.env.BUNDLE_BUDGET_KB || 12000)
+const budgetKb = Number(process.env.BUNDLE_BUDGET_KB || 4000)
 
 const exts = new Set(['.js', '.css'])
 

@@ -30,7 +30,7 @@ src/
 │   ├── calendar/         # Academic calendar & Google Calendar modals
 │   ├── common/           # Shared utilities (ErrorBoundary, ServiceWorkerRegistration)
 │   ├── emails/           # React email notification templates
-│   ├── features/         # Complex feature widgets (StudentResultsTables, alerts)
+│   ├── features/         # Complex feature widgets (backlogs, converters, alerts)
 │   ├── home/             # Homepage components (Hero, FAQSection, Ticker, Features)
 │   ├── layout/           # Global chrome (Navbar, Footer, AnnouncementBar, Providers)
 │   ├── results/          # Search input cards, marksheets, shareable result cards
@@ -53,7 +53,8 @@ src/
 │   └── useConsolidatedResults.ts # Hall ticket marksheet fetching & offline sync
 │
 ├── lib/                  # Shared Business Logic & Helpers
-│   ├── api.ts            # Client-side HTTP fetch helpers
+│   ├── gpa.ts            # Grade points, best attempt, GPA, CGPA ↔ %
+│   ├── roll-number.ts    # Hall ticket validation & analytics redaction
 │   ├── metadata/         # OpenGraph & SEO dynamic metadata builders
 │   ├── seo/              # Schema.org structured data generators
 │   └── utils.ts          # Tailwind merge (`cn`), date formatters, math calculations
@@ -63,10 +64,8 @@ src/
 │   └── upstream.ts       # JNTUH upstream scraper proxy with timeout & failover
 │
 └── types/                # Central TypeScript Interfaces & Type Declarations
-    ├── api.ts            # Result payload & API error definitions
     ├── env.d.ts          # Environment variables typing
     ├── html2pdf.d.ts     # PDF generation canvas definitions
-    ├── index.ts          # Consolidated re-exports
     └── results.ts        # Student marksheet & semester subject models
 ```
 
@@ -84,7 +83,6 @@ Next.js route groups `(name)` organize routes without affecting the public URL:
 | `(content)` | `/blog`, `/guides`, `/faq`, `/about-us`, `/results-hub` | SEO landing pages and student advisory guides |
 | `(features)` | `/result-alerts`, `/calendar`, `/dashboard` | Email alerts, examination calendar, and saved profiles |
 | `(legal)` | `/privacy`, `/terms`, `/disclaimer`, `/cookies` | Required compliance and Google AdSense transparency |
-| `(auth)` | `/login`, `/signup` | User account management |
 
 ---
 
