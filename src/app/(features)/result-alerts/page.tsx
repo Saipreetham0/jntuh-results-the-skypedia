@@ -3,8 +3,8 @@ import { generateMetadata } from '@/lib/metadata';
 import { SubscriptionForm } from '@/components/features/result-alerts';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'Result Alerts - Get Instant Notifications | JNTUH Results',
-  description: 'Subscribe to JNTUH result alerts and get instant email notifications when results are declared. Never miss a result declaration again!',
+  title: 'JNTUH Result Updates by Email',
+  description: 'Subscribe for JNTUH result news and announcements by email. Free, and you can unsubscribe any time.',
   path: '/result-alerts',
   keywords: ['JNTUH result alerts', 'JNTUH notifications', 'result notification', 'email alerts', 'JNTUH updates'],
 });

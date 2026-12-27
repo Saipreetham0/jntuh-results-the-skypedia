@@ -3,6 +3,7 @@ import { Search, Loader2, ArrowRight, ShieldCheck } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
+import { ROLL_NUMBER_RE } from "@/lib/roll-number";
 
 interface BacklogSearchProps {
     onSearch: (rollNumber: string) => void;
@@ -16,10 +17,7 @@ export function BacklogSearch({ onSearch, loading }: BacklogSearchProps) {
 
     const validateRollNumber = (value: string) => {
         if (!value) return "";
-        if (value.length < 10) return "Roll number must be 10 characters";
-        const rollNumberRegex = /^[0-9]{2}[A-Z0-9]{2}[0-9]{1}[A-Z0-9]{2}[0-9]{2}$/;
-        // Basic format check (not strict to allow for new formats, but good for feedback)
-        return "";
+        return ROLL_NUMBER_RE.test(value) ? "" : "Enter a valid roll number (e.g. 20J25A0501)";
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -52,6 +50,7 @@ export function BacklogSearch({ onSearch, loading }: BacklogSearchProps) {
                     {/* Modern Input */}
                     <Input
                         type="text"
+                        aria-label="Hall ticket number"
                         value={rollNumber}
                         onChange={handleChange}
                         onFocus={() => setIsFocused(true)}
@@ -86,17 +85,17 @@ export function BacklogSearch({ onSearch, loading }: BacklogSearchProps) {
 
             {/* Helper Text & Error */}
             <div className="flex justify-between items-center mt-3 px-2">
-                <div className="text-xs font-medium text-gray-400 flex items-center gap-1.5">
+                <div className="text-xs font-medium text-gray-600 dark:text-gray-400 flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-green-500" />
-                    <span>Official JNTUH Server Data</span>
+                    <span>Data from JNTUH results</span>
                 </div>
                 {error && (
                     <p className="text-xs font-semibold text-red-500 animate-shake">
                         {error}
                     </p>
                 )}
-                <div className="text-xs font-medium text-gray-400">
-                    Format: <span className="text-gray-500 dark:text-gray-300 font-mono">22J21A05XX</span>
+                <div className="text-xs font-medium text-gray-600 dark:text-gray-400">
+                    Format: <span className="text-gray-600 dark:text-gray-300 font-mono">22J21A05XX</span>
                 </div>
             </div>
 

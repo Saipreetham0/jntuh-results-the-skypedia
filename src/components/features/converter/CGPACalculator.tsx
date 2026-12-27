@@ -1,5 +1,6 @@
 "use client";
 
+import { cgpaToPercentage } from "@/lib/gpa";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -35,14 +36,14 @@ interface CalculationResult {
 
 interface GradeScale {
     max: number;
-    percentageMultiplier: number;
+    formula: string;
     label: string;
 }
 
 const GradeScales: Record<string, GradeScale> = {
-    "10.0": { max: 10.0, percentageMultiplier: 9.5, label: "10.0 Scale (India/JNTUH)" },
-    "5.0": { max: 5.0, percentageMultiplier: 20, label: "5.0 Scale" },
-    "4.0": { max: 4.0, percentageMultiplier: 25, label: "4.0 Scale (US)" },
+    "10.0": { max: 10.0, formula: "(CGPA − 0.5) × 10", label: "10.0 Scale (India/JNTUH)" },
+    "5.0": { max: 5.0, formula: "CGPA × 20", label: "5.0 Scale" },
+    "4.0": { max: 4.0, formula: "CGPA × 25", label: "4.0 Scale (US)" },
 };
 
 // Animations
@@ -130,11 +131,11 @@ export default function CGPAToPercentageCalculator() {
     const cgpaFaqs = [
         {
             question: "How to convert CGPA to percentage?",
-            answer: "For JNTUH (10.0 scale), multiply CGPA by 9.5. For 4.0 scale, multiply by 25. For 5.0 scale, multiply by 20. Different universities may use different formulas."
+            answer: "For JNTUH (10.0 scale), use (CGPA − 0.5) × 10. For 4.0 scale, multiply by 25. For 5.0 scale, multiply by 20. Different universities may use different formulas."
         },
         {
             question: "Is the conversion accurate for all universities?",
-            answer: "The conversion is approximate. Each university may have its own formula. JNTUH uses (CGPA × 9.5), while many other Indian universities use (CGPA - 0.5) × 10."
+            answer: "The conversion is approximate. Each university may have its own formula. JNTUH uses (CGPA − 0.5) × 10, while some others, such as CBSE, use CGPA × 9.5."
         },
         {
             question: "Can I convert percentage back to CGPA?",
@@ -197,7 +198,7 @@ export default function CGPAToPercentageCalculator() {
 
         // Simulate processing
         setTimeout(() => {
-            const percentage = cgpaNum * GradeScales[scale].percentageMultiplier;
+            const percentage = cgpaToPercentage(cgpaNum, scaleMax);
 
             // Calculate Grade
             let grade = "F";
@@ -534,8 +535,8 @@ export default function CGPAToPercentageCalculator() {
                                                         <p className="font-display font-black text-xl text-gray-900 dark:text-white">{scale}</p>
                                                     </div>
                                                     <div className="p-3 bg-gray-50 dark:bg-gray-800 rounded-xl">
-                                                        <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 mb-1">Multiplier</p>
-                                                        <p className="font-display font-black text-xl text-gray-900 dark:text-white">×{GradeScales[scale].percentageMultiplier}</p>
+                                                        <p className="text-[10px] font-bold uppercase tracking-[0.1em] text-gray-400 mb-1">Formula</p>
+                                                        <p className="font-display font-black text-xl text-gray-900 dark:text-white">{GradeScales[scale].formula}</p>
                                                     </div>
                                                 </div>
                                                 {/* Actions */}
@@ -646,8 +647,8 @@ export default function CGPAToPercentageCalculator() {
                                     <p className="font-display font-bold text-amber-900 dark:text-amber-300 mb-1">Pro Tip for Students</p>
                                     <p className="text-sm text-amber-800 dark:text-amber-400/80 leading-relaxed">
                                         Different universities use different formulas. For JNTUH, the standard formula is{" "}
-                                        <strong>CGPA × 9.5</strong>. Some universities use{" "}
-                                        <strong>(CGPA − 0.5) × 10</strong>. Always verify with your institution's official conversion formula for accurate results.
+                                        <strong>(CGPA − 0.5) × 10</strong>. Some boards use{" "}
+                                        <strong>CGPA × 9.5</strong>. Always verify with your institution's official conversion formula for accurate results.
                                     </p>
                                 </div>
                             </div>

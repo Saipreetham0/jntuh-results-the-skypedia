@@ -8,6 +8,9 @@ import { ResponsiveAd, InContentAd } from "@/components/adsense";
 import AD_SLOTS from "@/config/adSlots";
 import { BRANCH_SYLLABUS } from "@/data/branch_syllabus";
 
+// Unknown branches are a 404
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
     const branches = ["cse", "ece", "eee", "me", "ce", "it"];
     return branches.map((branch) => ({
@@ -32,8 +35,8 @@ export async function generateMetadata({ params }: SyllabusPageProps): Promise<M
     const { branch } = await params;
     const name = branchNames[branch] || branch.toUpperCase();
     return constructMetadata({
-        title: `JNTUH ${name} Syllabus PDF - R22, R18 Official`,
-        description: `Download official JNTUH ${name} syllabus for all semesters and regulations (R22, R18, R16). Official PDF curriculum guides for B.Tech students.`,
+        title: `JNTUH ${branch.toUpperCase()} Syllabus PDF - R22, R18`,
+        description: `JNTUH ${name} syllabus PDFs for every B.Tech semester under R22, R18 and R16.`,
         path: `/syllabus/${branch}`,
     });
 }
@@ -128,7 +131,7 @@ export default async function BranchSyllabusPage({ params }: SyllabusPageProps) 
                                                             {doc.yearTitle}
                                                         </div>
                                                         {doc.fileSize && (
-                                                            <span className="text-[11px] font-semibold text-gray-400 dark:text-gray-500 bg-white dark:bg-gray-800 px-2 py-0.5 rounded-md border border-gray-100 dark:border-gray-700">
+                                                            <span className="text-[11px] font-semibold text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 px-2 py-0.5 rounded-md border border-gray-100 dark:border-gray-700">
                                                                 {doc.fileSize}
                                                             </span>
                                                         )}
@@ -232,7 +235,7 @@ export default async function BranchSyllabusPage({ params }: SyllabusPageProps) 
                                                 <span className="font-bold text-gray-700 dark:text-gray-300 group-hover:text-blue-600 dark:text-blue-400 block">
                                                     {slug.toUpperCase()}
                                                 </span>
-                                                <span className="text-xs text-gray-400 dark:text-gray-500 line-clamp-1">
+                                                <span className="text-xs text-gray-500 dark:text-gray-400 line-clamp-1">
                                                     {bName}
                                                 </span>
                                             </div>
@@ -250,7 +253,7 @@ export default async function BranchSyllabusPage({ params }: SyllabusPageProps) 
                             </p>
                             <Link
                                 href="/jntuh-results"
-                                className="block text-center py-4 bg-white text-emerald-600 font-bold rounded-2xl hover:scale-105 transition-all shadow-lg"
+                                className="block text-center py-4 bg-white text-emerald-700 font-bold rounded-2xl hover:scale-105 transition-all shadow-lg"
                             >
                                 Go to Results Portal
                             </Link>

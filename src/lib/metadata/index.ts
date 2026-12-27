@@ -27,8 +27,8 @@ export function generateMetadata(params?: {
   const { title, description, path = '', image, noIndex = false, keywords } = params || {};
 
   const siteTitle = title
-    ? `${title} | JNTUH Results`
-    : 'JNTUH Results 2026 | Check B.Tech Results & CGPA Calculator - TheSkypedia';
+    ? (title.includes('JNTUH Results') ? title : `${title} | JNTUH Results`)
+    : 'JNTUH Results 2026 | B.Tech Results & CGPA Calculator';
 
   const siteDescription = description || siteConfig.description;
   const canonicalUrl = `${siteConfig.url}${path.startsWith('/') ? path : `/${path}`}`.replace(/\/$/, '');
@@ -43,10 +43,10 @@ export function generateMetadata(params?: {
     // ========================================================================
     // Title Configuration
     // ========================================================================
-    title: {
-      default: siteTitle,
-      template: `%s | JNTUH Results & CGPA Calculator`,
-    },
+    // A page's own title is absolute so the root template is not appended a second time
+    title: title
+      ? { absolute: siteTitle, template: `%s | JNTUH Results` }
+      : { default: siteTitle, template: `%s | JNTUH Results` },
 
     // ========================================================================
     // Description

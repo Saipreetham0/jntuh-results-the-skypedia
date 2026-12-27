@@ -1,4 +1,5 @@
 import { WithContext, WebSite, Organization, BreadcrumbList, SoftwareApplication, FAQPage, HowTo, Article } from 'schema-dts';
+import { siteConfig } from '@/config/site';
 
 export function generateWebsiteSchema(): WithContext<WebSite> {
   return {
@@ -7,7 +8,7 @@ export function generateWebsiteSchema(): WithContext<WebSite> {
     name: 'JNTUH Results - TheSkypedia',
     alternateName: ['TheSkypedia JNTUH', 'JNTUH Results Portal'],
     url: 'https://jntuhresults.theskypedia.com',
-    description: 'Official JNTUH Results portal for checking B.Tech, M.Tech results, CGPA calculator, and academic resources',
+    description: 'Independent JNTUH results portal for checking B.Tech, M.Tech results, CGPA calculator, and academic resources',
     publisher: {
       '@type': 'Organization',
       name: 'TheSkypedia',
@@ -83,8 +84,6 @@ export function generateCalculatorSchema(
       name: 'TheSkypedia',
       url: 'https://theskypedia.com',
     },
-    datePublished: new Date().toISOString().split('T')[0],
-    dateModified: new Date().toISOString().split('T')[0],
     inLanguage: 'en-US',
     isAccessibleForFree: true,
   };
@@ -119,6 +118,7 @@ export function generateArticleSchema(article: {
     headline: article.title,
     description: article.description,
     url: article.url,
+    image: siteConfig.ogImage,
     datePublished: article.datePublished,
     dateModified: article.dateModified || article.datePublished,
     keywords: article.tags?.join(', '),

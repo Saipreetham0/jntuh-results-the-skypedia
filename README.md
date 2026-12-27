@@ -23,8 +23,6 @@ Live demo: https://jntuhresults.theskypedia.com
 - React 19
 - TypeScript
 - Tailwind CSS + shadcn/ui + Radix UI
-- Supabase (auth/data)
-- Redis (optional caching)
 - Resend/Brevo (email)
 - Vitest (tests)
 
@@ -44,10 +42,8 @@ Live demo: https://jntuhresults.theskypedia.com
 │   ├── config/              # App configuration
 │   ├── hooks/               # React hooks
 │   ├── lib/                 # Core logic and services
-│   │   ├── email/           # Email helpers
 │   │   ├── metadata/        # Metadata helpers
-│   │   ├── seo/             # SEO utilities
-│   │   └── supabase/        # Supabase clients/middleware
+│   │   └── seo/             # SEO utilities
 │   └── types/               # Type definitions
 ├── tests/                   # Vitest tests
 ├── next.config.js
@@ -62,7 +58,7 @@ Live demo: https://jntuhresults.theskypedia.com
 
 ### Prerequisites
 
-- Node.js 20+
+- Node.js 22+
 - pnpm 10+
 
 ### Install
@@ -92,20 +88,11 @@ pnpm start
 
 Create `.env.local` in the project root. The following are used in code:
 
-Required (for core features):
-- `NEXT_PUBLIC_SUPABASE_URL`
-- `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+Email (contact form, newsletter):
+- `RESEND_API_KEY` and `RESEND_FROM_EMAIL` (an address on a domain verified in Resend)
+- `BREVO_API_KEY`, and optionally `BREVO_DOI_TEMPLATE_ID` for double opt-in
 
-Email (contact, alerts, notifications):
-- `RESEND_API_KEY` (required for `/api/contact`, alerts, notifications)
-- `BREVO_API_KEY` (required for `/api/subscribe`)
-
-Google OAuth (calendar sync/auth routes):
-- `GOOGLE_CLIENT_ID`
-- `GOOGLE_CLIENT_SECRET`
-- `GOOGLE_REDIRECT_URI`
-
-Site URL (used in verification links):
+Site URL (used for origin checks):
 - `NEXT_PUBLIC_SITE_URL` (defaults to production URL if not set)
 
 Analytics (optional):
@@ -127,12 +114,7 @@ Analytics (optional):
 ## Scripts
 
 ```
-pnpm dev           # SFirst, run the development server:
- 
- ```bash
- pnpm dev
- # or
- pnpm dev           # Start dev server
+pnpm dev           # Start dev server
 pnpm build         # Production build
 pnpm start         # Start production server
 pnpm lint          # ESLint

@@ -27,9 +27,8 @@ pnpm vitest run tests/unit/lib-utils.test.ts
 - `(student-res)/` — results checker, consolidated results, backlogs, credit eligibility, CGPA calculator
 - `(converter)/` — standalone calculator pages (CGPA↔%, SGPA→CGPA, marks%)
 - `(academic)/` — syllabus, previous papers, college list
-- `(features)/` — dashboard, calendar, notifications, result-alerts
+- `(features)/` — dashboard, calendar, notifications, result-alerts (newsletter signup only)
 - `(content)/` — blog, guides, FAQ, calculators index
-- `(auth)/` — login/signup (Supabase)
 - `(legal)/` — privacy, terms, cookies
 - `api/` — internal proxy routes (see below)
 
@@ -44,9 +43,11 @@ pnpm vitest run tests/unit/lib-utils.test.ts
 
 **Metadata** is generated via `src/lib/metadata/index.ts` and page-level `generateMetadata()`. SEO schema helpers live in `src/lib/seo/schema.ts`. Structured data is injected in `src/components/layout/scripts/StructuredData.tsx` using native `<script>` tags (not `next/script`) to avoid the `data-nscript` attribute.
 
-**Auth & data** — Supabase (PostgreSQL + Auth). Clients: `src/lib/supabase/client.ts` (browser), `src/lib/supabase/server.ts` (RSC), middleware at `src/lib/supabase/middleware.ts`. `SUPABASE_SERVICE_ROLE_KEY` is server-only.
+**Auth & data** — none. The site has no login and no database.
 
-**Email** — Resend for contact/alerts, Brevo (`@getbrevo/brevo`) for newsletter subscribe at `/api/subscribe`.
+**Shared result logic** — `src/lib/roll-number.ts` (hall ticket validation, analytics redaction) and `src/lib/gpa.ts` (grade points, best attempt, GPA, CGPA ↔ %). Use these; do not re-implement them in pages or routes.
+
+**Email** — Resend for the contact form, Brevo (`@getbrevo/brevo`) for newsletter subscribe at `/api/subscribe`. There is no code that sends result alerts.
 
 **Fonts** — Inter (`--font-inter`) and Plus Jakarta Sans (`--font-display`) loaded in root layout via `next/font/google`.
 
@@ -61,7 +62,6 @@ pnpm vitest run tests/unit/lib-utils.test.ts
 ## Environment Variables
 
 Copy `.env.example` to `.env.local`. Minimum for local dev:
-- `NEXT_PUBLIC_SUPABASE_URL` + `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `NEXT_PUBLIC_SITE_URL=http://localhost:3000`
 
-Email features require `RESEND_API_KEY` (contact/alerts) and `BREVO_API_KEY` (subscribe). Calendar sync needs Google OAuth vars.
+Email features require `RESEND_API_KEY` + `RESEND_FROM_EMAIL` (contact) and `BREVO_API_KEY` (subscribe). Set `BREVO_DOI_TEMPLATE_ID` to turn on double opt-in.

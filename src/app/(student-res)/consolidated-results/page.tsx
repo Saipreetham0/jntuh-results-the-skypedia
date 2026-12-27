@@ -1,8 +1,9 @@
 'use client';
 
+import { normalizeRollNumber } from '@/lib/roll-number';
+import { bestAttempts, calcGPA, earnedCredits, isPassed } from '@/lib/gpa';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ResponsiveAd, InContentAd } from "@/components/adsense";
 import AD_SLOTS from "@/config/adSlots";
@@ -17,8 +18,8 @@ import {
 } from '@heroicons/react/24/outline';
 import dynamic from 'next/dynamic';
 import { Share2 } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine, ResponsiveContainer } from 'recharts';
 
+const SGPATrendChart = dynamic(() => import('@/components/results/SGPATrendChart'), { ssr: false });
 const ShareCardModal = dynamic(() => import('@/components/results/ShareCardModal'), { ssr: false });
 
 // Module-level cache to prevent duplicate fetches
@@ -61,56 +62,9 @@ interface ConsolidatedResult {
   results: SemesterResult[];
 }
 
-// ── SGPA Trend helpers ────────────────────────────────────────────────────────
-const GP: Record<string, number> = { O: 10, 'A+': 9, A: 8, 'B+': 7, B: 6, C: 5, D: 4, F: 0, Ab: 0 };
-
-function semSGPA(sem: SemesterResult): number {
-  const best = new Map<string, { grades: string; credits: number }>();
-  sem.exams.forEach(e =>
-    e.subjects.forEach(s => {
-      const ex = best.get(s.subjectCode);
-      if (!ex || (GP[s.grades] ?? 0) > (GP[ex.grades] ?? 0)) best.set(s.subjectCode, s);
-    })
-  );
-  const main = [...best.values()].filter(s => s.credits > 0);
-  const totalCr = main.reduce((a, s) => a + s.credits, 0);
-  if (!totalCr) return 0;
-  return main.reduce((a, s) => a + (GP[s.grades] ?? 0) * s.credits, 0) / totalCr;
-}
-
-function SGPATrendChart({ results }: { results: ConsolidatedResult }) {
-  const data = results.results.map(sem => ({
-    semester: sem.semester,
-    sgpa: parseFloat(semSGPA(sem).toFixed(2)),
-  }));
-  if (data.length < 2) return null;
-  const avg = data.reduce((s, d) => s + d.sgpa, 0) / data.length;
-
-  return (
-    <div className="print:hidden bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm p-5">
-      <h2 className="font-semibold text-gray-900 dark:text-white text-sm mb-0.5">SGPA Trend</h2>
-      <p className="text-xs text-gray-400 mb-4">Semester-wise SGPA across your academic journey.</p>
-      <ResponsiveContainer width="100%" height={180}>
-        <LineChart data={data} margin={{ top: 4, right: 12, left: -20, bottom: 4 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-          <XAxis dataKey="semester" tick={{ fontSize: 11 }} />
-          <YAxis domain={[0, 10]} tick={{ fontSize: 11 }} />
-          <Tooltip
-            formatter={(v: number) => [v.toFixed(2), 'SGPA']}
-            contentStyle={{ borderRadius: 8, border: '1px solid #e2e8f0', fontSize: 12 }}
-          />
-          <ReferenceLine y={avg} stroke="#f59e0b" strokeDasharray="4 2" label={{ value: `Avg ${avg.toFixed(2)}`, position: 'insideTopRight', fontSize: 10, fill: '#f59e0b' }} />
-          <Line type="monotone" dataKey="sgpa" stroke="#1C61E7" strokeWidth={2.5} dot={{ r: 4, fill: '#1C61E7', strokeWidth: 0 }} activeDot={{ r: 6 }} />
-        </LineChart>
-      </ResponsiveContainer>
-    </div>
-  );
-}
-// ─────────────────────────────────────────────────────────────────────────────
 
 function ConsolidatedResultsContent() {
-  const searchParams = useSearchParams();
-  const [rollNumber, setRollNumber] = useState(searchParams?.get('rollNumber') || '');
+  const [rollNumber, setRollNumber] = useState('');
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<ConsolidatedResult | null>(null);
   const [error, setError] = useState('');
@@ -120,7 +74,8 @@ function ConsolidatedResultsContent() {
   const lastFetchedRollNumber = useRef<string>('');
 
   useEffect(() => {
-    const urlRollNumber = searchParams?.get('rollNumber');
+    // Read the URL here, not via useSearchParams, so the page (and its h1) is server-rendered
+    const urlRollNumber = normalizeRollNumber(new URLSearchParams(window.location.search).get('rollNumber'));
     if (urlRollNumber && !hasFetchedRef.current) {
       setRollNumber(urlRollNumber);
       hasFetchedRef.current = true;
@@ -217,58 +172,27 @@ function ConsolidatedResultsContent() {
 
   const getOverallStats = () => {
     if (!results) return null;
-    let totalCredits = 0;
-    let earnedCredits = 0;
-    let passedSubjects = 0;
-    let failedSubjects = 0;
-    const subjectMap = new Map<string, Subject>();
+    const subjects = bestAttempts(results.results.flatMap(semester => semester.exams));
+    const credited = subjects.filter(s => s.credits > 0);
+    const passed = credited.filter(s => isPassed(s.grades));
 
-    results.results.forEach(semester => {
-      semester.exams.forEach(exam => {
-        exam.subjects.forEach(subject => {
-          const existing = subjectMap.get(subject.subjectCode);
-          if (!existing || subject.totalMarks > existing.totalMarks) {
-            subjectMap.set(subject.subjectCode, subject);
-          }
-        });
-      });
-    });
-
-    subjectMap.forEach(subject => {
-      if (subject.credits > 0) {
-        totalCredits += subject.credits;
-        if (subject.grades !== 'F') {
-          earnedCredits += subject.credits;
-          passedSubjects++;
-        } else {
-          failedSubjects++;
-        }
-      }
-    });
-
-    return { totalCredits, earnedCredits, passedSubjects, failedSubjects, totalSubjects: subjectMap.size };
+    return {
+      totalCredits: credited.reduce((sum, s) => sum + s.credits, 0),
+      earnedCredits: earnedCredits(credited),
+      passedSubjects: passed.length,
+      failedSubjects: credited.length - passed.length,
+      totalSubjects: subjects.length,
+    };
   };
 
   const handlePrint = () => window.print();
 
-  const getAllSubjects = () => {
-    if (!results) return [];
-    const subjectMap = new Map<string, Subject & { semester: string; examCode: string }>();
-
-    results.results.forEach(semester => {
-      semester.exams.forEach(exam => {
-        exam.subjects.forEach(subject => {
-          const key = `${semester.semester}-${subject.subjectCode}`;
-          const existing = subjectMap.get(key);
-          if (!existing || subject.totalMarks > existing.totalMarks) {
-            subjectMap.set(key, { ...subject, semester: semester.semester, examCode: exam.examCode });
-          }
-        });
-      });
-    });
-
-    return Array.from(subjectMap.values());
-  };
+  const getAllSubjects = () =>
+    (results?.results ?? []).flatMap(semester =>
+      bestAttempts(
+        semester.exams.map(exam => ({ subjects: exam.subjects.map(s => ({ ...s, examCode: exam.examCode })) }))
+      ).map(subject => ({ ...subject, semester: semester.semester }))
+    );
 
   const stats = results ? getOverallStats() : null;
 
@@ -316,6 +240,7 @@ function ConsolidatedResultsContent() {
               <input
                 id="rollNumber"
                 type="text"
+                aria-label="Hall ticket number"
                 value={rollNumber}
                 onChange={(e) => setRollNumber(e.target.value.toUpperCase())}
                 placeholder="e.g., 20J25A0201"
@@ -519,16 +444,7 @@ function ConsolidatedResultsContent() {
 export default function ConsolidatedResults() {
   return (
     <ErrorBoundary>
-      <React.Suspense fallback={
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center">
-          <div className="flex flex-col items-center gap-3">
-            <ArrowPathIcon className="h-8 w-8 text-[#1C61E7] animate-spin" />
-            <p className="text-sm text-gray-500">Loading Results...</p>
-          </div>
-        </div>
-      }>
-        <ConsolidatedResultsContent />
-      </React.Suspense>
+      <ConsolidatedResultsContent />
     </ErrorBoundary>
   );
 }

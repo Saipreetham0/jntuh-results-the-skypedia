@@ -1,5 +1,6 @@
 'use client';
 
+import { ROLL_NUMBER_RE } from '@/lib/roll-number';
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeftIcon, MagnifyingGlassIcon, ArrowPathIcon, ExclamationCircleIcon, TrophyIcon } from '@heroicons/react/24/outline';
@@ -9,7 +10,6 @@ import {
 import { ResponsiveAd, InContentAd } from '@/components/adsense';
 import AD_SLOTS from '@/config/adSlots';
 
-const ROLL_RE = /^[0-9]{1,2}[A-Z]{1,2}[0-9]{2}[A-Z][0-9]{4}$/;
 
 const GRADES = ['O', 'A+', 'A', 'B+', 'B', 'C', 'F', 'Ab'] as const;
 type Grade = typeof GRADES[number];
@@ -61,7 +61,7 @@ export default function ClassToppersPage() {
     e.preventDefault();
     const roll = rollNumber.trim().toUpperCase();
 
-    if (!ROLL_RE.test(roll)) {
+    if (!ROLL_NUMBER_RE.test(roll)) {
       setError('Enter a valid JNTUH roll number (e.g. 20J25A0501)');
       return;
     }
@@ -120,6 +120,7 @@ export default function ClassToppersPage() {
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <input
               type="text"
+              aria-label="Hall ticket number"
               value={rollNumber}
               onChange={e => setRollNumber(e.target.value.toUpperCase())}
               placeholder="Enter Roll Number (e.g. 20J25A0501)"

@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { generateMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'CGPA Target Planner | Calculate Required SGPA per Semester - JNTUH',
-  description: 'Plan your academic path with the JNTUH CGPA Target Planner. Enter your current CGPA and target, and instantly see the SGPA you need each remaining semester to reach your goal.',
+  title: 'JNTUH CGPA Target Planner',
+  description: 'Enter your current CGPA and your target to see the SGPA you need in each remaining JNTUH semester.',
   path: '/cgpa-target-planner',
 });
 

@@ -3,8 +3,8 @@ import type { ReactNode } from 'react';
 import { generateMetadata } from '@/lib/metadata';
 
 export const metadata: Metadata = generateMetadata({
-  title: 'JNTUH Notifications | Latest University Circulars & Exam Alerts',
-  description: 'Stay updated with the latest JNTUH notifications, circulars, exam schedules, and result announcements. Get instant alerts for all JNTUH academic updates.',
+  title: 'JNTUH Notifications: Latest Results & Exams',
+  description: 'Stay updated with the latest JNTUH notifications, circulars, exam schedules, and result announcements.',
   path: '/notifications',
 });
 

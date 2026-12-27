@@ -67,7 +67,7 @@ export default function TrustBadges(): JSX.Element {
             {/* Trust Statement */}
             <div className="mt-6 text-center">
                 <p className="text-xs text-gray-500 dark:text-gray-400">
-                    Trusted by <span className="font-semibold text-blue-600 dark:text-blue-400">50,000+</span> JNTUH students since 2020
+                    An independent resource for JNTUH students since 2020
                 </p>
             </div>
         </div>

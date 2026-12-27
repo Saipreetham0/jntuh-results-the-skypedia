@@ -1,17 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import axios from 'axios';
 import * as cheerio from 'cheerio';
-import https from 'https';
 import { rateLimit, getClientIp } from '@/server/rate-limit';
 import syllabusCatalog from '@/data/syllabus.json';
 
 export const dynamic = 'force-dynamic';
 
 const BASE_URL = 'https://studentservices.jntuh.ac.in/oss/';
-
-// Note: JNTUH's server (studentservices.jntuh.ac.in) uses a self-signed / expired certificate.
-// rejectUnauthorized is intentionally kept false for this government server only.
-const jntuhHttpsAgent = new https.Agent({ rejectUnauthorized: false });
 
 const axiosInstance = axios.create({
   timeout: 12000, // 12s timeout for fast failover to local catalog
@@ -24,7 +19,6 @@ const axiosInstance = axios.create({
     'Pragma': 'no-cache',
     'Upgrade-Insecure-Requests': '1',
   },
-  httpsAgent: jntuhHttpsAgent,
 });
 
 interface SyllabusNode {
@@ -205,32 +199,13 @@ class JNTUHScraper {
       throw e;
     }
   }
-
-  async crawl(type: string, level: string | null, l123: string, maxDepth: number, currentDepth: number = 0, seen: Set<string> = new Set(), path: string[] = []): Promise<SyllabusNode[]> {
-    const cacheKey = `${level}-${l123}`;
-    if (seen.has(cacheKey)) return [];
-    seen.add(cacheKey);
-
-    const { items, error } = await this.fetchLevel(type, level, l123, path);
-    if (error || currentDepth >= maxDepth || items.length === 0) return items;
-
-    const nextPath = level ? [...path, level] : path;
-    return await Promise.all(items.map(async (item) => {
-      if (!item.isPdf && item.params?.level && item.params?.l123) {
-        try {
-          const children = await this.crawl(type, item.params.level, item.params.l123, maxDepth, currentDepth + 1, seen, nextPath);
-          if (children.length > 0) return { ...item, children };
-        } catch (_e: unknown) {
-        }
-      }
-      return item;
-    }));
-  }
 }
 
 const ALLOWED_TYPES = ['syllabus', 'previousQPapers', 'labManuals'];
 const LEVEL_REGEX = /^[a-zA-Z0-9\s\-_().&,/]{1,200}$/;
 const L123_REGEX = /^[0-9]{1,3}$/;
+// Each path level costs one upstream request, so cap it.
+const MAX_PATH_DEPTH = 6;
 const PATH_ITEM_REGEX = /^[a-zA-Z0-9\s\-_().&,/]{1,200}$/;
 
 export async function GET(request: NextRequest) {
@@ -265,43 +240,27 @@ export async function GET(request: NextRequest) {
 
   // Parse and validate path parameter
   const path = rawPath
-    ? rawPath.split(',').filter(p => !!p && p !== 'null').filter(p => PATH_ITEM_REGEX.test(p))
+    ? rawPath.split(',').filter(p => !!p && p !== 'null').filter(p => PATH_ITEM_REGEX.test(p)).slice(0, MAX_PATH_DEPTH)
     : [];
-
-  // Validate depth to prevent abuse
-  const nested = searchParams.get('nested') === 'true' || searchParams.has('depth');
-  const rawDepth = parseInt(searchParams.get('depth') || (nested ? '3' : '0'));
-  const maxDepth = Math.min(Math.max(0, isNaN(rawDepth) ? 0 : rawDepth), 5);
 
   try {
     const scraper = new JNTUHScraper();
-    if (nested || maxDepth > 0) {
-      const tree = await scraper.crawl(type, level, l123, maxDepth, 0, new Set(), path);
-      return NextResponse.json(
-        { type: 'nested', tree },
-        { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } }
-      );
-    } else {
-      const result = await scraper.fetchLevel(type, level, l123, path);
-      if (result.items && result.items.length > 0) {
-        return NextResponse.json(
-          result,
-          { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } }
-        );
-      }
-      // If live returned 0 items due to transient JNTUH server issue, fall back to verified catalog
-      const fallbackItems = getLocalSyllabus(level, l123, path);
-      if (fallbackItems.length > 0) {
-        return NextResponse.json(
-          { items: fallbackItems, breadcrumb: result.breadcrumb },
-          { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } }
-        );
-      }
+    const result = await scraper.fetchLevel(type, level, l123, path);
+    if (result.items && result.items.length > 0) {
       return NextResponse.json(
         result,
         { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } }
       );
     }
+    // If live returned 0 items due to transient JNTUH server issue, fall back to verified catalog
+    const fallbackItems = getLocalSyllabus(level, l123, path);
+    if (fallbackItems.length > 0) {
+      return NextResponse.json(
+        { items: fallbackItems, breadcrumb: result.breadcrumb },
+        { headers: { 'Cache-Control': 'public, s-maxage=86400, stale-while-revalidate=604800' } }
+      );
+    }
+    return NextResponse.json(result, { headers: { 'Cache-Control': 'no-store' } });
   } catch (_error: unknown) {
     // If live scraping fails (timeout, JNTUH server down), serve verified local syllabus catalog
     const fallbackItems = getLocalSyllabus(level, l123, path);

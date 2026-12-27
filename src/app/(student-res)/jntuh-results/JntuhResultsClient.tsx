@@ -163,7 +163,7 @@ export default function JntuhResultsClient() {
 
                             <h3 className="text-xl font-bold text-gray-900 dark:text-white mt-8 mb-3">Understanding JNTUH Grading System</h3>
                             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-5 text-sm">
-                                JNTUH follows a Choice Based Credit System (CBCS). Grades range from &lsquo;O&rsquo; (Outstanding) to &lsquo;F&rsquo; (Fail). A student must secure a minimum of 35% in external exams and 40% aggregate to pass a subject under R18, R20, and R22 regulations.
+                                JNTUH follows a Choice Based Credit System (CBCS). Grades range from &lsquo;O&rsquo; (Outstanding) to &lsquo;F&rsquo; (Fail). A student must secure a minimum of 35% in external exams and 40% aggregate to pass a subject under R18, R20, and R22 regulations. R22 also requires 35% in internals.
                             </p>
 
                             <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800 rounded-xl p-4 flex gap-3">
@@ -171,7 +171,7 @@ export default function JntuhResultsClient() {
                                 <div>
                                     <p className="text-sm font-semibold text-[#1C61E7] mb-1">Fast Fact</p>
                                     <p className="text-sm text-blue-800/80 dark:text-blue-300/80">
-                                        Our portal handles over 50,000+ concurrent users during result release spikes, ensuring you don&apos;t face &ldquo;Server Error&rdquo; issues.
+                                        JNTUH converts CGPA to percentage with (CGPA &minus; 0.5) &times; 10, so a CGPA of 8.0 is 75%.
                                     </p>
                                 </div>
                             </div>

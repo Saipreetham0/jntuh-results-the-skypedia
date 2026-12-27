@@ -21,7 +21,7 @@ export const homepageFaqs: HomeFAQ[] = [
   {
     question: "What is the pass percentage for JNTUH B.Tech?",
     answer:
-      "For R18 and R22 regulations, students must secure at least 35% in internal exams and 35% in external exams, with a combined aggregate of 40% to pass a subject.",
+      "In R22, you need at least 35% in internals, 35% in the external exam and 40% overall to pass a subject. R18 needs 35% in the external exam and 40% overall.",
   },
   {
     question: "How can I convert my CGPA to percentage?",

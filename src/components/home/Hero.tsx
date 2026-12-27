@@ -64,7 +64,7 @@ export const Hero: React.FC = () => {
       router.push("/consolidated-results");
       return;
     }
-    trackGAEvent("search", { search_term: trimmed, search_type: "hero_hall_ticket" });
+    trackGAEvent("search", { search_type: "hero_hall_ticket" });
     router.push(`/consolidated-results?rollNumber=${encodeURIComponent(trimmed)}`);
   };
 
@@ -82,14 +82,15 @@ export const Hero: React.FC = () => {
         <div className="flex justify-center mb-6 md:mb-7 motion-safe:animate-fade-up">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/60 text-blue-600 dark:text-blue-400 text-sm font-semibold">
             <Award className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-            Trusted by 100,000+ JNTUH students
+            Built for JNTUH students
           </div>
         </div>
 
         {/* Headline */}
-        <div className="text-center mb-8 md:mb-10 motion-safe:animate-fade-up motion-safe:delay-75">
+        {/* Not animated: a heading that starts invisible is skipped as the LCP element */}
+        <div className="text-center mb-8 md:mb-10">
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-gray-900 dark:text-white leading-[1.08] tracking-tight px-2">
-            Your JNTUH Academic{" "}
+            JNTUH Results &amp; Academic{" "}
             <span className="relative inline-block mt-1">
               <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-600">
                 Hub

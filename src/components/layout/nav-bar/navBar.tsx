@@ -196,7 +196,7 @@ const Navbar: React.FC = () => {
                                     {sub.name}
                                   </p>
                                   {sub.description && (
-                                    <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5 truncate">
+                                    <p className="text-xs text-gray-500 dark:text-gray-400 mt-0.5 truncate">
                                       {sub.description}
                                     </p>
                                   )}
@@ -229,7 +229,7 @@ const Navbar: React.FC = () => {
               trigger={
                 <button className="inline-flex items-center gap-2 px-4 py-2 bg-[#1C61E7] hover:bg-[#1a56d1] text-white text-sm font-bold font-display rounded-xl shadow-sm shadow-[#1C61E7]/20 hover:shadow-[#1C61E7]/30 transition-all">
                   <Bell className="w-4 h-4" />
-                  Get Alerts
+                  Get Updates
                 </button>
               }
             />
@@ -291,7 +291,7 @@ const Navbar: React.FC = () => {
 
                     {/* Quick access grid */}
                     <div className="px-5 pt-5 pb-3">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-3">
                         Quick Access
                       </p>
                       <div className="grid grid-cols-2 gap-2.5">
@@ -318,7 +318,7 @@ const Navbar: React.FC = () => {
 
                     {/* Nav tree */}
                     <div className="px-5 pb-4 space-y-1">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-gray-500 mb-3 pt-2">
+                      <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-500 dark:text-gray-400 mb-3 pt-2">
                         Navigate
                       </p>
                       {navItems.map((item) => (
@@ -398,7 +398,7 @@ const Navbar: React.FC = () => {
                       }
                     />
                     <div className="flex items-center justify-between">
-                      <p className="text-xs text-gray-400 font-medium">Share with friends</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400 font-medium">Share with friends</p>
                       <ShareButton />
                     </div>
                   </div>

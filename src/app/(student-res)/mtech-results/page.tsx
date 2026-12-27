@@ -10,8 +10,8 @@ import FAQSectionDynamic from "@/components/seo/FAQSectionDynamic";
 import ShareButton from "@/components/share-button";
 
 export const metadata: Metadata = generateMetadata({
-    title: "JNTUH M.Tech Results 2025 - All Regulations R22, R21, R19",
-    description: "Check your JNTUH M.Tech Results for all semesters and specializations (CSE, VLSI, Embedded Systems, Power Systems). Official Grade Reports and CGPA lookup.",
+    title: "JNTUH M.Tech Results 2026 - R22, R21, R19",
+    description: "Check your JNTUH M.Tech Results for all semesters and specializations (CSE, VLSI, Embedded Systems, Power Systems). See your grades and CGPA.",
     path: "/mtech-results",
 });
 
@@ -46,12 +46,12 @@ export default function MTechResultsPage() {
                         JNTUH <span className="text-[#21C15E]">M.Tech Results</span>
                     </h1>
                     <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed font-medium">
-                        Official portal for JNTUH Master of Technology grade reports. Covering all engineering specializations and regulations (R22, R21, R19, R17).
+                        Check JNTUH Master of Technology results, covering all engineering specializations and regulations (R22, R21, R19, R17).
                     </p>
 
                     <Link
                         href="/jntuh-results"
-                        className="inline-flex items-center gap-2 px-8 py-4 bg-[#21C15E] text-white font-bold rounded-2xl hover:bg-emerald-600 transition-all shadow-xl shadow-emerald-500/20 active:scale-95 text-lg"
+                        className="inline-flex items-center gap-2 px-8 py-4 bg-emerald-700 text-white font-bold rounded-2xl hover:bg-emerald-800 transition-all shadow-xl shadow-emerald-500/20 active:scale-95 text-lg"
                     >
                         Fetch M.Tech Results <Search size={20} />
                     </Link>
@@ -93,7 +93,7 @@ export default function MTechResultsPage() {
                                     <p className="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
                                         M.Tech students have stricter promotion rules compared to B.Tech. A student must clear all subjects to be eligible for thesis submission in the final year.
                                     </p>
-                                    <Link href="/check-backlogs" className="font-black text-emerald-600 hover:underline">Check M.Tech Backlogs →</Link>
+                                    <Link href="/check-backlogs" className="font-black text-emerald-700 dark:text-emerald-400 hover:underline">Check M.Tech Backlogs →</Link>
                                 </div>
                                 <div className="p-8 bg-emerald-100 dark:bg-emerald-900/30 rounded-3xl border-2 border-dashed border-emerald-200">
                                     <BookOpen size={48} className="text-emerald-600" />
@@ -104,15 +104,15 @@ export default function MTechResultsPage() {
 
                     {/* Sidebar */}
                     <aside className="lg:col-span-4 space-y-8">
-                        <div className="bg-[#21C15E] rounded-[32px] p-8 text-white shadow-2xl relative overflow-hidden">
+                        <div className="bg-emerald-700 rounded-[32px] p-8 text-white shadow-2xl relative overflow-hidden">
                             <div className="absolute top-0 right-0 p-4 bg-white/10 rounded-full -mr-4 -mt-4">
                                 <Bell size={40} className="animate-pulse" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-4">M.Tech Alert Bot</h3>
-                            <p className="text-emerald-50 mb-6 font-medium">Join our specialized M.Tech group for project alerts, results, and exam updates.</p>
+                            <h3 className="text-2xl font-bold mb-4">M.Tech Questions?</h3>
+                            <p className="text-emerald-50 mb-6 font-medium">Message us on WhatsApp for help with M.Tech results.</p>
                             <div className="space-y-3">
-                                <a href="https://wa.me/919550421866" className="block text-center py-4 bg-white text-emerald-600 font-bold rounded-2xl hover:scale-105 transition-all">
-                                    Class & Result Group
+                                <a href="https://wa.me/919550421866" className="block text-center py-4 bg-white text-emerald-700 font-bold rounded-2xl hover:scale-105 transition-all">
+                                    Message on WhatsApp
                                 </a>
                                 <ShareButton title="Check JNTUH M.Tech Results & Updates" className="w-full">
                                     <span className="flex items-center justify-center gap-2 w-full py-4 text-sm font-bold border border-white/30 rounded-2xl hover:bg-white/10 transition-colors cursor-pointer">
@@ -123,21 +123,16 @@ export default function MTechResultsPage() {
                         </div>
 
                         <div className="bg-white dark:bg-gray-900 rounded-[32px] p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-                            <h4 className="font-bold text-lg mb-6 flex items-center gap-2">
+                            <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
                                 <History className="text-[#21C15E]" /> Announcement History
-                            </h4>
+                            </h3>
                             <div className="space-y-4">
-                                {[
-                                    "M.Tech 1st Sem Results Aug 2024",
-                                    "M.Tech 2nd Sem Results July 2024",
-                                    "M.Tech 3rd Sem Results June 2024",
-                                    "M.Tech 4th Sem Viva Results May 2024"
-                                ].map((item, i) => (
-                                    <div key={i} className="flex gap-3 items-start p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors cursor-pointer border-b border-gray-50 last:border-0 pb-4">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></div>
-                                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item}</span>
-                                    </div>
-                                ))}
+                                <Link href="/notifications" className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#21C15E]">
+                                    See result notifications →
+                                </Link>
+                                <a href="http://results.jntuh.ac.in" target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#21C15E]">
+                                    Official JNTUH results site →
+                                </a>
                             </div>
                         </div>
 

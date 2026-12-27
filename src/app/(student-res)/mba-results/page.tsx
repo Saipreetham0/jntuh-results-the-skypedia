@@ -10,15 +10,15 @@ import FAQSectionDynamic from "@/components/seo/FAQSectionDynamic";
 import ShareButton from "@/components/share-button";
 
 export const metadata: Metadata = generateMetadata({
-    title: "JNTUH MBA Results 2025 - All Semesters Regular/Supply",
-    description: "Check your JNTUH MBA 1st, 2nd, 3rd, and 4th Semester Results instantly. Complete portal for R22, R19, R17 MBA results with grade reports.",
+    title: "JNTUH MBA Results 2026 - All Semesters",
+    description: "Check your JNTUH MBA 1st, 2nd, 3rd, and 4th Semester Results instantly. Covers R22, R19 and R17 MBA results.",
     path: "/mba-results",
 });
 
 const mbaFaqs = [
     {
         question: "When will JNTUH MBA 1st Sem results be released?",
-        answer: "Typically, JNTUH releases MBA results 45-60 days after the completion of examinations. You can join our WhatsApp group for instant alerts when they are announced."
+        answer: "Typically, JNTUH releases MBA results 45-60 days after the completion of examinations. New releases are listed on our notifications page."
     },
     {
         question: "How to check JNTUH MBA individual student result?",
@@ -46,7 +46,7 @@ export default function MBAResultsPage() {
                         JNTUH <span className="text-[#1C61E7]">MBA Results</span>
                     </h1>
                     <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
-                        Fastest portal to check JNTUH Master of Business Administration results for all years and regulations (R22, R19, R17, R15).
+                        Check JNTUH Master of Business Administration results for all years and regulations (R22, R19, R17, R15).
                     </p>
 
                     <Link
@@ -66,19 +66,16 @@ export default function MBAResultsPage() {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {[
-                                { title: "MBA 1st Sem Results", status: "Latest Announced", color: "blue" },
-                                { title: "MBA 2nd Sem Results", status: "Exams Completed", color: "emerald" },
-                                { title: "MBA 3rd Sem Results", status: "Evaluation Phase", color: "blue" },
-                                { title: "MBA 4th Sem Results", status: "Project Vivavoce", color: "emerald" },
+                                { title: "MBA 1st Sem Results" },
+                                { title: "MBA 2nd Sem Results" },
+                                { title: "MBA 3rd Sem Results" },
+                                { title: "MBA 4th Sem Results" },
                             ].map((sem, idx) => (
-                                <div key={idx} className="group p-8 bg-white dark:bg-gray-800 rounded-[32px] border border-gray-100 dark:border-gray-700 hover:border-[#1C61E7] transition-all relative overflow-hidden">
+                                <Link key={idx} href="/jntuh-results" className="group p-8 bg-white dark:bg-gray-800 rounded-[32px] border border-gray-100 dark:border-gray-700 hover:border-[#1C61E7] transition-all relative overflow-hidden">
                                     <div className="relative z-10">
-                                        <div className={`text-xs font-black uppercase tracking-widest mb-2 ${sem.color === 'blue' ? 'text-blue-500' : 'text-emerald-500'}`}>
-                                            {sem.status}
-                                        </div>
-                                        <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+                                        <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
                                             {sem.title}
-                                        </h3>
+                                        </h2>
                                         <div className="flex items-center text-sm font-bold text-[#1C61E7] group-hover:translate-x-1 transition-transform">
                                             Check Results <ArrowRight size={16} className="ml-2" />
                                         </div>
@@ -86,7 +83,7 @@ export default function MBAResultsPage() {
                                     <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity">
                                         <History size={64} />
                                     </div>
-                                </div>
+                                </Link>
                             ))}
                         </div>
 
@@ -95,7 +92,7 @@ export default function MBAResultsPage() {
                         <article className="prose prose-lg dark:prose-invert max-w-none bg-blue-50/30 dark:bg-blue-900/10 p-10 rounded-[40px] border border-blue-100/50 dark:border-blue-900/20">
                             <h2 className="text-3xl font-bold mb-6">JNTUH MBA Grading System</h2>
                             <p>
-                                The Master of Business Administration program at JNTUH follows a Choice Based Credit System (CBCS). Unlike B.Tech, MBA students must maintain a different SGPA threshold for promotion.
+                                The Master of Business Administration program at JNTUH follows a Choice Based Credit System (CBCS). The marks split depends on your regulation.
                             </p>
                             <ul className="grid grid-cols-1 md:grid-cols-2 gap-4 list-none pl-0">
                                 <li className="flex gap-3 bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm">
@@ -124,11 +121,11 @@ export default function MBAResultsPage() {
                             <div className="absolute top-0 right-0 p-4 bg-white/10 rounded-full -mr-4 -mt-4">
                                 <Bell size={40} className="animate-bounce" />
                             </div>
-                            <h3 className="text-2xl font-bold mb-4">MBA Result Alerts</h3>
-                            <p className="text-blue-100 mb-6 font-medium">Be the first to know when MBA 1-1, 1-2, 2-1 or 2-2 results are out.</p>
+                            <h3 className="text-2xl font-bold mb-4">MBA Questions?</h3>
+                            <p className="text-white mb-6 font-medium">Message us on WhatsApp for help with MBA results.</p>
                             <div className="space-y-3">
                                 <a href="https://wa.me/919550421866" className="block text-center py-4 bg-white text-[#1C61E7] font-bold rounded-2xl hover:scale-105 transition-all">
-                                    Join WhatsApp
+                                    Message on WhatsApp
                                 </a>
                                 <ShareButton title="Check JNTUH MBA Results & Updates" className="w-full">
                                     <span className="flex items-center justify-center gap-2 w-full py-4 text-sm font-bold border border-white/30 rounded-2xl hover:bg-white/10 transition-colors cursor-pointer">
@@ -139,21 +136,16 @@ export default function MBAResultsPage() {
                         </div>
 
                         <div className="bg-white dark:bg-gray-900 rounded-[32px] p-8 border border-gray-100 dark:border-gray-800 shadow-sm">
-                            <h4 className="font-bold text-lg mb-6 flex items-center gap-2">
+                            <h3 className="font-bold text-lg mb-6 flex items-center gap-2">
                                 <History className="text-[#1C61E7]" /> Recent Result Updates
-                            </h4>
+                            </h3>
                             <div className="space-y-4">
-                                {[
-                                    "MBA 1st Sem Regular Results June 2024",
-                                    "MBA 2nd Sem Supply Results May 2024",
-                                    "MBA 3rd Sem Regular Results April 2024",
-                                    "MBA 4th Sem Supply Results March 2024"
-                                ].map((item, i) => (
-                                    <div key={i} className="flex gap-3 items-start p-3 hover:bg-gray-50 dark:hover:bg-gray-800 rounded-xl transition-colors cursor-pointer border-b border-gray-50 last:border-0 pb-4">
-                                        <div className="w-2 h-2 rounded-full bg-emerald-500 mt-2 shrink-0"></div>
-                                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item}</span>
-                                    </div>
-                                ))}
+                                <Link href="/notifications" className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#1C61E7]">
+                                    See result notifications →
+                                </Link>
+                                <a href="http://results.jntuh.ac.in" target="_blank" rel="noopener noreferrer" className="block text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-[#1C61E7]">
+                                    Official JNTUH results site →
+                                </a>
                             </div>
                         </div>
 

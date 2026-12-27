@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { CardContent, CardHeader } from "@/components/ui/card";
 
 export const metadata: Metadata = generateMetadata({
-  title: 'JNTUH Results FAQ | Common Questions About Results, CGPA & Portal',
+  title: 'JNTUH Results FAQ | Results, CGPA & Backlogs',
   description: 'Answers to the most common questions about JNTUH results, CGPA calculation, grading system, backlog checks, grace marks, and using TheSkypedia results portal.',
   path: '/faq',
 });
@@ -23,213 +23,94 @@ export const metadata: Metadata = generateMetadata({
 interface FAQItem {
   id: string;
   question: string;
-  answer: string | React.ReactNode;
+  answer: string;
+  link?: { href: string; label: string };
 }
 
-// Define the FAQ data
+// Plain text answers, so the page and the FAQ schema always match
 const faqs: FAQItem[] = [
   {
     id: "consolidated-results",
-    question: "What is Consolidated Results?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Consolidated results refer to the overall performance of a student in
-          all the semesters of a particular course or program. This means that
-          the consolidated results take into account all the individual semester
-          results of a student and provide an overall picture of their academic
-          performance.
-        </p>
-        <Link href="/consolidated-results" className="text-primary hover:underline">
-          Check your consolidated results →
-        </Link>
-      </div>
-    ),
+    question: "What are consolidated results?",
+    answer: "Consolidated results show your performance across all the semesters of your course in one place, including your overall CGPA.",
+    link: { href: "/consolidated-results", label: "Check your consolidated results" },
   },
   {
     id: "sem-results",
-    question: "What is Sem Results?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Semester results contain subject-wise marks, grades, and credits. It also
-          displays the student's personal details and SGPA for the particular semester.
-        </p>
-        <Link href="/semester-wise-results" className="text-primary hover:underline">
-          View semester results →
-        </Link>
-      </div>
-    ),
+    question: "What are semester results?",
+    answer: "Semester results show your subject-wise marks, grades and credits for one semester, along with your SGPA.",
+    link: { href: "/semester-wise-results", label: "View semester results" },
   },
   {
     id: "multiple-results",
-    question: "What is Get Multiple Results?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Get Multiple Results provides subject-wise marks, grades, and credits. It also
-          displays students' personal details and SGPA for each student of a particular
-          selected semester.
-        </p>
-        <Link href="/compare-performance" className="text-primary hover:underline">
-          View multiple results →
-        </Link>
-      </div>
-    ),
+    question: "Can I see results for my whole class?",
+    answer: "Yes. Class Toppers shows the students in your batch with their CGPA ranking and a grade distribution chart.",
+    link: { href: "/class-toppers", label: "View class results" },
   },
   {
     id: "benefits",
-    question: "What are the benefits of using JNTUH Results Website?",
-    answer: "The JNTUH Results Website is built based upon students' needs; it offers a lot of features. Get all your results in one place. Just use your hall ticket to access all your results."
+    question: "What are the benefits of using this website?",
+    answer: "You can see all your results, backlogs and CGPA in one place with just your hall ticket number. It is free and needs no login.",
   },
   {
     id: "overall-backlogs",
-    question: "Can I see my Overall backlogs?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Yes, you can find your overall backlogs of B.Tech here on this website.
-          Go to the Main Home section.
-        </p>
-        <Link href="/cgpa-calculator" className="text-primary hover:underline">
-          Check your backlogs →
-        </Link>
-      </div>
-    ),
+    question: "Can I see my overall backlogs?",
+    answer: "Yes. Enter your hall ticket number in the backlog checker to see every subject you still need to clear.",
+    link: { href: "/check-backlogs", label: "Check your backlogs" },
   },
   {
     id: "overall-cgpa",
-    question: "Can I see my Overall CGPA?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Yes, you can see your overall CGPA of B.Tech here on this website.
-        </p>
-        <Link href="/cgpa-calculator" className="text-primary hover:underline">
-          Calculate your CGPA →
-        </Link>
-      </div>
-    ),
-  },
-  {
-    id: "semester-grades",
-    question: "How to Fetch the List of Grades for a Semester's Students?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          You can see the list of grades for a semester's students on this website.
-          Go to the Section Home and 'Click Get Your CGPA'.
-        </p>
-        <Link href="/compare-performance" className="text-primary hover:underline">
-          View grades →
-        </Link>
-      </div>
-    ),
+    question: "Can I see my overall CGPA?",
+    answer: "Yes. Your overall CGPA is shown with your consolidated results. You can also work it out yourself with the CGPA calculator.",
+    link: { href: "/cgpa-calculator", label: "Calculate your CGPA" },
   },
   {
     id: "check-result",
     question: "How can I check my JNTUH result?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          Enter your hall ticket number to view your results. The system will display
-          your academic performance across all semesters.
-        </p>
-      </div>
-    ),
+    answer: "Enter your 10-character hall ticket number on the results page. You will see your marks, grades and credits.",
+    link: { href: "/jntuh-results", label: "Check your result" },
   },
   {
     id: "all-semester-results",
-    question: "How can I check my B Tech all semester results?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          You can view all your semester results in one place using your hall ticket number.
-        </p>
-        <Link href="/consolidated-results" className="text-primary hover:underline">
-          View all semester results →
-        </Link>
-      </div>
-    ),
+    question: "How can I check all my B.Tech semester results?",
+    answer: "Open consolidated results and enter your hall ticket number. All your semesters are listed on one page.",
+    link: { href: "/consolidated-results", label: "View all semester results" },
   },
   {
     id: "result-types",
-    question: "What are the different types of results that I can view?",
-    answer: (
-      <div className="space-y-2">
-        <p>
-          You can view your academic results, class results, and notifications.
-        </p>
-        <Link href="/" className="text-primary hover:underline">
-          View all result types →
-        </Link>
-      </div>
-    ),
+    question: "What types of results can I view?",
+    answer: "You can view consolidated results, single semester results, class results and backlogs.",
+    link: { href: "/results-hub", label: "See all result pages" },
   },
   {
     id: "view-notifications",
     question: "How do I view notifications?",
-    answer: "To view notifications, click on the Notifications tab. You will see a list of all the latest notifications from JNTUH."
+    answer: "The notifications page lists the latest JNTUH result releases. You can filter them by degree and regulation.",
+    link: { href: "/notifications", label: "View notifications" },
   },
   {
     id: "report-bug",
-    question: "How do I report a crash or bug?",
-    answer: "If you find any crashes or bugs, you can report them by clicking on the Help Desk tab. You will see a form where you can enter your details and describe the problem."
-  },
-  {
-    id: "support-website",
-    question: "How do I support the JNTUH Results website?",
-    answer: "If you found the JNTUH Results website helpful, you can support it by buying the developer a pizza. You can do this by clicking on the Support tab."
+    question: "How do I report a problem?",
+    answer: "Send us the details through the contact page, including the page you were on and what went wrong.",
+    link: { href: "/contact", label: "Contact us" },
   },
   {
     id: "developers",
-    question: "Who are the developers of the JNTUH Results website?",
-    answer: "The developers of the JNTUH Results website By Theskypedia Team."
-  },
-  {
-    id: "future-plans",
-    question: "What are the future plans for the JNTUH Results website?",
-    answer: "The developers plan to add more features in the future, such as the ability to view results of previous years and the ability to compare results with other students."
+    question: "Who runs this website?",
+    answer: "It is built and run by the TheSkypedia team. It is independent and not affiliated with JNTUH.",
+    link: { href: "/about-us", label: "About us" },
   },
   {
     id: "consolidated-vs-single",
-    question: "What is the difference between consolidated results and single results?",
-    answer: "Consolidated results show the results of all your semesters. Single results show the results of a single semester."
-  },
-  {
-    id: "pass-fail-vs-detailed",
-    question: "What is the difference between pass or fail list and detailed results?",
-    answer: "The pass or fail list shows whether you passed or failed a particular semester. Detailed results show your marks in each subject."
+    question: "What is the difference between consolidated and single results?",
+    answer: "Consolidated results show all your semesters. A single result shows one semester.",
   },
   {
     id: "credits-vs-backlogs",
-    question: "What is the difference between credits eligible criteria and backlogs?",
-    answer: "Credits eligible criteria shows the number of credits you need to pass a particular semester. Backlogs are the number of semesters you have failed."
+    question: "What is the difference between credit eligibility and backlogs?",
+    answer: "Credit eligibility tells you whether you have enough credits to be promoted to the next year. Backlogs are the individual subjects you have not passed yet.",
+    link: { href: "/credit-eligibility-check", label: "Check credit eligibility" },
   },
-  {
-    id: "credits-vs-overall-backlogs",
-    question: "What is the difference between credits eligible criteria and overall backlogs list?",
-    answer: "Credits eligible criteria show the number of credits you need to pass in order to be eligible to graduate, while the overall backlogs list shows the number of backlogs you have in total."
-  }
-];
-
-const faqSchemaData = [
-  {
-    question: "What is Consolidated Results?",
-    answer: "Consolidated results refer to the overall performance of a student in all the semesters of a particular course or program, taking into account all semester results with overall CGPA.",
-  },
-  {
-    question: "What is Sem Results?",
-    answer: "Semester results contain subject-wise marks, grades, and credits, along with SGPA for the selected semester.",
-  },
-  {
-    question: "What is Get Multiple Results?",
-    answer: "Multiple Results provides subject-wise marks, grades, and SGPA comparison for multiple students in a particular semester.",
-  },
-  ...faqs.slice(3).map((f) => ({
-    question: f.question,
-    answer: typeof f.answer === "string" ? f.answer : "",
-  })),
 ];
 
 const FAQPage = () => {
@@ -241,7 +122,7 @@ const FAQPage = () => {
   return (
     <div className="container mx-auto px-4 py-16">
       <BreadcrumbSchema items={breadcrumbItems} />
-      <FAQSchema faqs={faqSchemaData} />
+      <FAQSchema faqs={faqs.map(({ question, answer }) => ({ question, answer }))} />
       <div className="max-w-4xl mx-auto">
         <CardHeader className="text-center pb-6">
           <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-gray-900 dark:text-white">
@@ -252,6 +133,7 @@ const FAQPage = () => {
           </p>
         </CardHeader>
         <CardContent className="space-y-6">
+          <h2 className="sr-only">All questions</h2>
           <Accordion type="single" collapsible className="w-full">
             {faqs.map((faq) => (
               <AccordionItem key={faq.id} value={faq.id}>
@@ -259,7 +141,12 @@ const FAQPage = () => {
                   {faq.question}
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground text-sm leading-relaxed">
-                  {faq.answer}
+                  <p>{faq.answer}</p>
+                  {faq.link && (
+                    <Link href={faq.link.href} className="inline-block mt-2 text-primary hover:underline">
+                      {faq.link.label} →
+                    </Link>
+                  )}
                 </AccordionContent>
               </AccordionItem>
             ))}

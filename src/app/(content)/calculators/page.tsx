@@ -9,8 +9,8 @@ import YouMightAlsoNeed from '@/components/ui/YouMightAlsoNeed';
 import NextStepCTA from '@/components/ui/NextStepCTA';
 
 export const metadata: Metadata = generateMetadata({
-    title: 'JNTUH CGPA Calculators & Tools Hub | R22, R20, R18 Regulations',
-    description: 'Complete collection of CGPA calculators for JNTUH students. Calculate CGPA, convert to percentage, calculate marks percentage, and more. Free tools for R22, R20, R18 regulations.',
+    title: 'JNTUH CGPA Calculators & Tools',
+    description: 'Free CGPA calculators for JNTUH students. Calculate CGPA, convert it to a percentage, and work out your marks percentage for R22, R20 and R18.',
     path: '/calculators',
 });
 
@@ -46,11 +46,20 @@ const calculators = [
     {
         title: 'Percentage to CGPA Converter',
         description: 'Convert percentage marks to CGPA for JNTUH regulations. Fast and accurate.',
-        href: '/percentage-to-cgpa',
+        href: '/percentage-to-cgpa-calculator',
         readTime: '2 min',
         popularity: 88,
         category: 'Conversion',
         icon: <Calculator className="w-6 h-6" />,
+    },
+    {
+        title: 'CGPA Target Planner',
+        description: 'Find the SGPA you need in the remaining semesters to reach your target CGPA.',
+        href: '/cgpa-target-planner',
+        readTime: '2 min',
+        popularity: 86,
+        category: 'Tools',
+        icon: <TrendingUp className="w-6 h-6" />,
     },
     {
         title: 'Credit Eligibility Checker',
@@ -75,7 +84,7 @@ const calculators = [
 const guides = [
     {
         title: 'How to Calculate CGPA - Complete Guide',
-        href: '/blog/how-to-calculate-cgpa-jntuh',
+        href: '/blog/how-to-calculate-cgpa-in-jntuh',
     },
     {
         title: 'CGPA vs Percentage: Conversion Formula Explained',
@@ -244,7 +253,7 @@ export default function CalculatorHubPage() {
                 <NextStepCTA
                     title="Check Your Results"
                     description="View your JNTUH exam results and download mark sheets"
-                    href="/results"
+                    href="/results-hub"
                     variant="primary"
                 />
             </section>

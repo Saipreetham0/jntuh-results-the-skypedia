@@ -2,7 +2,8 @@
 
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ConsolidatedResult, Subject } from '@/types/results';
+import { ConsolidatedResult } from '@/types/results';
+import { bestAttempts, earnedCredits, isPassed } from '@/lib/gpa';
 import { PrinterIcon } from 'lucide-react';
 import { ResponsiveAd, InContentAd } from "@/components/adsense";
 import AD_SLOTS from "@/config/adSlots";
@@ -30,38 +31,18 @@ export default function ConsolidatedResultDisplay({ results }: ConsolidatedResul
 
     // Calculate overall statistics
     const getOverallStats = () => {
-        if (!results) return null;
+      if (!results) return null;
+      const subjects = bestAttempts(results.results.flatMap(semester => semester.exams));
+      const credited = subjects.filter(s => s.credits > 0);
+      const passed = credited.filter(s => isPassed(s.grades));
 
-        let totalCredits = 0;
-        let earnedCredits = 0;
-        let passedSubjects = 0;
-        let failedSubjects = 0;
-        const subjectMap = new Map<string, Subject>();
-
-        results.results.forEach(semester => {
-            semester.exams.forEach(exam => {
-                exam.subjects.forEach(subject => {
-                    const existing = subjectMap.get(subject.subjectCode);
-                    if (!existing || subject.totalMarks > existing.totalMarks) {
-                        subjectMap.set(subject.subjectCode, subject);
-                    }
-                });
-            });
-        });
-
-        subjectMap.forEach(subject => {
-            if (subject.credits > 0) {
-                totalCredits += subject.credits;
-                if (subject.grades !== 'F') {
-                    earnedCredits += subject.credits;
-                    passedSubjects++;
-                } else {
-                    failedSubjects++;
-                }
-            }
-        });
-
-        return { totalCredits, earnedCredits, passedSubjects, failedSubjects, totalSubjects: subjectMap.size };
+      return {
+        totalCredits: credited.reduce((sum, s) => sum + s.credits, 0),
+        earnedCredits: earnedCredits(credited),
+        passedSubjects: passed.length,
+        failedSubjects: credited.length - passed.length,
+        totalSubjects: subjects.length,
+      };
     };
 
     const handlePrint = () => {
@@ -69,30 +50,10 @@ export default function ConsolidatedResultDisplay({ results }: ConsolidatedResul
     };
 
     // Flatten all subjects across all semesters with only the best attempt
-    const getAllSubjects = () => {
-        if (!results) return [];
-
-        const subjectMap = new Map<string, Subject & { semester: string }>();
-
-        results.results.forEach(semester => {
-            semester.exams.forEach(exam => {
-                exam.subjects.forEach(subject => {
-                    const key = `${semester.semester}-${subject.subjectCode}`;
-                    const existing = subjectMap.get(key);
-
-                    // Keep the best attempt (highest marks)
-                    if (!existing || subject.totalMarks > existing.totalMarks) {
-                        subjectMap.set(key, {
-                            ...subject,
-                            semester: semester.semester
-                        });
-                    }
-                });
-            });
-        });
-
-        return Array.from(subjectMap.values());
-    };
+    const getAllSubjects = () =>
+        results.results.flatMap(semester =>
+            bestAttempts(semester.exams).map(subject => ({ ...subject, semester: semester.semester }))
+        );
 
     return (
         <motion.div

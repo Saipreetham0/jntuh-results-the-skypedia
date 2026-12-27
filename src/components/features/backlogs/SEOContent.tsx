@@ -29,7 +29,7 @@ export function SEOContent() {
                 "name": "How are JNTUH credits calculated for promotion?",
                 "acceptedAnswer": {
                     "@type": "Answer",
-                    "text": "For promotion from 1st to 2nd year, you need 50% of secured credits. For 2nd to 3rd year, you need 60% of total credits up to 2-1 semester. Our tool automatically calculates your total secured credits."
+                    "text": "For promotion from 1st to 2nd year, you need 50% of 1st year credits. For 2nd to 3rd year, you need 60% of total credits up to 2-2 semester, and for 3rd to 4th year, 60% up to 3-2. Our tool automatically calculates your total secured credits."
                 }
             }
         ]
@@ -98,7 +98,7 @@ export function SEOContent() {
                         <div>
                             <h4 className="font-bold text-yellow-800 dark:text-yellow-500 text-sm">Promotion Rule Warning</h4>
                             <p className="text-sm text-yellow-700 dark:text-yellow-400 mt-1">
-                                To get promoted from <strong>1st Year to 2nd Year</strong>, you typically need 50% of total credits. For <strong>2nd to 3rd Year</strong>, you need 60% of total credits up to 2-1 semester. Always verify with your college exam branch.
+                                To get promoted from <strong>1st Year to 2nd Year</strong>, you typically need 50% of total credits. For <strong>2nd to 3rd Year</strong>, you need 60% of total credits up to 2-2 semester. Always verify with your college exam branch.
                             </p>
                         </div>
                     </div>

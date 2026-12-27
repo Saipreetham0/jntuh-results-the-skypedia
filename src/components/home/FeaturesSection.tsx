@@ -68,7 +68,7 @@ const FeaturesSection: React.FC = () => {
               className={`motion-safe:animate-reveal relative flex flex-col p-6 rounded-2xl bg-white dark:bg-gray-950 border ${feature.accent}`}
             >
               {/* Number watermark */}
-              <span aria-hidden="true" className="absolute top-5 right-5 text-4xl font-black text-gray-100 dark:text-gray-800 select-none font-display leading-none">
+              <span aria-hidden="true" className="absolute top-5 right-5 text-4xl font-black text-gray-500 dark:text-gray-400 select-none font-display leading-none">
                 {feature.number}
               </span>
 

@@ -4,9 +4,9 @@ import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 import JntuhTable from "./clglist";
 
 export const metadata: Metadata = generateMetadata({
-  title: "Top B.Tech Colleges in Telangana 2026 | Engineering Institutes List & Codes",
+  title: "Top B.Tech Colleges in Telangana 2026",
   description:
-    "Explore the comprehensive list of top B.Tech and engineering colleges in Telangana for 2026. View college codes, districts, affiliation, courses offered, and mode of education.",
+    "Browse B.Tech and engineering colleges in Telangana with college codes, districts, affiliation and courses offered.",
   path: "/btech-colleges-tg",
   keywords: [
     "top btech colleges in telangana",

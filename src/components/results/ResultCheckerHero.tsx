@@ -1,5 +1,6 @@
 'use client';
 
+import { ROLL_NUMBER_RE, normalizeRollNumber } from '@/lib/roll-number';
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Search, CheckCircle2, AlertCircle, ShieldCheck, Zap, Users } from 'lucide-react';
@@ -8,9 +9,10 @@ import { AD_SLOTS } from '@/config/adSlots';
 
 interface ResultCheckerHeroProps {
     onSearch?: (rollNumber: string) => void;
+    title?: string;
 }
 
-export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) {
+export default function ResultCheckerHero({ onSearch, title }: ResultCheckerHeroProps) {
     const [rollNumber, setRollNumber] = useState('');
     const [error, setError] = useState('');
     const [searchType, setSearchType] = useState<'consolidated' | 'latest'>('consolidated');
@@ -19,7 +21,7 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!rollNumber) { setError('Please enter your roll number'); return; }
-        if (rollNumber.length < 10) { setError('Please enter a valid 10-digit roll number'); return; }
+        if (!ROLL_NUMBER_RE.test(rollNumber)) { setError('Please enter a valid roll number (e.g. 20J25A0501)'); return; }
 
         if (onSearch && searchType === 'consolidated') {
             onSearch(rollNumber);
@@ -27,9 +29,9 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
         }
 
         if (searchType === 'consolidated') {
-            router.push(`/consolidated-results/${rollNumber.toUpperCase()}`);
+            router.push(`/consolidated-results?rollNumber=${rollNumber}`);
         } else {
-            router.push(`/latest-results/${rollNumber.toUpperCase()}`);
+            router.push(`/latest-results/${rollNumber}`);
         }
     };
 
@@ -45,11 +47,10 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
 
                 {/* Heading */}
                 <h1 className="text-4xl md:text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight leading-tight">
-                    Check Your JNTUH Results{' '}
-                    <span className="text-[#1C61E7]">Instantly</span>
+                    {title ?? <>Check Your JNTUH Results <span className="text-[#1C61E7]">Instantly</span></>}
                 </h1>
                 <p className="text-base md:text-lg text-gray-500 dark:text-gray-400 mb-10 max-w-xl mx-auto">
-                    Trusted by 1,00,000+ JNTUH students for fast and accurate academic data — no server crashes, no waiting.
+                    Fast, simple access to your JNTUH marks, grades and credits.
                 </p>
 
                 {/* Ad above search */}
@@ -70,7 +71,7 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
                                     className={`px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-200 ${
                                         searchType === type
                                             ? 'bg-white dark:bg-gray-600 text-[#1C61E7] shadow-sm'
-                                            : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
+                                            : 'text-gray-600 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'
                                     }`}
                                 >
                                     {type === 'consolidated' ? 'Consolidated' : 'Latest Result'}
@@ -85,6 +86,7 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
                             <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400 pointer-events-none" />
                             <input
                                 type="text"
+                                aria-label="Hall ticket number"
                                 placeholder={
                                     searchType === 'consolidated'
                                         ? 'Enter Roll Number (e.g. 20J21A0501)'
@@ -93,7 +95,7 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
                                 className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-600 focus:outline-none focus:ring-2 focus:ring-[#1C61E7] focus:border-transparent text-gray-900 dark:text-white text-sm font-mono uppercase placeholder:normal-case placeholder:font-sans placeholder:text-gray-400"
                                 value={rollNumber}
                                 onChange={(e) => {
-                                    setRollNumber(e.target.value.toUpperCase());
+                                    setRollNumber(normalizeRollNumber(e.target.value));
                                     setError('');
                                 }}
                                 maxLength={10}
@@ -124,9 +126,9 @@ export default function ResultCheckerHero({ onSearch }: ResultCheckerHeroProps) 
                 {/* Trust badges */}
                 <div className="mt-7 flex flex-wrap justify-center gap-6 text-sm text-gray-500 dark:text-gray-400">
                     {[
-                        { icon: ShieldCheck, label: 'Official JNTUH Data', color: 'text-green-500' },
+                        { icon: ShieldCheck, label: 'Data from JNTUH Results', color: 'text-green-500' },
                         { icon: Zap, label: 'Instant Results', color: 'text-yellow-500' },
-                        { icon: Users, label: '1L+ Students Served', color: 'text-[#1C61E7]' },
+                        { icon: Users, label: 'Built for Students', color: 'text-[#1C61E7]' },
                     ].map(({ icon: Icon, label, color }) => (
                         <div key={label} className="flex items-center gap-1.5">
                             <Icon className={`w-4 h-4 ${color}`} />

@@ -50,7 +50,7 @@ export default function NotFound(): JSX.Element {
 
         <div className="mt-16 pt-8 border-t border-gray-100 dark:border-gray-800 flex flex-col items-center gap-6">
           <Link
-            href="/help"
+            href="/contact"
             className="group flex items-center gap-2 text-sm font-bold text-gray-500 hover:text-[#1C61E7] transition-colors"
           >
             <MessageSquare className="h-4 w-4" />

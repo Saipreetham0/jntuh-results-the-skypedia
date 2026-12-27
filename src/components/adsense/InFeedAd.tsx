@@ -19,7 +19,7 @@ export default function InFeedAd({ adSlot, variant = 'display', className = '' }
     return (
         <div className={`ad-container w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 overflow-hidden ${className}`}>
             <div className="px-3 py-1.5 border-b border-gray-100 dark:border-gray-700">
-                <p className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-widest font-medium">
+                <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase tracking-widest font-medium">
                     Sponsored
                 </p>
             </div>

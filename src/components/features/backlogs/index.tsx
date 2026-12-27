@@ -14,8 +14,6 @@ import { BacklogResults } from "./BacklogResults";
 import { BacklogSkeleton } from "./BacklogSkeleton";
 import { SEOContent } from "./SEOContent";
 import { RelatedTools } from "./RelatedTools";
-import html2canvas from "html2canvas";
-import jsPDF from "jspdf";
 
 const SITE_DOMAIN = "https://jntuhresults.theskypedia.com";
 
@@ -126,6 +124,8 @@ export default function BacklogsPage() {
         </div>
       `;
 
+            // Loaded on click: together they are about 180 KB
+            const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([import('html2canvas'), import('jspdf')]);
             const canvas = await html2canvas(tempContainer, { scale: 2, useCORS: true, logging: false, backgroundColor: '#ffffff' });
             const imgData = canvas.toDataURL('image/jpeg', 0.95);
             const pdf = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });

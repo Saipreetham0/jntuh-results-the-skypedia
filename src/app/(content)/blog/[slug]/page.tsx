@@ -10,6 +10,7 @@ import { GlassCard } from '@/components/ui/glass-card';
 import { Calendar, Tag, ChevronLeft, Clock, Share2, Calculator, ArrowRight } from 'lucide-react';
 import { siteConfig } from '@/config/site';
 import { generateArticleSchema } from '@/lib/seo/schema';
+import { REGULATION_PDFS } from '@/lib/regulations';
 import ShareButton from '@/components/share-button';
 
 type Props = {
@@ -31,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const url = `${siteConfig.url}/blog/${slug}`;
 
     return {
-        title: `${guide.title} | JNTUH Results Blog`,
+        title: { absolute: guide.title },
         description: guide.description,
         alternates: {
             canonical: url,
@@ -42,12 +43,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
             title: guide.title,
             description: guide.description,
             publishedTime: guide.publishedAt,
+            modifiedTime: guide.updatedAt,
             tags: guide.tags,
+            images: [siteConfig.ogImage],
         },
         twitter: {
             card: 'summary_large_image',
             title: guide.title,
             description: guide.description,
+            images: [siteConfig.ogImage],
         },
     };
 }
@@ -75,6 +79,7 @@ export default async function BlogPost({ params }: Props) {
         description: guide.description,
         url: articleUrl,
         datePublished: guide.publishedAt,
+        dateModified: guide.updatedAt,
         tags: guide.tags,
     });
 
@@ -107,7 +112,7 @@ export default async function BlogPost({ params }: Props) {
                         <div className="mb-8">
                             <div className="flex flex-wrap items-center gap-3 mb-6">
                                 {guide.tags.map(tag => (
-                                    <span key={tag} className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                                    <span key={tag} className="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                                         {tag}
                                     </span>
                                 ))}
@@ -118,7 +123,8 @@ export default async function BlogPost({ params }: Props) {
                             <div className="flex items-center gap-6 text-slate-500 dark:text-slate-400 text-sm">
                                 <span className="flex items-center gap-2">
                                     <Calendar className="w-4 h-4" />
-                                    {new Date(guide.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                    {guide.updatedAt && 'Updated '}
+                                    {new Date(guide.updatedAt ?? guide.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                                 </span>
                                 <span className="flex items-center gap-2">
                                     <Clock className="w-4 h-4" />
@@ -143,6 +149,20 @@ export default async function BlogPost({ params }: Props) {
                                 prose-img:rounded-2xl prose-img:shadow-lg">
                                 <ContentWithAds content={guide.content} />
                             </div>
+                            {guide.regulations && (
+                                <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
+                                    <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-3">Official sources</h2>
+                                    <ul className="space-y-2 text-sm">
+                                        {guide.regulations.map(reg => (
+                                            <li key={reg}>
+                                                <a href={REGULATION_PDFS[reg]} target="_blank" rel="noopener noreferrer" className="text-blue-700 dark:text-blue-400 underline">
+                                                    JNTUH B.Tech {reg} Academic Regulations (PDF)
+                                                </a>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </GlassCard>
 
                         {/* In-Content Ad (Bottom of article) */}

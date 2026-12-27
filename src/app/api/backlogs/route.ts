@@ -3,6 +3,7 @@ import { NextResponse } from 'next/server';
 import axios, { AxiosError } from 'axios';
 import { rateLimit, getClientIp } from '@/server/rate-limit';
 import { getUpstreamHeaders } from '@/server/upstream';
+import { ROLL_NUMBER_RE, normalizeRollNumber } from '@/lib/roll-number';
 
 /**
  * Error response structure following FastAPI error format
@@ -34,7 +35,7 @@ export async function GET(request: Request) {
   try {
     // Extract query parameters
     const { searchParams } = new URL(request.url);
-    const rollNumber = searchParams.get('rollNumber');
+    const rollNumber = normalizeRollNumber(searchParams.get('rollNumber'));
 
     // Validate roll number
     if (!rollNumber) {
@@ -52,9 +53,8 @@ export async function GET(request: Request) {
       );
     }
 
-    // Validate roll number format (basic validation for demonstration)
-    const rollNumberRegex = /^[0-9]{1,2}[A-Z][0-9]{2}[A-Z][0-9]{4}$/;
-    if (!rollNumberRegex.test(rollNumber)) {
+    // Validate roll number format
+    if (!ROLL_NUMBER_RE.test(rollNumber)) {
       return NextResponse.json(
         {
           detail: [
